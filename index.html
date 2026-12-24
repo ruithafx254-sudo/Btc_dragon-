@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC_DRAGON // Autonomous Terminal</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: #0e131b;
+      --panel-2: #141b26;
+      --border: #232d3f;
+      --text: #e6edf7;
+      --muted: #7f8ca3;
+      --accent: #f7931a;
+      --accent-soft: rgba(247, 147, 26, 0.14);
+      --danger: #ff3b5c;
+      --ok: #16d39a;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 80% 0%, rgba(247, 147, 26, 0.09), transparent 40%),
+        radial-gradient(circle at 15% 100%, rgba(255, 59, 92, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 9, 13, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid rgba(255, 59, 92, 0.45);
+      color: var(--danger);
+      border-radius: 4px;
+      background: rgba(255, 59, 92, 0.08);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .dot.live {
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .notice {
+      border: 1px solid rgba(247, 147, 26, 0.35);
+      background: var(--accent-soft);
+      color: #ffd7a3;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    /* Auth Gate */
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .auth-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 16px 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price {
+      font-family: var(--mono);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .pay-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .pay-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .addr-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--accent); color: #fff; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090b0e;
+      border-color: var(--accent);
+      font-weight: 700;
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 13px;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-danger {
+      background: rgba(255, 59, 92, 0.14);
+      border-color: rgba(255, 59, 92, 0.5);
+      color: #ff94a8;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-family: var(--mono);
+      font-size: 12px;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
+    /* Dashboard */
+    .hidden { display: none !important; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .kpi .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kpi .val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    canvas { display: block; width: 100%; height: 260px; }
+
+    .scanner-bar {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--ok), transparent);
+      background-size: 200% 100%;
+      animation: scan 2.2s linear infinite;
+      opacity: 0.25;
+      margin-bottom: 12px;
+      border-radius: 999px;
+    }
+
+    .scanner-bar.active { opacity: 1; }
+
+    @keyframes scan {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .log {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #06080c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      height: 220px;
+      overflow-y: auto;
+    }
+
+    .log-row {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      gap: 10px;
+    }
+
+    .ts { color: var(--muted); flex-shrink: 0; }
+    .buy { color: var(--ok); }
+    .sell { color: var(--danger); }
+    .info { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>BTC_DRAGON</span>
+      <span class="brand-tag">CRITICAL ENGINE</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div class="status-pill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">LOCKED</span>
+      </div>
+      <button class="btn hidden" id="logoutBtn" type="button">LOCK SESSION</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <strong>Simulation Notice:</strong> This web interface is a front-end simulation with animated chart and execution telemetry. No real funds are moved, and browser-side credentials are not secure for production.
+    </div>
+
+    <!-- PURCHASE + LOGIN VIEW -->
+    <section id="authView" class="auth-grid">
+      <div class="panel">
+        <h2>License Activation</h2>
+        <p class="muted">Single-license access to BTC_DRAGON with 50-broker routing presets and live visual telemetry.</p>
+
+        <div class="price-row">
+          <span class="muted">Lifetime License</span>
+          <span class="price">$99</span>
+        </div>
+
+        <div class="pay-box">
+          <div class="pay-label">Bitcoin (BTC)</div>
+          <div class="addr-line">
+            <span id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
+            <button class="btn" type="button" data-copy="btcAddr">COPY</button>
+          </div>
+        </div>
+
+        <div class="pay-box">
+          <div class="pay-label">USDT (BNB Smart Chain / BEP-20)</div>
+          <div class="addr-line">
+            <span id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
+            <button class="btn" type="button" data-copy="bnbAddr">COPY</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:16px;">
+          <span class="muted" style="font-family:var(--mono);">Support: +1 (681) 241-0924</span>
+          <a class="btn" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WHATSAPP SUPPORT</a>
+        </div>
+      </div>
+
+      <form class="panel" id="loginForm">
+        <h2>Operator Login</h2>
+        <p class="muted" style="margin-bottom:16px;">Sign in with your licensed credentials to open the BTC_DRAGON terminal.</p>
+
+        <div class="field">
+          <label for="emailInput">Email</label>
+          <input id="emailInput" type="email" autocomplete="username" placeholder="operator@domain.com" required />
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">Password</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••••••" required />
+        </div>
+
+        <div class="error-msg" id="loginError"></div>
+        <button class="btn btn-primary" type="submit">UNLOCK BTC_DRAGON</button>
+      </form>
+    </section>
+
+    <!-- BOT TERMINAL VIEW -->
+    <section id="dashView" class="hidden">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">BTC/USD Feed</div>
+          <div class="val" id="btcPrice">$96,420.00</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Simulated PnL</div>
+          <div class="val" id="pnlVal" style="color:var(--ok);">+$0.00</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Active Broker</div>
+          <div class="val" id="activeBrokerLabel" style="font-size:16px; color:var(--accent);">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Execution Cycles</div>
+          <div class="val" id="cyclesVal">0</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <h2>Broker &amp; Session Link</h2>
+          <p class="muted" style="margin-bottom:14px;">Select one of 50 brokers and attach session details for the simulation.</p>
+
+          <div class="field">
+            <label for="brokerSelect">Broker (50 Presets)</label>
+            <select id="brokerSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="brokerServer">Server / Endpoint</label>
+            <input id="brokerServer" type="text" placeholder="e.g. Live-01.broker.io" />
+          </div>
+
+          <div class="field">
+            <label for="brokerLogin">Account ID / Login</label>
+            <input id="brokerLogin" type="text" placeholder="Enter account login" />
+          </div>
+
+          <div class="field">
+            <label for="brokerPassword">Trading / Investor Password</label>
+            <input id="brokerPassword" type="password" placeholder="Enter broker password" />
+          </div>
+
+          <div class="field">
+            <label for="riskLot">BTC Position Size (Lot)</label>
+            <input id="riskLot" type="number" step="0.01" min="0.01" value="0.10" />
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="startBtn" type="button" style="grid-column: span 2;">RUN BOT ANIMATION</button>
+            <button class="btn btn-danger" id="stopBtn" type="button">STOP</button>
+            <button class="btn" id="clearLogBtn" type="button">CLEAR LOG</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h2>BTC_DRAGON Live Telemetry</h2>
+            <span class="muted" style="font-family:var(--mono);" id="pairLabel">BTC/USD · M1</span>
+          </div>
+          <div class="scanner-bar" id="scannerBar"></div>
+          <div class="canvas-wrap">
+            <canvas id="chartCanvas" width="760" height="260"></canvas>
+          </div>
+          <div class="log" id="logBox"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LICENSE_EMAIL = "joseeruitha@gmail.com";
+    const LICENSE_PASS = "@Ruithafx254";
+
+    const BROKERS_50 = [
+      "Binance", "Coinbase Advanced", "Kraken Pro", "Bybit", "OKX",
+      "Bitstamp", "Gemini", "Bitfinex", "KuCoin", "Gate.io",
+      "HTX", "MEXC", "Deribit", "Crypto.com Exchange", "Bitget",
+      "Robinhood Crypto", "Interactive Brokers", "IG Markets", "Saxo Bank", "CMC Markets",
+      "OANDA", "FOREX.com", "Pepperstone", "IC Markets", "FP Markets",
+      "XM", "Exness", "HFM", "RoboForex", "FBS",
+      "FXCM", "Tickmill", "Admiral Markets", "Eightcap", "AvaTrade",
+      "City Index", "Swissquote", "Dukascopy", "ThinkMarkets", "Vantage",
+      "PU Prime", "Fusion Markets", "BlackBull Markets", "Global Prime", "Darwinex",
+      "Tradovate", "NinjaTrader", "AMP Futures", "tastytrade", "Webull"
+    ];
+
+    const authView = document.getElementById("authView");
+    const dashView = document.getElementById("dashView");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const brokerSelect = document.getElementById("brokerSelect");
+    const activeBrokerLabel = document.getElementById("activeBrokerLabel");
+    const scannerBar = document.getElementById("scannerBar");
+    const logBox = document.getElementById("logBox");
+    const canvas = document.getElementById("chartCanvas");
+    const ctx = canvas.getContext("2d");
+
+    BROKERS_50.forEach((name, i) => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = `${String(i + 1).padStart(2, "0")}. ${name}`;
+      brokerSelect.appendChild(opt);
+    });
+
+    function appendLog(tag, cls, text) {
+      const now = new Date().toTimeString().split(" ")[0];
+      const row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = `<span class="ts">[${now}]</span><span class="${cls}">[${tag}]</span><span>${text}</span>`;
+      logBox.prepend(row);
+    }
+
+    // Copy payment addresses
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const prev = btn.textContent;
+          btn.textContent = "COPIED";
+          setTimeout(() => (btn.textContent = prev), 1200);
+        } catch {
+          btn.textContent = "ERR";
+        }
+      });
+    });
+
+    // Bot simulation state
+    let running = false;
+    let timer = null;
+    let btcPrice = 96420.0;
+    let pnl = 0;
+    let cycles = 0;
+    let series = Array.from({ length: 70 }, (_, i) => 96420 + Math.sin(i * 0.25) * 180);
+
+    function drawChart() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y <= h; y += 52) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const min = Math.min(...series) - 40;
+      const max = Math.max(...series) + 40;
+      const span = Math.max(max - min, 1);
+
+      const pts = series.map((v, i) => ({
+        x: (i / (series.length - 1)) * (w - 24) + 12,
+        y: h - 18 - ((v - min) / span) * (h - 36)
+      }));
+
+      // Area gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "rgba(247, 147, 26, 0.32)");
+      grad.addColorStop(1, "rgba(247, 147, 26, 0.0)");
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, h);
+      pts.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[pts.length - 1].x, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Line
+      ctx.beginPath();
+      pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.strokeStyle = "#f7931a";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Live head dot
+      const last = pts[pts.length - 1];
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = running ? "#16d39a" : "#f7931a";
+      ctx.fill();
+    }
+
+    function updateKPIs() {
+      document.getElementById("btcPrice").textContent =
+        "$" + btcPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const pnlEl = document.getElementById("pnlVal");
+      const sign = pnl >= 0 ? "+" : "-";
+      pnlEl.textContent = `${sign}$${Math.abs(pnl).toFixed(2)}`;
+      pnlEl.style.color = pnl >= 0 ? "var(--ok)" : "var(--danger)";
+      document.getElementById("cyclesVal").textContent = String(cycles);
+      activeBrokerLabel.textContent = brokerSelect.value;
+    }
+
+    function stopBot(reason = "Engine stopped.") {
+      running = false;
+      clearInterval(timer);
+      timer = null;
+      scannerBar.classList.remove("active");
+      statusDot.classList.remove("live");
+      statusText.textContent = "STANDBY";
+      appendLog("SYS", "info", reason);
+      drawChart();
+    }
+
+    function startBot() {
+      const broker = brokerSelect.value;
+      const loginId = document.getElementById("brokerLogin").value.trim() || "SIM-ACCOUNT";
+      const lot = Math.max(0.01, parseFloat(document.getElementById("riskLot").value) || 0.1);
+
+      running = true;
+      scannerBar.classList.add("active");
+      statusDot.classList.add("live");
+      statusText.textContent = `RUNNING · ${broker.toUpperCase()}`;
+      appendLog("LINK", "info", `Attached ${broker} (${loginId}) · lot ${lot.toFixed(2)} BTC`);
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        cycles += 1;
+        const drift = (Math.random() - 0.49) * 140;
+        btcPrice = Math.max(10000, btcPrice + drift);
+        series.push(btcPrice);
+        series.shift();
+
+        const isBuy = drift >= 0;
+        const tickPnl = drift * lot * 0.35;
+        pnl += tickPnl;
+
+        appendLog(
+          isBuy ? "LONG" : "SHORT",
+          isBuy ? "buy" : "sell",
+          `${broker} BTC/USD @ ${btcPrice.toFixed(2)} (${tickPnl >= 0 ? "+" : ""}${tickPnl.toFixed(2)})`
+        );
+
+        updateKPIs();
+        drawChart();
+      }, 900);
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("passwordInput").value;
+
+      if (email === LICENSE_EMAIL.toLowerCase() && pass === LICENSE_PASS) {
+        loginError.textContent = "";
+        authView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        statusText.textContent = "STANDBY";
+        updateKPIs();
+        drawChart();
+        appendLog("AUTH", "info", "License verified. Select a broker and run simulation.");
+      } else {
+        loginError.textContent = "Invalid email or password.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      stopBot("Session locked.");
+      dashView.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+      authView.classList.remove("hidden");
+      statusDot.classList.remove("live");
+      statusText.textContent = "LOCKED";
+      document.getElementById("passwordInput").value = "";
+    });
+
+    document.getElementById("startBtn").addEventListener("click", startBot);
+    document.getElementById("stopBtn").addEventListener("click", () => stopBot("Operator halted bot."));
+    document.getElementById("clearLogBtn").addEventListener("click", () => { logBox.innerHTML = ""; });
+    brokerSelect.addEventListener("change", updateKPIs);
+
+    drawChart();
+  </script>
+</body>
+</html>
