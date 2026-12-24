@@ -3,53 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>btc_dragon — Automated BTC Trading Terminal</title>
+  <title>btc_dragon — Private Forex &amp; BTC AI Execution Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090a0d;
-      --surface: #111318;
-      --surface-subtle: #161920;
-      --border: #232732;
-      --border-strong: #343a4a;
-      --text: #f3f5f8;
-      --text-secondary: #9aa3b2;
-      --text-muted: #687080;
-      --primary: #f3f5f8;
-      --primary-text: #090a0d;
-      --buy: #16a34a;
-      --buy-soft: rgba(22, 163, 74, 0.14);
-      --sell: #dc2626;
-      --sell-soft: rgba(220, 38, 38, 0.14);
-      --accent: #22d3ee;
-      --grid-line: rgba(255, 255, 255, 0.055);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --bg: #0b0a09;
+      --surface: #13110f;
+      --surface-subtle: #191613;
+      --border: #2c2620;
+      --border-strong: #463c32;
+      --text: #f5efe6;
+      --text-secondary: #b8aa98;
+      --text-muted: #7d7163;
+      --gold: #d4af6a;
+      --gold-soft: rgba(212, 175, 106, 0.14);
+      --primary: #d4af6a;
+      --primary-text: #120f0b;
+      --buy: #22a06b;
+      --buy-soft: rgba(34, 160, 107, 0.15);
+      --sell: #cf4b4b;
+      --sell-soft: rgba(207, 75, 75, 0.15);
+      --grid-line: rgba(212, 175, 106, 0.08);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 8px;
+      --radius: 10px;
       --radius-sm: 6px;
     }
 
     [data-theme="light"] {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --surface-subtle: #f1f3f6;
-      --border: #e2e6ec;
-      --border-strong: #cbd2dc;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --primary: #0f172a;
-      --primary-text: #ffffff;
-      --buy: #15803d;
-      --buy-soft: rgba(21, 128, 61, 0.1);
-      --sell: #b91c1c;
-      --sell-soft: rgba(185, 28, 28, 0.1);
-      --accent: #0284c7;
-      --grid-line: rgba(15, 23, 42, 0.06);
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --bg: #f6f2ea;
+      --surface: #fffdf9;
+      --surface-subtle: #efe9de;
+      --border: #dfd5c5;
+      --border-strong: #c8baa3;
+      --text: #1c1814;
+      --text-secondary: #5c5247;
+      --text-muted: #85796b;
+      --gold: #9e7632;
+      --gold-soft: rgba(158, 118, 50, 0.12);
+      --primary: #1c1814;
+      --primary-text: #f7f3eb;
+      --buy: #157a4f;
+      --buy-soft: rgba(21, 122, 79, 0.11);
+      --sell: #b33838;
+      --sell-soft: rgba(179, 56, 56, 0.11);
+      --grid-line: rgba(28, 24, 20, 0.07);
+      --shadow: 0 10px 28px rgba(28, 24, 20, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,9 +73,14 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .serif {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
+    }
+
     .hidden { display: none !important; }
 
-    /* Full-Screen Initialization Splash Overlay */
+    /* Luxury Vault Splash Overlay */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -80,8 +88,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: #04070d;
+      padding: 24px;
+      background: #090807;
       overflow: hidden;
     }
 
@@ -97,107 +105,81 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 448px;
-      padding: 32px 28px 22px;
+      max-width: 456px;
+      padding: 36px 32px 26px;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(19, 25, 36, 0.78) 0%, rgba(11, 15, 23, 0.86) 100%);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(34, 211, 238, 0.08) inset,
-        0 1px 0 rgba(255, 255, 255, 0.14) inset;
+      background: linear-gradient(180deg, rgba(24, 20, 16, 0.86) 0%, rgba(13, 11, 9, 0.94) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 106, 0.34);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(245, 239, 230, 0.12);
       text-align: center;
-      color: #f1f5f9;
+    }
+
+    .splash-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
     .splash-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 4px;
-      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: #f5efe6;
+      margin-bottom: 6px;
     }
 
     .splash-sub {
       font-size: 12.5px;
-      color: rgba(148, 163, 184, 0.92);
-      margin-bottom: 20px;
-    }
-
-    .splash-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 16px;
-    }
-
-    .splash-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
-      animation: deskPulse 1.45s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-
-    .splash-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .splash-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes deskPulse {
-      0%, 100% { transform: scale(0.75); opacity: 0.35; }
-      50% { transform: scale(1.1); opacity: 1; }
+      color: var(--text-secondary);
+      margin-bottom: 22px;
     }
 
     .splash-status {
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: #e2e8f0;
-      margin-bottom: 20px;
+      font-size: 11.5px;
+      color: #f5efe6;
+      margin-bottom: 14px;
       min-height: 18px;
-      letter-spacing: 0.01em;
     }
 
     .splash-track {
-      height: 3px;
+      height: 2px;
       width: 100%;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
+      background: rgba(212, 175, 106, 0.18);
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .splash-bar {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0891b2, #22d3ee);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #9e7632, #e5c687);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .splash-footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: rgba(148, 163, 184, 0.78);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .splash-dots span { animation: none; opacity: 0.85; }
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
     /* Top Navigation */
     .navbar {
-      height: 56px;
+      height: 60px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
+      padding: 0 28px;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -206,34 +188,34 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.02em;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
     }
 
     .brand-mark {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
-      background: var(--primary);
-      color: var(--primary-text);
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-family: var(--font-serif);
+      font-size: 17px;
       font-weight: 700;
     }
 
     .brand-version {
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 2px 7px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 106, 0.3);
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
@@ -253,7 +235,6 @@
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       font-size: 12px;
-      font-weight: 500;
       color: var(--text-secondary);
     }
 
@@ -264,7 +245,10 @@
       background: var(--text-muted);
     }
 
-    .status-dot.live { background: var(--buy); }
+    .status-dot.live {
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(212, 175, 106, 0.7);
+    }
 
     /* Buttons */
     .btn {
@@ -275,7 +259,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
@@ -289,7 +273,7 @@
 
     .btn:hover:not(:disabled) {
       background: var(--surface-subtle);
-      border-color: var(--border-strong);
+      border-color: var(--gold);
     }
 
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -299,7 +283,8 @@
       color: var(--primary-text);
       border-color: var(--primary);
       font-weight: 600;
-      height: 40px;
+      letter-spacing: 0.02em;
+      height: 42px;
       width: 100%;
     }
 
@@ -324,14 +309,14 @@
     .btn-sm {
       height: 28px;
       padding: 0 10px;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
-    /* Auth / Purchase Page */
+    /* Auth / Private Access Page */
     .auth-container {
-      max-width: 1080px;
-      margin: 40px auto;
-      padding: 0 24px 56px;
+      max-width: 1100px;
+      margin: 42px auto;
+      padding: 0 28px 64px;
     }
 
     .auth-header {
@@ -340,13 +325,25 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 6px;
     }
 
     .auth-header h1 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.08;
       margin-bottom: 4px;
     }
 
@@ -359,7 +356,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -394,9 +391,9 @@
     }
 
     .card-title {
-      font-size: 16px;
+      font-family: var(--font-serif);
+      font-size: 22px;
       font-weight: 600;
-      letter-spacing: -0.015em;
       margin-bottom: 4px;
     }
 
@@ -406,7 +403,7 @@
       margin-bottom: 18px;
     }
 
-    /* Telemetry Preview on Login */
+    /* Telemetry Preview */
     .telemetry-card { padding: 0; overflow: hidden; }
 
     .telemetry-head {
@@ -414,7 +411,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border);
       background: var(--surface-subtle);
     }
@@ -432,7 +429,7 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       padding: 5px 10px;
       border-radius: 4px;
@@ -440,14 +437,14 @@
     }
 
     .telemetry-tab.active {
-      background: var(--primary);
+      background: var(--gold);
       color: var(--primary-text);
       font-weight: 600;
     }
 
     .telemetry-canvas-wrap {
       position: relative;
-      background: #05080f;
+      background: #090807;
     }
 
     #authAnimCanvas {
@@ -462,14 +459,14 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
-    /* Purchase Vault (Hidden Addresses) */
+    /* Hidden Vault */
     .price-banner {
       display: flex;
       align-items: baseline;
@@ -482,7 +479,6 @@
 
     .price-label {
       font-size: 13px;
-      font-weight: 500;
       color: var(--text-secondary);
     }
 
@@ -490,7 +486,7 @@
       font-family: var(--font-mono);
       font-size: 28px;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      color: var(--gold);
     }
 
     .vault-trigger {
@@ -532,7 +528,6 @@
     .address-value {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text);
       word-break: break-all;
       user-select: all;
     }
@@ -555,8 +550,10 @@
 
     .form-group label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
@@ -573,7 +570,6 @@
       font-family: var(--font-sans);
       font-size: 13px;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .form-group input.mono-input {
@@ -583,7 +579,7 @@
 
     .form-group input:focus,
     .form-group select:focus {
-      border-color: var(--text-secondary);
+      border-color: var(--gold);
       background: var(--surface);
     }
 
@@ -607,7 +603,7 @@
     .workspace {
       display: grid;
       grid-template-columns: 320px 1fr 270px;
-      min-height: calc(100vh - 56px);
+      min-height: calc(100vh - 60px);
     }
 
     @media (max-width: 1180px) {
@@ -638,9 +634,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
       margin-bottom: 12px;
     }
 
@@ -679,15 +677,15 @@
     .metric-cell:last-child { border-right: none; }
 
     .metric-label {
-      font-size: 11.5px;
-      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .metric-value {
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
       font-size: 15px;
       font-weight: 600;
     }
@@ -715,11 +713,14 @@
       margin-bottom: 12px;
     }
 
-    .chart-title { font-size: 13px; font-weight: 600; }
+    .chart-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+    }
 
     .ohlc-bar {
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
       font-size: 11.5px;
       color: var(--text-muted);
     }
@@ -739,7 +740,6 @@
 
     .tabs-bar {
       display: flex;
-      align-items: center;
       gap: 4px;
       padding: 0 20px;
       border-bottom: 1px solid var(--border);
@@ -750,7 +750,6 @@
       border: none;
       border-bottom: 2px solid transparent;
       color: var(--text-secondary);
-      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 500;
       padding: 12px 10px;
@@ -758,8 +757,8 @@
     }
 
     .tab-btn.active {
-      color: var(--text);
-      border-bottom-color: var(--primary);
+      color: var(--gold);
+      border-bottom-color: var(--gold);
       font-weight: 600;
     }
 
@@ -780,8 +779,9 @@
     }
 
     th {
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       position: sticky;
       top: 0;
@@ -791,12 +791,10 @@
     td.num, th.num {
       text-align: right;
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
     }
 
     .badge {
       display: inline-flex;
-      align-items: center;
       padding: 2px 7px;
       border-radius: 4px;
       font-family: var(--font-mono);
@@ -831,7 +829,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
       font-size: 11.5px;
       padding: 3.5px 0;
     }
@@ -859,9 +856,9 @@
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
       font-size: 12.5px;
       font-weight: 600;
+      color: var(--gold);
     }
 
     .empty-state {
@@ -873,23 +870,19 @@
   </style>
 </head>
 <body>
-  <!-- Full-Screen Neural Cortex & Tape Splash Overlay -->
-  <div id="splashOverlay" class="splash-overlay hidden" role="dialog" aria-modal="true" aria-label="Workspace initialization">
+  <!-- Luxury Vault Splash Overlay -->
+  <div id="splashOverlay" class="splash-overlay hidden" role="dialog" aria-modal="true" aria-label="Private desk initialization">
     <canvas id="splashCanvas"></canvas>
     <div class="splash-card">
+      <div class="splash-eyebrow">Private Client Desk</div>
       <div class="splash-title">btc_dragon</div>
-      <div class="splash-sub">btc_dragon Trading Workspace</div>
-      <div class="splash-dots" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="splash-status" id="splashStatus">Initializing btc_dragon...</div>
+      <div class="splash-sub">Sovereign FX &amp; BTC Execution Workspace</div>
+      <div class="splash-status" id="splashStatus">Authenticating sovereign seat...</div>
       <div class="splash-track">
         <div class="splash-bar" id="splashBar"></div>
       </div>
       <div class="splash-footer">
-        <span id="splashFooterLeft">Preparing workspace</span>
+        <span>FIX 4.4 / Prime Bridge</span>
         <span>Please wait</span>
       </div>
     </div>
@@ -898,25 +891,26 @@
   <header class="navbar">
     <div class="brand">
       <span class="brand-mark">B</span>
-      <span>btc_dragon</span>
-      <span class="brand-version">v3.4</span>
+      <span class="serif" style="font-size:20px;">btc_dragon</span>
+      <span class="brand-version">PRIVATE v3.4</span>
     </div>
     <div class="nav-actions">
       <div class="status-pill">
         <span class="status-dot" id="statusDot"></span>
         <span id="statusText">Offline</span>
       </div>
-      <button class="btn" id="themeBtn" type="button">Light Mode</button>
+      <button class="btn" id="themeBtn" type="button">Ivory Mode</button>
       <button class="btn hidden" id="logoutBtn" type="button">Sign Out</button>
     </div>
   </header>
 
-  <!-- Purchase & Login View -->
+  <!-- Private Access & Settlement View -->
   <main id="authView" class="auth-container">
     <div class="auth-header">
       <div>
-        <h1>btc_dragon Terminal</h1>
-        <p>Automated Bitcoin execution engine with neural signal routing and 50 broker integrations.</p>
+        <div class="auth-kicker">Algorithmic FX &amp; Digital Liquidity</div>
+        <h1>btc_dragon Private Terminal</h1>
+        <p>Automated Bitcoin &amp; Forex execution engine with neural routing and 50 prime broker integrations.</p>
       </div>
       <div class="live-ticker-strip">
         <span class="status-dot live"></span>
@@ -931,12 +925,12 @@
         <section class="card telemetry-card">
           <div class="telemetry-head">
             <div>
-              <div class="card-title" style="margin-bottom:0;">Engine Telemetry</div>
-              <div class="text-muted" style="font-size:12px;">Cortex topology &amp; OHLCV tape</div>
+              <div class="card-title" style="margin-bottom:0;">Liquidity Architecture</div>
+              <div class="text-muted" style="font-size:12px;">Gold-lattice routing &amp; prime tape</div>
             </div>
             <div class="telemetry-tabs" role="tablist">
               <button class="telemetry-tab active" type="button" data-anim-mode="both">Combined</button>
-              <button class="telemetry-tab" type="button" data-anim-mode="ai">Cortex</button>
+              <button class="telemetry-tab" type="button" data-anim-mode="ai">Lattice</button>
               <button class="telemetry-tab" type="button" data-anim-mode="market">Tape</button>
             </div>
           </div>
@@ -944,22 +938,22 @@
             <canvas id="authAnimCanvas"></canvas>
           </div>
           <div class="telemetry-foot">
-            <span>MODEL: CORTEX-3.4 · RTT: 11ms</span>
-            <span>REGIME: ACCUMULATION · CONF: 84.2%</span>
+            <span>ENGINE: AURUM-3.4 · RTT: 11ms</span>
+            <span>SESSION: LONDON/NY · CONF: 84.2%</span>
           </div>
         </section>
 
         <section class="card">
           <h2 class="card-title">License &amp; Settlement</h2>
-          <p class="card-subtitle">Single-seat lifetime activation. Payment addresses remain concealed until revealed.</p>
+          <p class="card-subtitle">Single-seat lifetime mandate. Settlement addresses remain concealed until revealed.</p>
 
           <div class="price-banner">
-            <span class="price-label">Lifetime Seat</span>
+            <span class="price-label">Lifetime Mandate</span>
             <span class="price-amount">$99.00</span>
           </div>
 
           <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
-            <span id="vaultBtnLabel">Show Payment Addresses (BTC &amp; USDT)</span>
+            <span id="vaultBtnLabel">Show Settlement Addresses (BTC &amp; USDT)</span>
             <span class="mono text-muted" id="vaultBtnState">HIDDEN</span>
           </button>
 
@@ -982,37 +976,37 @@
           </div>
 
           <div class="support-footer">
-            <span>Desk Support: <strong class="mono">+1 (681) 241-0924</strong></span>
-            <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+            <span>Concierge: <strong class="mono">+1 (681) 241-0924</strong></span>
+            <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
           </div>
         </section>
       </div>
 
-      <!-- Right Column: Operator Sign In -->
+      <!-- Operator Sign In -->
       <form class="card" id="loginForm">
-        <h2 class="card-title">Operator Sign In</h2>
-        <p class="card-subtitle">Authenticate your licensed seat to initialize the execution desk.</p>
+        <h2 class="card-title">Principal Sign In</h2>
+        <p class="card-subtitle">Authenticate your licensed seat to mount the execution desk.</p>
 
         <div class="form-group">
           <label for="emailInput">Email address</label>
-          <input id="emailInput" type="email" autocomplete="username" placeholder="operator@company.com" required />
+          <input id="emailInput" type="email" autocomplete="username" placeholder="principal@desk.com" required />
         </div>
 
         <div class="form-group">
-          <label for="passwordInput">Password</label>
-          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter license password" required />
+          <label for="passwordInput">Passphrase</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter mandate passphrase" required />
         </div>
 
         <div class="auth-meta-row">
           <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-            <input id="rememberSeat" type="checkbox" checked style="accent-color: var(--primary);" />
+            <input id="rememberSeat" type="checkbox" checked style="accent-color: var(--gold);" />
             <span>Trust terminal session</span>
           </label>
           <span class="mono">TLS 1.3</span>
         </div>
 
         <div class="error-text" id="loginError"></div>
-        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Authenticate &amp; Launch</button>
+        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Authenticate &amp; Enter</button>
       </form>
     </div>
   </main>
@@ -1022,7 +1016,7 @@
     <aside class="sidebar">
       <div>
         <div class="panel-heading">
-          <span>Broker Connection</span>
+          <span>Prime Connection</span>
           <span id="connBadge" class="text-muted">Idle</span>
         </div>
 
@@ -1033,7 +1027,7 @@
 
         <div class="form-group">
           <label for="brokerServer">Server / Endpoint</label>
-          <input id="brokerServer" class="mono-input" type="text" placeholder="Live-01.server.com" />
+          <input id="brokerServer" class="mono-input" type="text" placeholder="LD4-Prime-01.server.com" />
         </div>
 
         <div class="form-group">
@@ -1051,7 +1045,7 @@
 
       <div>
         <div class="panel-heading">
-          <span>Execution Parameters</span>
+          <span>Execution Mandate</span>
         </div>
 
         <div class="form-group">
@@ -1179,7 +1173,7 @@
     const themeBtn = document.getElementById("themeBtn");
     const savedTheme = localStorage.getItem("btc_dragon_theme") || "dark";
     root.dataset.theme = savedTheme;
-    themeBtn.textContent = savedTheme === "dark" ? "Light Mode" : "Dark Mode";
+    themeBtn.textContent = savedTheme === "dark" ? "Ivory Mode" : "Obsidian Mode";
 
     function getCSS(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -1207,11 +1201,10 @@
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
       localStorage.setItem("btc_dragon_theme", next);
-      themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      themeBtn.textContent = next === "dark" ? "Ivory Mode" : "Obsidian Mode";
       drawCandles();
     });
 
-    // Populate 50 brokers
     const brokerSelect = document.getElementById("brokerSelect");
     BROKERS.forEach((b, i) => {
       const opt = document.createElement("option");
@@ -1220,7 +1213,6 @@
       brokerSelect.appendChild(opt);
     });
 
-    // Hidden payment address vault toggle
     const revealVaultBtn = document.getElementById("revealVaultBtn");
     const vaultPanel = document.getElementById("vaultPanel");
     const vaultBtnLabel = document.getElementById("vaultBtnLabel");
@@ -1231,8 +1223,8 @@
       vaultPanel.classList.toggle("hidden", isOpen);
       revealVaultBtn.setAttribute("aria-expanded", String(!isOpen));
       vaultBtnLabel.textContent = isOpen
-        ? "Show Payment Addresses (BTC & USDT)"
-        : "Hide Payment Addresses";
+        ? "Show Settlement Addresses (BTC & USDT)"
+        : "Hide Settlement Addresses";
       vaultBtnState.textContent = isOpen ? "HIDDEN" : "VISIBLE";
     });
 
@@ -1257,227 +1249,86 @@
       });
     });
 
-    // -------------------------------------------------------------------------
-    // Cortex + OHLCV Tape Renderer (anatomical lobes, gyri ridges, depth fade)
-    // -------------------------------------------------------------------------
-    function createSeededTape(count) {
-      let price = 0.54;
+    // Luxury Gold-Lattice & Tape Renderer
+    function createTape(count) {
+      let p = 0.55;
       return Array.from({ length: count }, (_, i) => {
-        const drift = Math.sin(i * 0.32) * 0.045 + (Math.random() - 0.5) * 0.095;
-        const open = price;
-        const close = Math.max(0.22, Math.min(0.76, open + drift));
-        const high = Math.min(open, close) - Math.random() * 0.075;
-        const low = Math.max(open, close) + Math.random() * 0.075;
+        const delta = Math.sin(i * 0.28) * 0.04 + (Math.random() - 0.5) * 0.09;
+        const open = p;
+        const close = Math.max(0.24, Math.min(0.76, open + delta));
+        const high = Math.min(open, close) - Math.random() * 0.07;
+        const low = Math.max(open, close) + Math.random() * 0.07;
         const vol = 0.25 + Math.random() * 0.75;
-        price = close;
+        p = close;
         return { open, close, high, low, vol, bull: close < open };
       });
     }
 
-    function createSynapseEdges(count) {
-      return Array.from({ length: count }, () => ({
-        side: Math.random() > 0.5 ? 1 : -1,
-        angleA: -2.4 + Math.random() * 4.2,
-        radiusA: 0.28 + Math.random() * 0.62,
-        angleB: -2.4 + Math.random() * 4.2,
-        radiusB: 0.28 + Math.random() * 0.62,
-        phase: Math.random(),
-        speed: 0.28 + Math.random() * 0.35
-      }));
-    }
-
-    function buildLobeContour(cx, cy, rx, ry, side, t) {
-      const pts = [];
-      const steps = 44;
-      for (let i = 0; i <= steps; i++) {
-        const u = i / steps;
-        // Sagittal-ish profile from frontal (-PI*0.85) to occipital/temporal
-        const theta = -Math.PI * 0.88 + u * Math.PI * 1.56;
-        const gyrus =
-          Math.sin(u * Math.PI * 11 + side * 0.8) * 0.045 +
-          Math.cos(u * Math.PI * 23 - t * 0.35) * 0.014;
-        // Flatten base slightly, keep frontal pole rounded
-        const baseFlatten = Math.sin(theta) > 0.55 ? 0.84 : 1.0;
-        const rScale = 1 + gyrus;
-        const x = cx + side * Math.abs(Math.cos(theta)) * rx * rScale * (theta < -0.2 ? 1.06 : 0.96);
-        const y = cy + Math.sin(theta) * ry * rScale * baseFlatten;
-        pts.push({ x, y });
-      }
-      return pts;
-    }
-
-    function drawCortexMesh(ctx, cx, cy, rx, ry, t, alphaScale = 1) {
-      ctx.save();
-
-      // Atmospheric depth glow behind cortex
-      const glow = ctx.createRadialGradient(cx, cy - ry * 0.1, rx * 0.05, cx, cy, rx * 1.35);
-      glow.addColorStop(0, `rgba(14, 165, 233, ${0.18 * alphaScale})`);
-      glow.addColorStop(0.55, `rgba(8, 47, 73, ${0.11 * alphaScale})`);
-      glow.addColorStop(1, "rgba(4, 7, 13, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx * 1.35, ry * 1.25, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Left & right hemisphere contours + internal sulci striations
-      [-1, 1].forEach((side) => {
-        const contour = buildLobeContour(cx, cy, rx * 0.62, ry * 0.72, side, t);
-
-        // Outer cortical rim
-        ctx.beginPath();
-        contour.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.strokeStyle = `rgba(125, 211, 252, ${0.42 * alphaScale})`;
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        // Inner folding shells (depth perspective)
-        [0.76, 0.52].forEach((scale, sIdx) => {
-          ctx.beginPath();
-          contour.forEach((p, idx) => {
-            const sx = cx + (p.x - cx) * scale;
-            const sy = cy + (p.y - cy) * (scale + sIdx * 0.03);
-            if (idx === 0) ctx.moveTo(sx, sy);
-            else ctx.lineTo(sx, sy);
-          });
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.22 - sIdx * 0.06) * alphaScale})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        });
-
-        // Longitudinal fissure & radial sulcus fibers
-        for (let i = 3; i < contour.length - 3; i += 4) {
-          const p = contour[i];
-          const hubX = cx + side * rx * 0.06;
-          const hubY = cy + ry * 0.14;
-          ctx.beginPath();
-          ctx.moveTo(hubX, hubY);
-          ctx.quadraticCurveTo(
-            (hubX + p.x) * 0.5 + side * 6,
-            (hubY + p.y) * 0.5 - 5,
-            p.x,
-            p.y
-          );
-          ctx.strokeStyle = `rgba(34, 211, 238, ${0.11 * alphaScale})`;
-          ctx.lineWidth = 0.85;
-          ctx.stroke();
-        }
-      });
-
-      // Cerebellum & brainstem (lower posterior silhouette)
-      ctx.beginPath();
-      ctx.ellipse(cx + rx * 0.24, cy + ry * 0.66, rx * 0.22, ry * 0.16, 0.12, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(56, 189, 248, ${0.28 * alphaScale})`;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      for (let r = -2; r <= 2; r++) {
-        ctx.beginPath();
-        ctx.moveTo(cx + rx * 0.08, cy + ry * (0.66 + r * 0.035));
-        ctx.lineTo(cx + rx * 0.4, cy + ry * (0.66 + r * 0.035));
-        ctx.strokeStyle = `rgba(125, 211, 252, ${0.16 * alphaScale})`;
-        ctx.lineWidth = 0.75;
-        ctx.stroke();
-      }
-
-      // Corpus callosum bridge
-      ctx.beginPath();
-      ctx.moveTo(cx - rx * 0.24, cy + ry * 0.14);
-      ctx.quadraticCurveTo(cx, cy - ry * 0.16, cx + rx * 0.25, cy + ry * 0.14);
-      ctx.strokeStyle = `rgba(186, 230, 253, ${0.3 * alphaScale})`;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    function drawSynapseImpulses(ctx, cx, cy, rx, ry, edges, t, alphaScale = 1) {
-      edges.forEach((e) => {
-        const p = (t * e.speed + e.phase) % 1;
-        const ax = cx + e.side * Math.cos(e.angleA) * rx * 0.56 * e.radiusA;
-        const ay = cy + Math.sin(e.angleA) * ry * 0.62 * e.radiusA;
-        const bx = cx + e.side * Math.cos(e.angleB) * rx * 0.56 * e.radiusB;
-        const by = cy + Math.sin(e.angleB) * ry * 0.62 * e.radiusB;
-
-        const x = ax + (bx - ax) * p;
-        const y = ay + (by - ay) * p;
-        const env = Math.sin(p * Math.PI);
-
-        ctx.fillStyle = `rgba(224, 242, 254, ${0.78 * env * alphaScale})`;
-        ctx.beginPath();
-        ctx.arc(x, y, 1.5 + env * 1.1, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-
-    function drawMarketTape(ctx, w, h, tape, scrollPx, opts = {}) {
-      const { showVolume = true, alphaScale = 1, candleW = 7, gap = 14 } = opts;
-      const totalSpan = tape.length * gap;
-      const offset = ((scrollPx % totalSpan) + totalSpan) % totalSpan;
-
-      // Volume baseline
-      if (showVolume) {
-        const volTop = h * 0.76;
-        tape.forEach((c, i) => {
-          const x = ((i * gap - offset) % totalSpan + totalSpan) % totalSpan - gap;
-          if (x < -20 || x > w + 20) return;
-          const vh = c.vol * (h * 0.16);
-          ctx.fillStyle = c.bull
-            ? `rgba(34, 211, 238, ${0.14 * alphaScale})`
-            : `rgba(239, 68, 68, ${0.16 * alphaScale})`;
-          ctx.fillRect(x - candleW * 0.4, h - vh, candleW * 0.8, vh);
-        });
-      }
-
-      // OHLC candles with depth vignette fade
-      tape.forEach((c, i) => {
-        const x = ((i * gap - offset) % totalSpan + totalSpan) % totalSpan - gap;
-        if (x < -20 || x > w + 20) return;
-
-        const edgeDist = Math.min(x, w - x);
-        const edgeFade = Math.max(0.15, Math.min(1, edgeDist / 110));
-        const a = alphaScale * edgeFade;
-
-        const yHigh = c.high * h;
-        const yLow = c.low * h;
-        const yOpen = c.open * h;
-        const yClose = c.close * h;
-        const top = Math.min(yOpen, yClose);
-        const bodyH = Math.max(2.5, Math.abs(yClose - yOpen));
-
-        const wickCol = c.bull ? `rgba(56, 189, 248, ${0.42 * a})` : `rgba(248, 113, 113, ${0.46 * a})`;
-        const bodyCol = c.bull ? `rgba(14, 165, 233, ${0.56 * a})` : `rgba(220, 38, 38, ${0.62 * a})`;
-
-        ctx.strokeStyle = wickCol;
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(x, yHigh);
-        ctx.lineTo(x, yLow);
-        ctx.stroke();
-
-        ctx.fillStyle = bodyCol;
-        ctx.fillRect(x - candleW / 2, top, candleW, bodyH);
-      });
-    }
-
-    function drawBackdropGrid(ctx, w, h) {
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.45, Math.max(w, h) * 0.72);
-      grad.addColorStop(0, "#0b1929");
-      grad.addColorStop(0.55, "#060c16");
-      grad.addColorStop(1, "#030509");
-      ctx.fillStyle = grad;
+    function drawLuxuryScene(ctx, w, h, t, tape, mode) {
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.48, Math.max(w, h) * 0.7);
+      bg.addColorStop(0, "#1c1711");
+      bg.addColorStop(0.6, "#100e0b");
+      bg.addColorStop(1, "#080706");
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.045)";
+      // Subtle architectural crosshairs
+      ctx.strokeStyle = "rgba(212, 175, 106, 0.07)";
       ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 64) {
+      for (let x = 0; x < w; x += 72) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
       }
-      for (let y = 0; y < h; y += 64) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+
+      if (mode === "both" || mode === "market") {
+        const gap = 15;
+        const span = tape.length * gap;
+        const offset = ((t * 20) % span + span) % span;
+        tape.forEach((c, i) => {
+          const x = ((i * gap - offset) % span + span) % span - gap;
+          if (x < -20 || x > w + 20) return;
+          const fade = Math.max(0.12, Math.min(1, Math.min(x, w - x) / 120));
+          const col = c.bull ? `rgba(212, 175, 106, ${0.46 * fade})` : `rgba(180, 92, 82, ${0.42 * fade})`;
+          ctx.strokeStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(x, c.high * h);
+          ctx.lineTo(x, c.low * h);
+          ctx.stroke();
+
+          ctx.fillStyle = col;
+          const top = Math.min(c.open, c.close) * h;
+          const bh = Math.max(2.5, Math.abs(c.close - c.open) * h);
+          ctx.fillRect(x - 3.5, top, 7, bh);
+        });
+      }
+
+      if (mode === "both" || mode === "ai") {
+        const cx = w * 0.5;
+        const cy = h * 0.48;
+        const rings = [Math.min(w, h) * 0.22, Math.min(w, h) * 0.34, Math.min(w, h) * 0.45];
+
+        rings.forEach((r, idx) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (idx % 2 === 0 ? 0.14 : -0.1) + idx * 0.5);
+          ctx.strokeStyle = `rgba(212, 175, 106, ${0.32 - idx * 0.07})`;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([6, 10]);
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const px = Math.cos(t * 1.4 + idx) * r;
+          const py = Math.sin(t * 1.4 + idx) * r;
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#f2d699";
+          ctx.beginPath();
+          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
       }
     }
 
-    // Login Telemetry Preview
     let animMode = "both";
     document.querySelectorAll(".telemetry-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1489,31 +1340,15 @@
 
     const authCanvas = document.getElementById("authAnimCanvas");
     const authView = document.getElementById("authView");
-    const authTape = createSeededTape(52);
-    const authEdges = createSynapseEdges(22);
+    const authTape = createTape(48);
     let authTime = 0;
     let tickerVal = 96420;
 
     function tickAuthAnim() {
       if (!authView.classList.contains("hidden")) {
         const { ctx, w, h } = fitCanvas(authCanvas, 224);
-        if (!REDUCED_MOTION) authTime += 0.014;
-
-        drawBackdropGrid(ctx, w, h);
-        if (animMode === "both" || animMode === "market") {
-          drawMarketTape(ctx, w, h, authTape, authTime * 22, {
-            showVolume: true,
-            alphaScale: animMode === "both" ? 0.55 : 0.92,
-            candleW: 5,
-            gap: 12
-          });
-        }
-        if (animMode === "both" || animMode === "ai") {
-          const rx = Math.min(w * 0.34, 195);
-          const ry = Math.min(h * 0.42, 82);
-          drawCortexMesh(ctx, w * 0.5, h * 0.52, rx, ry, authTime, 0.95);
-          if (!REDUCED_MOTION) drawSynapseImpulses(ctx, w * 0.5, h * 0.52, rx, ry, authEdges, authTime, 0.9);
-        }
+        if (!REDUCED_MOTION) authTime += 0.015;
+        drawLuxuryScene(ctx, w, h, authTime, authTape, animMode);
 
         if (Math.random() > 0.85) {
           tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 32);
@@ -1528,34 +1363,19 @@
     }
     requestAnimationFrame(tickAuthAnim);
 
-    // Full-Screen Splash Controller
     const splashOverlay = document.getElementById("splashOverlay");
     const splashCanvas = document.getElementById("splashCanvas");
     const splashStatus = document.getElementById("splashStatus");
     const splashBar = document.getElementById("splashBar");
-    const splashTape = createSeededTape(74);
-    const splashEdges = createSynapseEdges(34);
+    const splashTape = createTape(72);
     let splashRAF = null;
     let splashTime = 0;
 
     function startSplashLoop() {
       function frame() {
         const { ctx, w, h } = fitCanvas(splashCanvas, window.innerHeight);
-        if (!REDUCED_MOTION) splashTime += 0.015;
-
-        drawBackdropGrid(ctx, w, h);
-        drawMarketTape(ctx, w, h, splashTape, splashTime * 28, {
-          showVolume: true,
-          alphaScale: 0.72,
-          candleW: 8,
-          gap: 16
-        });
-
-        const rx = Math.min(w * 0.28, 250);
-        const ry = Math.min(h * 0.24, 132);
-        drawCortexMesh(ctx, w * 0.5, h * 0.44, rx, ry, splashTime, 1);
-        if (!REDUCED_MOTION) drawSynapseImpulses(ctx, w * 0.5, h * 0.44, rx, ry, splashEdges, splashTime, 1);
-
+        if (!REDUCED_MOTION) splashTime += 0.016;
+        drawLuxuryScene(ctx, w, h, splashTime, splashTape, "both");
         splashRAF = requestAnimationFrame(frame);
       }
       frame();
@@ -1566,7 +1386,7 @@
       splashRAF = null;
     }
 
-    // Terminal Elements
+    // Terminal State
     const dashView = document.getElementById("dashView");
     const logoutBtn = document.getElementById("logoutBtn");
     const statusDot = document.getElementById("statusDot");
@@ -1608,8 +1428,7 @@
       document.getElementById("midPrice").textContent = `$${fmtMoney(price)}`;
       document.getElementById("spreadVal").textContent = `Spread ${spread}`;
 
-      let aHtml = "";
-      let aTot = 0;
+      let aHtml = "", aTot = 0;
       for (let i = 7; i >= 1; i--) {
         const p = price + i * 3.5;
         const sz = (0.05 + Math.random() * 1.4).toFixed(3);
@@ -1618,8 +1437,7 @@
       }
       asks.innerHTML = aHtml;
 
-      let bHtml = "";
-      let bTot = 0;
+      let bHtml = "", bTot = 0;
       for (let i = 1; i <= 7; i++) {
         const p = price - i * 3.5;
         const sz = (0.05 + Math.random() * 1.4).toFixed(3);
@@ -1641,16 +1459,12 @@
       ctx.strokeStyle = gridColor;
       ctx.lineWidth = 1;
       for (let y = 24; y < h - 20; y += 52) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w - 64, y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w - 64, y); ctx.stroke();
       }
 
       const maxP = Math.max(...candles.map((c) => c.high)) + 40;
       const minP = Math.min(...candles.map((c) => c.low)) - 40;
       const range = Math.max(maxP - minP, 1);
-
       const yOf = (p) => 16 + ((maxP - p) / range) * (h - 36);
       const plotW = w - 72;
       const step = plotW / candles.length;
@@ -1670,10 +1484,7 @@
 
         ctx.strokeStyle = col;
         ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.moveTo(x, yOf(c.high));
-        ctx.lineTo(x, yOf(c.low));
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, yOf(c.high)); ctx.lineTo(x, yOf(c.low)); ctx.stroke();
 
         const top = yOf(Math.max(c.open, c.close));
         const bot = yOf(Math.min(c.open, c.close));
@@ -1770,7 +1581,6 @@
       }, 950);
     }
 
-    // Login -> Staged Cortex Splash -> Terminal
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("emailInput").value.trim().toLowerCase();
@@ -1778,28 +1588,28 @@
       const errEl = document.getElementById("loginError");
 
       if (email !== LICENSE_EMAIL.toLowerCase() || pass !== LICENSE_PASS) {
-        errEl.textContent = "Invalid seat credentials. Verify your email and password.";
+        errEl.textContent = "Invalid mandate credentials. Verify your email and passphrase.";
         return;
       }
 
       errEl.textContent = "";
       splashOverlay.classList.remove("hidden");
-      splashBar.style.width = "6%";
-      splashStatus.textContent = "Verifying seat signature...";
+      splashBar.style.width = "8%";
+      splashStatus.textContent = "Authenticating sovereign seat...";
       startSplashLoop();
 
       const stages = [
-        [24, "Loading cortex weights (v3.4)..."],
-        [52, "Subscribing L2 BTC/USD orderbook delta..."],
-        [81, "Binding 50-broker FIX/REST router..."],
-        [100, "Workspace ready."]
+        [28, "Loading Aurum-3.4 execution weights..."],
+        [60, "Synchronizing BTC/USD prime depth..."],
+        [88, "Binding 50-broker FIX/REST router..."],
+        [100, "Desk ready."]
       ];
 
       stages.forEach(([pct, label], i) => {
         setTimeout(() => {
           splashBar.style.width = `${pct}%`;
           splashStatus.textContent = label;
-        }, 320 + i * 540);
+        }, 320 + i * 520);
       });
 
       setTimeout(() => {
@@ -1813,8 +1623,8 @@
         updateMetrics();
         drawCandles();
         renderOrderBook();
-        addLog("AUTH", "Seat verified. Ready for broker routing.");
-      }, 2480);
+        addLog("AUTH", "Mandate verified. Ready for prime routing.");
+      }, 2400);
     });
 
     logoutBtn.addEventListener("click", () => {
