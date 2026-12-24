@@ -9,23 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0a0c;
-      --surface: #121215;
-      --surface-subtle: #18181c;
-      --border: #26262c;
-      --border-strong: #383842;
-      --text: #f4f4f6;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --primary: #ffffff;
-      --primary-text: #0a0a0c;
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-subtle: #161920;
+      --border: #232732;
+      --border-strong: #343a4a;
+      --text: #f3f5f8;
+      --text-secondary: #9aa3b2;
+      --text-muted: #687080;
+      --primary: #f3f5f8;
+      --primary-text: #090a0d;
       --buy: #16a34a;
       --buy-soft: rgba(22, 163, 74, 0.14);
       --sell: #dc2626;
       --sell-soft: rgba(220, 38, 38, 0.14);
-      --grid-line: rgba(255, 255, 255, 0.06);
-      --node-line: rgba(255, 255, 255, 0.12);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --accent: #22d3ee;
+      --grid-line: rgba(255, 255, 255, 0.055);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --radius: 8px;
@@ -33,23 +33,23 @@
     }
 
     [data-theme="light"] {
-      --bg: #f6f7f9;
+      --bg: #f5f6f8;
       --surface: #ffffff;
-      --surface-subtle: #f3f4f6;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --text: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --primary: #111827;
+      --surface-subtle: #f1f3f6;
+      --border: #e2e6ec;
+      --border-strong: #cbd2dc;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #0f172a;
       --primary-text: #ffffff;
       --buy: #15803d;
       --buy-soft: rgba(21, 128, 61, 0.1);
       --sell: #b91c1c;
       --sell-soft: rgba(185, 28, 28, 0.1);
-      --grid-line: rgba(17, 24, 39, 0.06);
-      --node-line: rgba(17, 24, 39, 0.12);
-      --shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --accent: #0284c7;
+      --grid-line: rgba(15, 23, 42, 0.06);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,8 +81,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(14, 72, 118, 0.34) 0%, rgba(7, 13, 24, 0.92) 52%, #05070b 100%);
+      background: #04070d;
       overflow: hidden;
     }
 
@@ -98,69 +97,74 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 460px;
-      padding: 36px 28px 26px;
-      border-radius: 16px;
-      background: rgba(20, 26, 36, 0.62);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      max-width: 448px;
+      padding: 32px 28px 22px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(19, 25, 36, 0.78) 0%, rgba(11, 15, 23, 0.86) 100%);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(34, 211, 238, 0.08) inset,
+        0 1px 0 rgba(255, 255, 255, 0.14) inset;
       text-align: center;
-      color: #f4f7fb;
+      color: #f1f5f9;
     }
 
     .splash-title {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
       color: #ffffff;
     }
 
     .splash-sub {
-      font-size: 13px;
-      color: rgba(214, 224, 238, 0.78);
-      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: rgba(148, 163, 184, 0.92);
+      margin-bottom: 20px;
     }
 
     .splash-dots {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 16px;
     }
 
     .splash-dots span {
-      width: 11px;
-      height: 11px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #0ea5b7;
-      box-shadow: 0 0 14px rgba(14, 165, 183, 0.8);
-      animation: dotPulse 1.3s ease-in-out infinite;
+      background: #22d3ee;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+      animation: deskPulse 1.45s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
-    .splash-dots span:nth-child(2) { animation-delay: 0.18s; }
-    .splash-dots span:nth-child(3) { animation-delay: 0.36s; }
+    .splash-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .splash-dots span:nth-child(3) { animation-delay: 0.4s; }
 
-    @keyframes dotPulse {
-      0%, 80%, 100% { transform: scale(0.72); opacity: 0.45; }
-      40% { transform: scale(1.08); opacity: 1; }
+    @keyframes deskPulse {
+      0%, 100% { transform: scale(0.75); opacity: 0.35; }
+      50% { transform: scale(1.1); opacity: 1; }
     }
 
     .splash-status {
-      font-size: 13.5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 500;
-      color: #e6eef8;
-      margin-bottom: 22px;
-      min-height: 20px;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+      min-height: 18px;
+      letter-spacing: 0.01em;
     }
 
     .splash-track {
-      height: 5px;
+      height: 3px;
       width: 100%;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(148, 163, 184, 0.18);
       overflow: hidden;
       margin-bottom: 12px;
     }
@@ -169,17 +173,20 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #06b6d4, #22d3ee, #67e8f9);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.75);
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, #0891b2, #22d3ee);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .splash-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
-      color: rgba(203, 213, 225, 0.72);
+      font-size: 11.5px;
+      color: rgba(148, 163, 184, 0.78);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splash-dots span { animation: none; opacity: 0.85; }
     }
 
     /* Top Navigation */
@@ -296,11 +303,7 @@
       width: 100%;
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary);
-      border-color: var(--primary);
-      opacity: 0.92;
-    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
 
     .btn-buy {
       background: var(--buy);
@@ -418,7 +421,7 @@
 
     .telemetry-tabs {
       display: inline-flex;
-      gap: 4px;
+      gap: 3px;
       background: var(--surface);
       padding: 3px;
       border-radius: var(--radius-sm);
@@ -444,13 +447,13 @@
 
     .telemetry-canvas-wrap {
       position: relative;
-      background: #060b14;
+      background: #05080f;
     }
 
     #authAnimCanvas {
       display: block;
       width: 100%;
-      height: 220px;
+      height: 224px;
     }
 
     .telemetry-foot {
@@ -870,8 +873,8 @@
   </style>
 </head>
 <body>
-  <!-- Full-Screen Neural Brain & Candlestick Splash Overlay -->
-  <div id="splashOverlay" class="splash-overlay hidden">
+  <!-- Full-Screen Neural Cortex & Tape Splash Overlay -->
+  <div id="splashOverlay" class="splash-overlay hidden" role="dialog" aria-modal="true" aria-label="Workspace initialization">
     <canvas id="splashCanvas"></canvas>
     <div class="splash-card">
       <div class="splash-title">btc_dragon</div>
@@ -929,19 +932,19 @@
           <div class="telemetry-head">
             <div>
               <div class="card-title" style="margin-bottom:0;">Engine Telemetry</div>
-              <div class="text-muted" style="font-size:12px;">Live neural core &amp; candlestick stream</div>
+              <div class="text-muted" style="font-size:12px;">Cortex topology &amp; OHLCV tape</div>
             </div>
             <div class="telemetry-tabs" role="tablist">
               <button class="telemetry-tab active" type="button" data-anim-mode="both">Combined</button>
-              <button class="telemetry-tab" type="button" data-anim-mode="ai">Neural Core</button>
-              <button class="telemetry-tab" type="button" data-anim-mode="market">Market Flow</button>
+              <button class="telemetry-tab" type="button" data-anim-mode="ai">Cortex</button>
+              <button class="telemetry-tab" type="button" data-anim-mode="market">Tape</button>
             </div>
           </div>
           <div class="telemetry-canvas-wrap">
-            <canvas id="authAnimCanvas" width="620" height="220"></canvas>
+            <canvas id="authAnimCanvas"></canvas>
           </div>
           <div class="telemetry-foot">
-            <span>NEURAL CORE: ACTIVE · LATENCY: 11ms</span>
+            <span>MODEL: CORTEX-3.4 · RTT: 11ms</span>
             <span>REGIME: ACCUMULATION · CONF: 84.2%</span>
           </div>
         </section>
@@ -1101,7 +1104,7 @@
           <span class="chart-title">BTC/USD · M1 Candles</span>
           <span class="ohlc-bar" id="ohlcReadout">O 96420.0  H 96480.0  L 96390.0  C 96420.0</span>
         </div>
-        <canvas id="chartCanvas" width="840" height="290"></canvas>
+        <canvas id="chartCanvas"></canvas>
       </div>
 
       <div class="activity-section">
@@ -1157,6 +1160,7 @@
   <script>
     const LICENSE_EMAIL = "joseeruitha@gmail.com";
     const LICENSE_PASS = "@Ruithafx254";
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const BROKERS = [
       "Binance", "Coinbase Advanced", "Kraken Pro", "Bybit", "OKX",
@@ -1183,6 +1187,20 @@
 
     function fmtMoney(n) {
       return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fitCanvas(canvas, cssHeight) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.round(rect.width || canvas.clientWidth || 600));
+      const h = Math.max(1, Math.round(cssHeight || rect.height || 220));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
     }
 
     themeBtn.addEventListener("click", () => {
@@ -1218,7 +1236,6 @@
       vaultBtnState.textContent = isOpen ? "HIDDEN" : "VISIBLE";
     });
 
-    // Copy buttons
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const el = document.getElementById(btn.dataset.copy);
@@ -1230,7 +1247,6 @@
       });
     });
 
-    // Terminal tabs
     document.querySelectorAll(".tab-btn").forEach((t) => {
       t.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
@@ -1241,147 +1257,227 @@
       });
     });
 
-    // Shared Neural Brain + Candlestick Renderer
-    function createBrainParticles(count) {
+    // -------------------------------------------------------------------------
+    // Cortex + OHLCV Tape Renderer (anatomical lobes, gyri ridges, depth fade)
+    // -------------------------------------------------------------------------
+    function createSeededTape(count) {
+      let price = 0.54;
+      return Array.from({ length: count }, (_, i) => {
+        const drift = Math.sin(i * 0.32) * 0.045 + (Math.random() - 0.5) * 0.095;
+        const open = price;
+        const close = Math.max(0.22, Math.min(0.76, open + drift));
+        const high = Math.min(open, close) - Math.random() * 0.075;
+        const low = Math.max(open, close) + Math.random() * 0.075;
+        const vol = 0.25 + Math.random() * 0.75;
+        price = close;
+        return { open, close, high, low, vol, bull: close < open };
+      });
+    }
+
+    function createSynapseEdges(count) {
       return Array.from({ length: count }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        vx: (Math.random() - 0.5) * 0.0012,
-        vy: (Math.random() - 0.5) * 0.0012,
-        r: 1 + Math.random() * 1.8
+        side: Math.random() > 0.5 ? 1 : -1,
+        angleA: -2.4 + Math.random() * 4.2,
+        radiusA: 0.28 + Math.random() * 0.62,
+        angleB: -2.4 + Math.random() * 4.2,
+        radiusB: 0.28 + Math.random() * 0.62,
+        phase: Math.random(),
+        speed: 0.28 + Math.random() * 0.35
       }));
     }
 
-    function createBgCandles(count) {
-      let y = 0.56;
-      return Array.from({ length: count }, (_, i) => {
-        const open = y;
-        const delta = (Math.random() - 0.48) * 0.14;
-        const close = Math.max(0.24, Math.min(0.78, open + delta));
-        const high = Math.min(open, close) - Math.random() * 0.09;
-        const low = Math.max(open, close) + Math.random() * 0.09;
-        y = close;
-        return { x: i / count, open, close, high, low, bull: close < open };
+    function buildLobeContour(cx, cy, rx, ry, side, t) {
+      const pts = [];
+      const steps = 44;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        // Sagittal-ish profile from frontal (-PI*0.85) to occipital/temporal
+        const theta = -Math.PI * 0.88 + u * Math.PI * 1.56;
+        const gyrus =
+          Math.sin(u * Math.PI * 11 + side * 0.8) * 0.045 +
+          Math.cos(u * Math.PI * 23 - t * 0.35) * 0.014;
+        // Flatten base slightly, keep frontal pole rounded
+        const baseFlatten = Math.sin(theta) > 0.55 ? 0.84 : 1.0;
+        const rScale = 1 + gyrus;
+        const x = cx + side * Math.abs(Math.cos(theta)) * rx * rScale * (theta < -0.2 ? 1.06 : 0.96);
+        const y = cy + Math.sin(theta) * ry * rScale * baseFlatten;
+        pts.push({ x, y });
+      }
+      return pts;
+    }
+
+    function drawCortexMesh(ctx, cx, cy, rx, ry, t, alphaScale = 1) {
+      ctx.save();
+
+      // Atmospheric depth glow behind cortex
+      const glow = ctx.createRadialGradient(cx, cy - ry * 0.1, rx * 0.05, cx, cy, rx * 1.35);
+      glow.addColorStop(0, `rgba(14, 165, 233, ${0.18 * alphaScale})`);
+      glow.addColorStop(0.55, `rgba(8, 47, 73, ${0.11 * alphaScale})`);
+      glow.addColorStop(1, "rgba(4, 7, 13, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 1.35, ry * 1.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Left & right hemisphere contours + internal sulci striations
+      [-1, 1].forEach((side) => {
+        const contour = buildLobeContour(cx, cy, rx * 0.62, ry * 0.72, side, t);
+
+        // Outer cortical rim
+        ctx.beginPath();
+        contour.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = `rgba(125, 211, 252, ${0.42 * alphaScale})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Inner folding shells (depth perspective)
+        [0.76, 0.52].forEach((scale, sIdx) => {
+          ctx.beginPath();
+          contour.forEach((p, idx) => {
+            const sx = cx + (p.x - cx) * scale;
+            const sy = cy + (p.y - cy) * (scale + sIdx * 0.03);
+            if (idx === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          });
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.22 - sIdx * 0.06) * alphaScale})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Longitudinal fissure & radial sulcus fibers
+        for (let i = 3; i < contour.length - 3; i += 4) {
+          const p = contour[i];
+          const hubX = cx + side * rx * 0.06;
+          const hubY = cy + ry * 0.14;
+          ctx.beginPath();
+          ctx.moveTo(hubX, hubY);
+          ctx.quadraticCurveTo(
+            (hubX + p.x) * 0.5 + side * 6,
+            (hubY + p.y) * 0.5 - 5,
+            p.x,
+            p.y
+          );
+          ctx.strokeStyle = `rgba(34, 211, 238, ${0.11 * alphaScale})`;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        }
+      });
+
+      // Cerebellum & brainstem (lower posterior silhouette)
+      ctx.beginPath();
+      ctx.ellipse(cx + rx * 0.24, cy + ry * 0.66, rx * 0.22, ry * 0.16, 0.12, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(56, 189, 248, ${0.28 * alphaScale})`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      for (let r = -2; r <= 2; r++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + rx * 0.08, cy + ry * (0.66 + r * 0.035));
+        ctx.lineTo(cx + rx * 0.4, cy + ry * (0.66 + r * 0.035));
+        ctx.strokeStyle = `rgba(125, 211, 252, ${0.16 * alphaScale})`;
+        ctx.lineWidth = 0.75;
+        ctx.stroke();
+      }
+
+      // Corpus callosum bridge
+      ctx.beginPath();
+      ctx.moveTo(cx - rx * 0.24, cy + ry * 0.14);
+      ctx.quadraticCurveTo(cx, cy - ry * 0.16, cx + rx * 0.25, cy + ry * 0.14);
+      ctx.strokeStyle = `rgba(186, 230, 253, ${0.3 * alphaScale})`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawSynapseImpulses(ctx, cx, cy, rx, ry, edges, t, alphaScale = 1) {
+      edges.forEach((e) => {
+        const p = (t * e.speed + e.phase) % 1;
+        const ax = cx + e.side * Math.cos(e.angleA) * rx * 0.56 * e.radiusA;
+        const ay = cy + Math.sin(e.angleA) * ry * 0.62 * e.radiusA;
+        const bx = cx + e.side * Math.cos(e.angleB) * rx * 0.56 * e.radiusB;
+        const by = cy + Math.sin(e.angleB) * ry * 0.62 * e.radiusB;
+
+        const x = ax + (bx - ax) * p;
+        const y = ay + (by - ay) * p;
+        const env = Math.sin(p * Math.PI);
+
+        ctx.fillStyle = `rgba(224, 242, 254, ${0.78 * env * alphaScale})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.5 + env * 1.1, 0, Math.PI * 2);
+        ctx.fill();
       });
     }
 
-    function drawNeuralScene(ctx, w, h, t, particles, bgCandles, mode = "both") {
-      ctx.clearRect(0, 0, w, h);
+    function drawMarketTape(ctx, w, h, tape, scrollPx, opts = {}) {
+      const { showVolume = true, alphaScale = 1, candleW = 7, gap = 14 } = opts;
+      const totalSpan = tape.length * gap;
+      const offset = ((scrollPx % totalSpan) + totalSpan) % totalSpan;
 
-      // Deep radial backdrop
-      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.44, 10, w * 0.5, h * 0.44, Math.max(w, h) * 0.65);
-      bgGrad.addColorStop(0, "rgba(18, 92, 146, 0.32)");
-      bgGrad.addColorStop(0.55, "rgba(7, 16, 30, 0.94)");
-      bgGrad.addColorStop(1, "#04070d");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Red & cyan drifting candlesticks
-      if (mode === "both" || mode === "market") {
-        const step = w / bgCandles.length;
-        bgCandles.forEach((c, i) => {
-          const x = ((i * step - t * 14) % w + w) % w;
-          const color = c.bull ? "rgba(34, 211, 238, 0.38)" : "rgba(239, 68, 68, 0.46)";
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(x, c.high * h);
-          ctx.lineTo(x, c.low * h);
-          ctx.stroke();
-
-          ctx.fillStyle = color;
-          const top = Math.min(c.open, c.close) * h;
-          const bodyH = Math.max(4, Math.abs(c.close - c.open) * h);
-          ctx.fillRect(x - 3, top, 6, bodyH);
+      // Volume baseline
+      if (showVolume) {
+        const volTop = h * 0.76;
+        tape.forEach((c, i) => {
+          const x = ((i * gap - offset) % totalSpan + totalSpan) % totalSpan - gap;
+          if (x < -20 || x > w + 20) return;
+          const vh = c.vol * (h * 0.16);
+          ctx.fillStyle = c.bull
+            ? `rgba(34, 211, 238, ${0.14 * alphaScale})`
+            : `rgba(239, 68, 68, ${0.16 * alphaScale})`;
+          ctx.fillRect(x - candleW * 0.4, h - vh, candleW * 0.8, vh);
         });
       }
 
-      // Drifting network particles
-      particles.forEach((p) => {
-        p.x = (p.x + p.vx + 1) % 1;
-        p.y = (p.y + p.vy + 1) % 1;
-      });
+      // OHLC candles with depth vignette fade
+      tape.forEach((c, i) => {
+        const x = ((i * gap - offset) % totalSpan + totalSpan) % totalSpan - gap;
+        if (x < -20 || x > w + 20) return;
 
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        const ax = a.x * w, ay = a.y * h;
-        ctx.fillStyle = "rgba(103, 232, 249, 0.55)";
+        const edgeDist = Math.min(x, w - x);
+        const edgeFade = Math.max(0.15, Math.min(1, edgeDist / 110));
+        const a = alphaScale * edgeFade;
+
+        const yHigh = c.high * h;
+        const yLow = c.low * h;
+        const yOpen = c.open * h;
+        const yClose = c.close * h;
+        const top = Math.min(yOpen, yClose);
+        const bodyH = Math.max(2.5, Math.abs(yClose - yOpen));
+
+        const wickCol = c.bull ? `rgba(56, 189, 248, ${0.42 * a})` : `rgba(248, 113, 113, ${0.46 * a})`;
+        const bodyCol = c.bull ? `rgba(14, 165, 233, ${0.56 * a})` : `rgba(220, 38, 38, ${0.62 * a})`;
+
+        ctx.strokeStyle = wickCol;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.arc(ax, ay, a.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dx = (a.x - b.x) * w;
-          const dy = (a.y - b.y) * h;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 110) {
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 110) * 0.22})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(ax, ay);
-            ctx.lineTo(b.x * w, b.y * h);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Glowing neural brain wireframe silhouette
-      if (mode === "both" || mode === "ai") {
-        const cx = w * 0.5;
-        const cy = h * 0.48;
-        const rx = Math.min(w * 0.34, 210);
-        const ry = Math.min(h * 0.32, 115);
-
-        ctx.save();
-        ctx.translate(cx, cy);
-
-        // Soft halo
-        const halo = ctx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx * 1.2);
-        halo.addColorStop(0, "rgba(34, 211, 238, 0.26)");
-        halo.addColorStop(0.6, "rgba(14, 165, 233, 0.08)");
-        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx * 1.2, ry * 1.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Brain lobe arcs & pulsing synapses
-        for (let k = 0; k < 18; k++) {
-          const ang = (k / 18) * Math.PI * 2;
-          const wave = Math.sin(t * 1.6 + k * 0.9) * 0.06;
-          const px = Math.cos(ang) * rx * (0.92 + wave);
-          const py = Math.sin(ang) * ry * (0.86 + wave);
-
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.arc(px * 0.52, py * 0.52, 22 + (k % 3) * 8, ang - 0.9, ang + 0.9);
-          ctx.stroke();
-
-          if (Math.sin(t * 2.5 + k * 1.3) > 0.45) {
-            ctx.fillStyle = "#e0f2fe";
-            ctx.shadowColor = "#22d3ee";
-            ctx.shadowBlur = 10;
-            ctx.beginPath();
-            ctx.arc(px * 0.72, py * 0.72, 2.6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-          }
-        }
-
-        // Stem contour
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(rx * 0.12, ry * 0.75);
-        ctx.quadraticCurveTo(rx * 0.18, ry * 1.35, rx * 0.02, ry * 1.55);
+        ctx.moveTo(x, yHigh);
+        ctx.lineTo(x, yLow);
         ctx.stroke();
-        ctx.restore();
+
+        ctx.fillStyle = bodyCol;
+        ctx.fillRect(x - candleW / 2, top, candleW, bodyH);
+      });
+    }
+
+    function drawBackdropGrid(ctx, w, h) {
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.45, Math.max(w, h) * 0.72);
+      grad.addColorStop(0, "#0b1929");
+      grad.addColorStop(0.55, "#060c16");
+      grad.addColorStop(1, "#030509");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.045)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 64) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
     }
 
-    // Login Telemetry Preview Animation
+    // Login Telemetry Preview
     let animMode = "both";
     document.querySelectorAll(".telemetry-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1392,19 +1488,35 @@
     });
 
     const authCanvas = document.getElementById("authAnimCanvas");
-    const actx = authCanvas.getContext("2d");
     const authView = document.getElementById("authView");
-    const authParticles = createBrainParticles(34);
-    const authCandles = createBgCandles(28);
+    const authTape = createSeededTape(52);
+    const authEdges = createSynapseEdges(22);
     let authTime = 0;
     let tickerVal = 96420;
 
     function tickAuthAnim() {
-      authTime += 0.018;
       if (!authView.classList.contains("hidden")) {
-        drawNeuralScene(actx, authCanvas.width, authCanvas.height, authTime, authParticles, authCandles, animMode);
-        if (Math.random() > 0.8) {
-          tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 35);
+        const { ctx, w, h } = fitCanvas(authCanvas, 224);
+        if (!REDUCED_MOTION) authTime += 0.014;
+
+        drawBackdropGrid(ctx, w, h);
+        if (animMode === "both" || animMode === "market") {
+          drawMarketTape(ctx, w, h, authTape, authTime * 22, {
+            showVolume: true,
+            alphaScale: animMode === "both" ? 0.55 : 0.92,
+            candleW: 5,
+            gap: 12
+          });
+        }
+        if (animMode === "both" || animMode === "ai") {
+          const rx = Math.min(w * 0.34, 195);
+          const ry = Math.min(h * 0.42, 82);
+          drawCortexMesh(ctx, w * 0.5, h * 0.52, rx, ry, authTime, 0.95);
+          if (!REDUCED_MOTION) drawSynapseImpulses(ctx, w * 0.5, h * 0.52, rx, ry, authEdges, authTime, 0.9);
+        }
+
+        if (Math.random() > 0.85) {
+          tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 32);
           const pct = ((tickerVal - 95050) / 95050) * 100;
           document.getElementById("authTickerPrice").textContent = `$${fmtMoney(tickerVal)}`;
           const dEl = document.getElementById("authTickerDelta");
@@ -1414,30 +1526,36 @@
       }
       requestAnimationFrame(tickAuthAnim);
     }
-    tickAuthAnim();
+    requestAnimationFrame(tickAuthAnim);
 
-    // Full-Screen Splash Animation Controller
+    // Full-Screen Splash Controller
     const splashOverlay = document.getElementById("splashOverlay");
     const splashCanvas = document.getElementById("splashCanvas");
-    const sctx = splashCanvas.getContext("2d");
     const splashStatus = document.getElementById("splashStatus");
     const splashBar = document.getElementById("splashBar");
-    const splashParticles = createBrainParticles(56);
-    const splashCandles = createBgCandles(38);
+    const splashTape = createSeededTape(74);
+    const splashEdges = createSynapseEdges(34);
     let splashRAF = null;
     let splashTime = 0;
 
-    function resizeSplash() {
-      splashCanvas.width = window.innerWidth;
-      splashCanvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeSplash);
-
     function startSplashLoop() {
-      resizeSplash();
       function frame() {
-        splashTime += 0.022;
-        drawNeuralScene(sctx, splashCanvas.width, splashCanvas.height, splashTime, splashParticles, splashCandles, "both");
+        const { ctx, w, h } = fitCanvas(splashCanvas, window.innerHeight);
+        if (!REDUCED_MOTION) splashTime += 0.015;
+
+        drawBackdropGrid(ctx, w, h);
+        drawMarketTape(ctx, w, h, splashTape, splashTime * 28, {
+          showVolume: true,
+          alphaScale: 0.72,
+          candleW: 8,
+          gap: 16
+        });
+
+        const rx = Math.min(w * 0.28, 250);
+        const ry = Math.min(h * 0.24, 132);
+        drawCortexMesh(ctx, w * 0.5, h * 0.44, rx, ry, splashTime, 1);
+        if (!REDUCED_MOTION) drawSynapseImpulses(ctx, w * 0.5, h * 0.44, rx, ry, splashEdges, splashTime, 1);
+
         splashRAF = requestAnimationFrame(frame);
       }
       frame();
@@ -1457,7 +1575,6 @@
     const tradesBody = document.getElementById("tradesBody");
     const logList = document.getElementById("tab-logs");
     const canvas = document.getElementById("chartCanvas");
-    const ctx = canvas.getContext("2d");
 
     let running = false;
     let timer = null;
@@ -1513,9 +1630,8 @@
     }
 
     function drawCandles() {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+      if (dashView.classList.contains("hidden")) return;
+      const { ctx, w, h } = fitCanvas(canvas, 290);
 
       const gridColor = getCSS("--grid-line");
       const buyColor = getCSS("--buy");
@@ -1569,6 +1685,8 @@
       document.getElementById("ohlcReadout").textContent =
         `O ${last.open.toFixed(1)}   H ${last.high.toFixed(1)}   L ${last.low.toFixed(1)}   C ${last.close.toFixed(1)}`;
     }
+
+    window.addEventListener("resize", drawCandles);
 
     function updateMetrics() {
       document.getElementById("priceVal").textContent = `$${fmtMoney(price)}`;
@@ -1652,7 +1770,7 @@
       }, 950);
     }
 
-    // Login -> Full-Screen Neural Brain Splash -> Terminal
+    // Login -> Staged Cortex Splash -> Terminal
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("emailInput").value.trim().toLowerCase();
@@ -1666,22 +1784,22 @@
 
       errEl.textContent = "";
       splashOverlay.classList.remove("hidden");
-      splashBar.style.width = "8%";
-      splashStatus.textContent = "Initializing btc_dragon...";
+      splashBar.style.width = "6%";
+      splashStatus.textContent = "Verifying seat signature...";
       startSplashLoop();
 
-      const steps = [
-        [28, "Initializing btc_dragon..."],
-        [56, "Synchronizing BTC/USD neural feed..."],
-        [84, "Mounting 50-broker execution router..."],
+      const stages = [
+        [24, "Loading cortex weights (v3.4)..."],
+        [52, "Subscribing L2 BTC/USD orderbook delta..."],
+        [81, "Binding 50-broker FIX/REST router..."],
         [100, "Workspace ready."]
       ];
 
-      steps.forEach(([pct, label], i) => {
+      stages.forEach(([pct, label], i) => {
         setTimeout(() => {
           splashBar.style.width = `${pct}%`;
           splashStatus.textContent = label;
-        }, 350 + i * 520);
+        }, 320 + i * 540);
       });
 
       setTimeout(() => {
@@ -1696,7 +1814,7 @@
         drawCandles();
         renderOrderBook();
         addLog("AUTH", "Seat verified. Ready for broker routing.");
-      }, 2400);
+      }, 2480);
     });
 
     logoutBtn.addEventListener("click", () => {
