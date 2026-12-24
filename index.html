@@ -72,6 +72,116 @@
 
     .hidden { display: none !important; }
 
+    /* Full-Screen Initialization Splash Overlay */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(14, 72, 118, 0.34) 0%, rgba(7, 13, 24, 0.92) 52%, #05070b 100%);
+      overflow: hidden;
+    }
+
+    #splashCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .splash-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      padding: 36px 28px 26px;
+      border-radius: 16px;
+      background: rgba(20, 26, 36, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+      color: #f4f7fb;
+    }
+
+    .splash-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .splash-sub {
+      font-size: 13px;
+      color: rgba(214, 224, 238, 0.78);
+      margin-bottom: 18px;
+    }
+
+    .splash-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .splash-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #0ea5b7;
+      box-shadow: 0 0 14px rgba(14, 165, 183, 0.8);
+      animation: dotPulse 1.3s ease-in-out infinite;
+    }
+
+    .splash-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .splash-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.72); opacity: 0.45; }
+      40% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .splash-status {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #e6eef8;
+      margin-bottom: 22px;
+      min-height: 20px;
+    }
+
+    .splash-track {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .splash-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, #22d3ee, #67e8f9);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.75);
+      transition: width 0.25s ease;
+    }
+
+    .splash-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.72);
+    }
+
     /* Top Navigation */
     .navbar {
       height: 56px;
@@ -293,11 +403,8 @@
       margin-bottom: 18px;
     }
 
-    /* AI Structure & Market Canvas on Login */
-    .telemetry-card {
-      padding: 0;
-      overflow: hidden;
-    }
+    /* Telemetry Preview on Login */
+    .telemetry-card { padding: 0; overflow: hidden; }
 
     .telemetry-head {
       display: flex;
@@ -337,13 +444,13 @@
 
     .telemetry-canvas-wrap {
       position: relative;
-      background: var(--surface);
+      background: #060b14;
     }
 
     #authAnimCanvas {
       display: block;
       width: 100%;
-      height: 210px;
+      height: 220px;
     }
 
     .telemetry-foot {
@@ -491,33 +598,6 @@
       font-size: 12.5px;
       color: var(--sell);
       margin-bottom: 8px;
-    }
-
-    .auth-progress {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .progress-track {
-      height: 4px;
-      width: 100%;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.28s ease;
     }
 
     /* Terminal Workspace */
@@ -790,6 +870,28 @@
   </style>
 </head>
 <body>
+  <!-- Full-Screen Neural Brain & Candlestick Splash Overlay -->
+  <div id="splashOverlay" class="splash-overlay hidden">
+    <canvas id="splashCanvas"></canvas>
+    <div class="splash-card">
+      <div class="splash-title">btc_dragon</div>
+      <div class="splash-sub">btc_dragon Trading Workspace</div>
+      <div class="splash-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="splash-status" id="splashStatus">Initializing btc_dragon...</div>
+      <div class="splash-track">
+        <div class="splash-bar" id="splashBar"></div>
+      </div>
+      <div class="splash-footer">
+        <span id="splashFooterLeft">Preparing workspace</span>
+        <span>Please wait</span>
+      </div>
+    </div>
+  </div>
+
   <header class="navbar">
     <div class="brand">
       <span class="brand-mark">B</span>
@@ -822,26 +924,25 @@
     </div>
 
     <div class="auth-grid">
-      <!-- Left Column: Animated AI Structure + Market Movement + Hidden Purchase Vault -->
       <div class="stack">
         <section class="card telemetry-card">
           <div class="telemetry-head">
             <div>
               <div class="card-title" style="margin-bottom:0;">Engine Telemetry</div>
-              <div class="text-muted" style="font-size:12px;">Live structural graph &amp; orderflow stream</div>
+              <div class="text-muted" style="font-size:12px;">Live neural core &amp; candlestick stream</div>
             </div>
             <div class="telemetry-tabs" role="tablist">
               <button class="telemetry-tab active" type="button" data-anim-mode="both">Combined</button>
-              <button class="telemetry-tab" type="button" data-anim-mode="ai">AI Graph</button>
+              <button class="telemetry-tab" type="button" data-anim-mode="ai">Neural Core</button>
               <button class="telemetry-tab" type="button" data-anim-mode="market">Market Flow</button>
             </div>
           </div>
           <div class="telemetry-canvas-wrap">
-            <canvas id="authAnimCanvas" width="620" height="210"></canvas>
+            <canvas id="authAnimCanvas" width="620" height="220"></canvas>
           </div>
           <div class="telemetry-foot">
-            <span id="aiNodeReadout">NODES: 4 LAYERS · LATENCY: 11ms</span>
-            <span id="aiSignalReadout">REGIME: ACCUMULATION · CONF: 84.2%</span>
+            <span>NEURAL CORE: ACTIVE · LATENCY: 11ms</span>
+            <span>REGIME: ACCUMULATION · CONF: 84.2%</span>
           </div>
         </section>
 
@@ -909,13 +1010,6 @@
 
         <div class="error-text" id="loginError"></div>
         <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Authenticate &amp; Launch</button>
-
-        <div id="authProgressBox" class="auth-progress hidden">
-          <div id="authStepLabel">Verifying seat signature...</div>
-          <div class="progress-track">
-            <div class="progress-fill" id="authProgressFill"></div>
-          </div>
-        </div>
       </form>
     </div>
   </main>
@@ -1147,7 +1241,147 @@
       });
     });
 
-    // Login animation mode tabs
+    // Shared Neural Brain + Candlestick Renderer
+    function createBrainParticles(count) {
+      return Array.from({ length: count }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.0012,
+        vy: (Math.random() - 0.5) * 0.0012,
+        r: 1 + Math.random() * 1.8
+      }));
+    }
+
+    function createBgCandles(count) {
+      let y = 0.56;
+      return Array.from({ length: count }, (_, i) => {
+        const open = y;
+        const delta = (Math.random() - 0.48) * 0.14;
+        const close = Math.max(0.24, Math.min(0.78, open + delta));
+        const high = Math.min(open, close) - Math.random() * 0.09;
+        const low = Math.max(open, close) + Math.random() * 0.09;
+        y = close;
+        return { x: i / count, open, close, high, low, bull: close < open };
+      });
+    }
+
+    function drawNeuralScene(ctx, w, h, t, particles, bgCandles, mode = "both") {
+      ctx.clearRect(0, 0, w, h);
+
+      // Deep radial backdrop
+      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.44, 10, w * 0.5, h * 0.44, Math.max(w, h) * 0.65);
+      bgGrad.addColorStop(0, "rgba(18, 92, 146, 0.32)");
+      bgGrad.addColorStop(0.55, "rgba(7, 16, 30, 0.94)");
+      bgGrad.addColorStop(1, "#04070d");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Red & cyan drifting candlesticks
+      if (mode === "both" || mode === "market") {
+        const step = w / bgCandles.length;
+        bgCandles.forEach((c, i) => {
+          const x = ((i * step - t * 14) % w + w) % w;
+          const color = c.bull ? "rgba(34, 211, 238, 0.38)" : "rgba(239, 68, 68, 0.46)";
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x, c.high * h);
+          ctx.lineTo(x, c.low * h);
+          ctx.stroke();
+
+          ctx.fillStyle = color;
+          const top = Math.min(c.open, c.close) * h;
+          const bodyH = Math.max(4, Math.abs(c.close - c.open) * h);
+          ctx.fillRect(x - 3, top, 6, bodyH);
+        });
+      }
+
+      // Drifting network particles
+      particles.forEach((p) => {
+        p.x = (p.x + p.vx + 1) % 1;
+        p.y = (p.y + p.vy + 1) % 1;
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        const ax = a.x * w, ay = a.y * h;
+        ctx.fillStyle = "rgba(103, 232, 249, 0.55)";
+        ctx.beginPath();
+        ctx.arc(ax, ay, a.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = (a.x - b.x) * w;
+          const dy = (a.y - b.y) * h;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 110) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(b.x * w, b.y * h);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Glowing neural brain wireframe silhouette
+      if (mode === "both" || mode === "ai") {
+        const cx = w * 0.5;
+        const cy = h * 0.48;
+        const rx = Math.min(w * 0.34, 210);
+        const ry = Math.min(h * 0.32, 115);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Soft halo
+        const halo = ctx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx * 1.2);
+        halo.addColorStop(0, "rgba(34, 211, 238, 0.26)");
+        halo.addColorStop(0.6, "rgba(14, 165, 233, 0.08)");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * 1.2, ry * 1.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Brain lobe arcs & pulsing synapses
+        for (let k = 0; k < 18; k++) {
+          const ang = (k / 18) * Math.PI * 2;
+          const wave = Math.sin(t * 1.6 + k * 0.9) * 0.06;
+          const px = Math.cos(ang) * rx * (0.92 + wave);
+          const py = Math.sin(ang) * ry * (0.86 + wave);
+
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(px * 0.52, py * 0.52, 22 + (k % 3) * 8, ang - 0.9, ang + 0.9);
+          ctx.stroke();
+
+          if (Math.sin(t * 2.5 + k * 1.3) > 0.45) {
+            ctx.fillStyle = "#e0f2fe";
+            ctx.shadowColor = "#22d3ee";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(px * 0.72, py * 0.72, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+        }
+
+        // Stem contour
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(rx * 0.12, ry * 0.75);
+        ctx.quadraticCurveTo(rx * 0.18, ry * 1.35, rx * 0.02, ry * 1.55);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // Login Telemetry Preview Animation
     let animMode = "both";
     document.querySelectorAll(".telemetry-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1157,136 +1391,62 @@
       });
     });
 
-    // Animated AI Structure + Market Flow on Auth Screen
     const authCanvas = document.getElementById("authAnimCanvas");
     const actx = authCanvas.getContext("2d");
     const authView = document.getElementById("authView");
+    const authParticles = createBrainParticles(34);
+    const authCandles = createBgCandles(28);
+    let authTime = 0;
+    let tickerVal = 96420;
 
-    const layers = [
-      [0.2, 0.42, 0.64, 0.84],
-      [0.16, 0.36, 0.56, 0.75, 0.9],
-      [0.24, 0.48, 0.72, 0.88],
-      [0.36, 0.68]
-    ];
-    const flowSeries = Array.from({ length: 64 }, (_, i) => 96420 + Math.sin(i * 0.22) * 140);
-    let animPhase = 0;
-
-    function tickAuthAnimation() {
+    function tickAuthAnim() {
+      authTime += 0.018;
       if (!authView.classList.contains("hidden")) {
-        const w = authCanvas.width;
-        const h = authCanvas.height;
-        actx.clearRect(0, 0, w, h);
-
-        const grid = getCSS("--grid-line");
-        const nodeLine = getCSS("--node-line");
-        const textCol = getCSS("--text");
-        const mutedCol = getCSS("--text-muted");
-        const buyCol = getCSS("--buy");
-
-        // Subtle grid
-        actx.strokeStyle = grid;
-        actx.lineWidth = 1;
-        for (let x = 0; x < w; x += 48) {
-          actx.beginPath(); actx.moveTo(x, 0); actx.lineTo(x, h); actx.stroke();
-        }
-        for (let y = 0; y < h; y += 42) {
-          actx.beginPath(); actx.moveTo(0, y); actx.lineTo(w, y); actx.stroke();
-        }
-
-        animPhase += 0.035;
-        if (Math.random() > 0.65) {
-          const prev = flowSeries[flowSeries.length - 1];
-          const next = Math.max(50000, prev + (Math.random() - 0.49) * 42);
-          flowSeries.push(next);
-          flowSeries.shift();
-          const pct = ((next - 95050) / 95050 * 100);
-          document.getElementById("authTickerPrice").textContent = `$${fmtMoney(next)}`;
-          const deltaEl = document.getElementById("authTickerDelta");
-          deltaEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
-          deltaEl.className = pct >= 0 ? "text-buy" : "text-sell";
-        }
-
-        const drawAI = (leftX, spanW) => {
-          const coords = layers.map((ys, li) =>
-            ys.map((yf, ni) => ({
-              x: leftX + (li / (layers.length - 1)) * spanW,
-              y: 20 + yf * (h - 40),
-              li,
-              ni
-            }))
-          );
-
-          // Connections + moving signal pulses
-          for (let l = 0; l < coords.length - 1; l++) {
-            coords[l].forEach((a, i) => {
-              coords[l + 1].forEach((b, j) => {
-                actx.strokeStyle = nodeLine;
-                actx.lineWidth = 1;
-                actx.beginPath();
-                actx.moveTo(a.x, a.y);
-                actx.lineTo(b.x, b.y);
-                actx.stroke();
-
-                const pulseT = (animPhase * 0.45 + (i + j) * 0.23 + l * 0.3) % 1;
-                if (((i + j + l) % 3) === 0) {
-                  const px = a.x + (b.x - a.x) * pulseT;
-                  const py = a.y + (b.y - a.y) * pulseT;
-                  actx.fillStyle = buyCol;
-                  actx.beginPath();
-                  actx.arc(px, py, 2.2, 0, Math.PI * 2);
-                  actx.fill();
-                }
-              });
-            });
-          }
-
-          coords.flat().forEach((n, idx) => {
-            const active = Math.sin(animPhase * 1.7 + idx * 0.7) > 0.35;
-            actx.fillStyle = active ? textCol : mutedCol;
-            actx.beginPath();
-            actx.arc(n.x, n.y, active ? 4.4 : 3.2, 0, Math.PI * 2);
-            actx.fill();
-          });
-        };
-
-        const drawFlow = (leftX, spanW) => {
-          const minV = Math.min(...flowSeries) - 25;
-          const maxV = Math.max(...flowSeries) + 25;
-          const rng = Math.max(maxV - minV, 1);
-
-          actx.beginPath();
-          flowSeries.forEach((v, i) => {
-            const x = leftX + (i / (flowSeries.length - 1)) * spanW;
-            const y = h - 22 - ((v - minV) / rng) * (h - 44);
-            if (i === 0) actx.moveTo(x, y);
-            else actx.lineTo(x, y);
-          });
-          actx.strokeStyle = textCol;
-          actx.lineWidth = 1.8;
-          actx.stroke();
-
-          const lastX = leftX + spanW;
-          const lastY = h - 22 - ((flowSeries[flowSeries.length - 1] - minV) / rng) * (h - 44);
-          actx.fillStyle = buyCol;
-          actx.beginPath();
-          actx.arc(lastX, lastY, 4, 0, Math.PI * 2);
-          actx.fill();
-        };
-
-        if (animMode === "both") {
-          drawAI(28, w * 0.43);
-          actx.strokeStyle = grid;
-          actx.beginPath(); actx.moveTo(w * 0.51, 14); actx.lineTo(w * 0.51, h - 14); actx.stroke();
-          drawFlow(w * 0.54, w * 0.42);
-        } else if (animMode === "ai") {
-          drawAI(36, w - 72);
-        } else {
-          drawFlow(24, w - 48);
+        drawNeuralScene(actx, authCanvas.width, authCanvas.height, authTime, authParticles, authCandles, animMode);
+        if (Math.random() > 0.8) {
+          tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 35);
+          const pct = ((tickerVal - 95050) / 95050) * 100;
+          document.getElementById("authTickerPrice").textContent = `$${fmtMoney(tickerVal)}`;
+          const dEl = document.getElementById("authTickerDelta");
+          dEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+          dEl.className = pct >= 0 ? "text-buy" : "text-sell";
         }
       }
-      requestAnimationFrame(tickAuthAnimation);
+      requestAnimationFrame(tickAuthAnim);
     }
-    tickAuthAnimation();
+    tickAuthAnim();
+
+    // Full-Screen Splash Animation Controller
+    const splashOverlay = document.getElementById("splashOverlay");
+    const splashCanvas = document.getElementById("splashCanvas");
+    const sctx = splashCanvas.getContext("2d");
+    const splashStatus = document.getElementById("splashStatus");
+    const splashBar = document.getElementById("splashBar");
+    const splashParticles = createBrainParticles(56);
+    const splashCandles = createBgCandles(38);
+    let splashRAF = null;
+    let splashTime = 0;
+
+    function resizeSplash() {
+      splashCanvas.width = window.innerWidth;
+      splashCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSplash);
+
+    function startSplashLoop() {
+      resizeSplash();
+      function frame() {
+        splashTime += 0.022;
+        drawNeuralScene(sctx, splashCanvas.width, splashCanvas.height, splashTime, splashParticles, splashCandles, "both");
+        splashRAF = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    function stopSplashLoop() {
+      if (splashRAF) cancelAnimationFrame(splashRAF);
+      splashRAF = null;
+    }
 
     // Terminal Elements
     const dashView = document.getElementById("dashView");
@@ -1492,14 +1652,8 @@
       }, 950);
     }
 
-    // Realistic staged authentication flow
-    const loginForm = document.getElementById("loginForm");
-    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
-    const authProgressBox = document.getElementById("authProgressBox");
-    const authStepLabel = document.getElementById("authStepLabel");
-    const authProgressFill = document.getElementById("authProgressFill");
-
-    loginForm.addEventListener("submit", (e) => {
+    // Login -> Full-Screen Neural Brain Splash -> Terminal
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("emailInput").value.trim().toLowerCase();
       const pass = document.getElementById("passwordInput").value;
@@ -1511,35 +1665,38 @@
       }
 
       errEl.textContent = "";
-      loginSubmitBtn.disabled = true;
-      authProgressBox.classList.remove("hidden");
+      splashOverlay.classList.remove("hidden");
+      splashBar.style.width = "8%";
+      splashStatus.textContent = "Initializing btc_dragon...";
+      startSplashLoop();
 
       const steps = [
-        [28, "Verifying license token..."],
-        [64, "Synchronizing BTC/USD orderbook feed..."],
-        [100, "Mounting 50-broker execution router..."]
+        [28, "Initializing btc_dragon..."],
+        [56, "Synchronizing BTC/USD neural feed..."],
+        [84, "Mounting 50-broker execution router..."],
+        [100, "Workspace ready."]
       ];
 
-      steps.forEach(([pct, text], idx) => {
+      steps.forEach(([pct, label], i) => {
         setTimeout(() => {
-          authProgressFill.style.width = `${pct}%`;
-          authStepLabel.textContent = text;
-        }, idx * 240);
+          splashBar.style.width = `${pct}%`;
+          splashStatus.textContent = label;
+        }, 350 + i * 520);
       });
 
       setTimeout(() => {
+        stopSplashLoop();
+        splashOverlay.classList.add("hidden");
+        splashBar.style.width = "0%";
         authView.classList.add("hidden");
         dashView.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
         statusText.textContent = "Standby";
-        loginSubmitBtn.disabled = false;
-        authProgressBox.classList.add("hidden");
-        authProgressFill.style.width = "0%";
         updateMetrics();
         drawCandles();
         renderOrderBook();
         addLog("AUTH", "Seat verified. Ready for broker routing.");
-      }, 860);
+      }, 2400);
     });
 
     logoutBtn.addEventListener("click", () => {
