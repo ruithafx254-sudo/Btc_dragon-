@@ -219,9 +219,7 @@
       min-width: 0;
     }
 
-    .brand-name {
-      letter-spacing: -0.02em;
-    }
+    .brand-name { letter-spacing: -0.02em; }
 
     .brand-mark {
       width: 30px;
@@ -474,9 +472,7 @@
       margin-bottom: 2px;
     }
 
-    .trust-kpi:nth-child(even) .trust-kpi-value {
-      color: var(--neon-green);
-    }
+    .trust-kpi:nth-child(even) .trust-kpi-value { color: var(--neon-green); }
 
     .trust-kpi-label {
       font-size: 11.5px;
@@ -500,9 +496,7 @@
       box-shadow: var(--shadow-card);
     }
 
-    .card-glow-pink {
-      border-color: rgba(255, 46, 151, 0.32);
-    }
+    .card-glow-pink { border-color: rgba(255, 46, 151, 0.32); }
 
     .card-badge-row {
       display: flex;
@@ -578,8 +572,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 16px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border: 1px solid var(--border);
       background: linear-gradient(125deg, rgba(0, 245, 255, 0.1), rgba(255, 46, 151, 0.08));
       border-radius: var(--radius-sm);
@@ -587,7 +582,7 @@
 
     .price-label { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .price-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
-    .price-right { text-align: right; }
+    .price-right { text-align: right; flex-shrink: 0; }
 
     .price-strike {
       font-family: var(--font-mono);
@@ -603,6 +598,38 @@
       font-weight: 700;
       color: var(--neon-green);
       line-height: 1;
+    }
+
+    .savings-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--neon-pink);
+    }
+
+    .buyer-perks-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .buyer-perk {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .buyer-perk strong {
+      display: block;
+      color: var(--text);
+      font-size: 11.5px;
+      margin-bottom: 1px;
     }
 
     .feature-checklist {
@@ -648,12 +675,42 @@
       border-top: 1px solid var(--border);
     }
 
+    .chain-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chain-btn {
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chain-btn.active {
+      border-color: var(--neon-green);
+      background: var(--buy-soft);
+      color: var(--neon-green);
+    }
+
     .address-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 11px 12px;
       margin-bottom: 10px;
+    }
+
+    .address-box.highlighted {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 16px rgba(0, 255, 157, 0.14);
     }
 
     .address-label {
@@ -710,6 +767,13 @@
       color: var(--text-secondary);
     }
 
+    .footer-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Broker Marquee */
     .brokers-showcase {
       margin-top: 24px;
@@ -758,15 +822,15 @@
       white-space: nowrap;
     }
 
-    /* Testimonials */
-    .testimonials-grid {
+    /* Buyer FAQ Strip (replaces reviews) */
+    .buyer-faq-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 20px;
+      gap: 14px;
+      margin-top: 18px;
     }
 
-    .review-card {
+    .faq-card {
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -774,10 +838,28 @@
       padding: 16px;
     }
 
-    .review-stars { color: var(--neon-cyan); font-size: 12px; letter-spacing: 2px; margin-bottom: 6px; }
-    .review-text { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px; }
-    .review-author { font-size: 12px; font-weight: 700; color: var(--text); }
-    .review-role { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+    .faq-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .faq-q {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .faq-a {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
 
     /* Forms */
     .form-group { margin-bottom: 14px; }
@@ -903,8 +985,9 @@
       .auth-container { padding-top: 24px; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
       .auth-grid { grid-template-columns: 1fr; }
+      .buyer-perks-strip { grid-template-columns: 1fr; }
       .feature-checklist { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
+      .buyer-faq-grid { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
       .metrics-bar { grid-template-columns: repeat(2, 1fr); }
@@ -989,8 +1072,8 @@
     <div class="auth-grid rise-2">
       <section class="card">
         <div class="card-badge-row">
-          <span class="neon-pill pink">🔥 Hot Drop</span>
-          <span class="mono text-muted" style="font-size:11px;">Instant key</span>
+          <span class="neon-pill pink">🔥 Drop Price</span>
+          <span class="mono text-muted" style="font-size:11px;">Direct key unlock</span>
         </div>
         <h2 class="card-title">Grab Your Login</h2>
         <p class="card-subtitle">One payment unlocks the full terminal, all 3 strategies, and future updates.</p>
@@ -1009,6 +1092,22 @@
           <div class="price-right">
             <span class="price-strike">$149</span>
             <span class="price-amount">$49.00</span>
+            <span class="savings-tag">SAVE $100 · NO RENEWALS</span>
+          </div>
+        </div>
+
+        <div class="buyer-perks-strip">
+          <div class="buyer-perk">
+            <strong>All 3 Modes Included</strong>
+            Switch packs anytime
+          </div>
+          <div class="buyer-perk">
+            <strong>Zero Lock-In</strong>
+            Works on mobile &amp; desktop
+          </div>
+          <div class="buyer-perk">
+            <strong>Fast Activation</strong>
+            Key sent right after TX check
           </div>
         </div>
 
@@ -1027,16 +1126,21 @@
         </button>
 
         <div id="vaultPanel" class="vault-panel hidden">
-          <div class="address-box">
-            <div class="address-label">Bitcoin (BTC — SegWit)</div>
+          <div class="chain-selector" role="group" aria-label="Highlight payment chain">
+            <button class="chain-btn active" type="button" data-chain="btc">BTC (SegWit)</button>
+            <button class="chain-btn" type="button" data-chain="bnb">USDT (BEP-20)</button>
+          </div>
+
+          <div class="address-box highlighted" id="box-btc">
+            <div class="address-label">Bitcoin (BTC — SegWit) · Send $49 eq.</div>
             <div class="address-row">
               <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
               <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
             </div>
           </div>
 
-          <div class="address-box">
-            <div class="address-label">USDT (BNB Smart Chain / BEP-20)</div>
+          <div class="address-box" id="box-bnb">
+            <div class="address-label">USDT (BNB Smart Chain / BEP-20) · Send 49 USDT</div>
             <div class="address-row">
               <span class="address-value" id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
               <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
@@ -1052,7 +1156,10 @@
 
         <div class="support-footer">
           <span>WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
-          <a class="btn btn-sm" style="border-color:var(--neon-cyan); color:var(--neon-cyan);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat Now</a>
+          <div class="footer-cta-group">
+            <a class="btn btn-sm" id="txWhatsAppBtn" style="background:var(--buy); border-color:var(--buy); color:#05050a;" href="https://wa.me/16812410924?text=Hi%20btc_dragon%2C%20I%20just%20sent%20%2449%20via%20BTC%20SegWit%20for%20Scalp%20Pack.%20TX%20hash%3A%20" target="_blank" rel="noopener noreferrer">Send TX Hash</a>
+            <a class="btn btn-sm" style="border-color:var(--neon-cyan); color:var(--neon-cyan);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat Now</a>
+          </div>
         </div>
       </section>
 
@@ -1087,7 +1194,7 @@
 
         <div class="security-note">
           <span style="color:var(--neon-cyan); font-size:15px;">⚡</span>
-          <span>Need a login? Reveal the wallets on the left, send $49, and ping WhatsApp to get activated in minutes.</span>
+          <span>Need a login? Reveal the wallets on the left, send $49, and tap <strong>Send TX Hash</strong> to get activated fast.</span>
         </div>
       </form>
     </div>
@@ -1122,24 +1229,21 @@
       </div>
     </section>
 
-    <section class="testimonials-grid rise-3">
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">“Sent USDT, got my login in like 4 minutes. Switching between Exness and Binance is crazy smooth.”</p>
-        <div class="review-author">Daniel K.</div>
-        <div class="review-role">Scalp M1</div>
+    <section class="buyer-faq-grid rise-3" aria-label="Buyer quick answers">
+      <div class="faq-card">
+        <div class="faq-tag">Billing</div>
+        <div class="faq-q">Is $49 really a one-time payment?</div>
+        <div class="faq-a">Yes. No recurring card charges, no seat expiry, and all 3 strategy modes stay unlocked.</div>
       </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">“$49 one time is a steal. Clean neon UI on my phone and WhatsApp actually answers fast.”</p>
-        <div class="review-author">Brian M.</div>
-        <div class="review-role">Breakout M5</div>
+      <div class="faq-card">
+        <div class="faq-tag">Brokers</div>
+        <div class="faq-q">Can I switch brokers later?</div>
+        <div class="faq-a">Yep—swap between any of the 50 pre-loaded brokers and servers right inside the sidebar.</div>
       </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">“Best looking bot dashboard I’ve used. Order book, logs, and 50 brokers already wired in.”</p>
-        <div class="review-author">Sarah T.</div>
-        <div class="review-role">Mean Reversion</div>
+      <div class="faq-card">
+        <div class="faq-tag">Activation</div>
+        <div class="faq-q">How fast do I get my login?</div>
+        <div class="faq-a">Send BTC (SegWit) or USDT (BEP-20), tap Send TX Hash, and support provisions your seat.</div>
       </div>
     </section>
   </main>
@@ -1296,6 +1400,17 @@
       breakout: { label: "Lifetime Key · Breakout Pack", sub: "Liquidity sweeps + M5 volatility filter" },
       reversion: { label: "Lifetime Key · Reversion Pack", sub: "Band snap-backs + auto risk guard" }
     };
+
+    let selectedTier = "Scalp Pack";
+    let selectedChain = "BTC SegWit";
+
+    function syncWhatsAppLink() {
+      const link = document.getElementById("txWhatsAppBtn");
+      if (!link) return;
+      const msg = `Hi btc_dragon, I just sent $49 via ${selectedChain} for ${selectedTier}. TX hash: `;
+      link.href = `https://wa.me/16812410924?text=${encodeURIComponent(msg)}`;
+    }
+
     document.querySelectorAll(".mode-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         document.querySelectorAll(".mode-chip").forEach((c) => c.classList.remove("active"));
@@ -1304,7 +1419,21 @@
         if (meta) {
           document.getElementById("tierLabel").textContent = meta.label;
           document.getElementById("tierSub").textContent = meta.sub;
+          selectedTier = meta.label.replace("Lifetime Key · ", "");
+          syncWhatsAppLink();
         }
+      });
+    });
+
+    document.querySelectorAll(".chain-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chain-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const chain = btn.dataset.chain;
+        document.getElementById("box-btc").classList.toggle("highlighted", chain === "btc");
+        document.getElementById("box-bnb").classList.toggle("highlighted", chain === "bnb");
+        selectedChain = chain === "btc" ? "BTC SegWit" : "USDT BEP-20";
+        syncWhatsAppLink();
       });
     });
 
