@@ -9,38 +9,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e11;
-      --surface: #12161c;
-      --surface-subtle: #181d25;
-      --border: #252c37;
-      --border-strong: #364152;
-      --text: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-      --accent: #f3f4f6;
-      --accent-text: #0b0e11;
+      --bg: #0b0e12;
+      --surface: #11161d;
+      --surface-subtle: #171d26;
+      --surface-elevated: #1c2430;
+      --border: #252f3d;
+      --border-strong: #39485d;
+      --text: #f3f5f8;
+      --text-secondary: #9aa7b8;
+      --text-muted: #687587;
+      --accent: #e6ecf3;
+      --accent-text: #0b0e12;
+      --gold: #c7a356;
+      --gold-soft: rgba(199, 163, 86, 0.12);
       --buy: #16a34a;
       --buy-soft: rgba(22, 163, 74, 0.14);
       --sell: #dc2626;
       --sell-soft: rgba(220, 38, 38, 0.14);
-      --grid-line: rgba(156, 163, 175, 0.08);
+      --grid-line: rgba(154, 167, 184, 0.08);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 6px;
-      --radius-sm: 4px;
+      --radius: 8px;
+      --radius-sm: 5px;
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --surface-subtle: #eef2f6;
+      --surface-elevated: #e5ebf2;
+      --border: #dce3ec;
+      --border-strong: #bcc8d8;
       --text: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --accent: #0f172a;
       --accent-text: #f8fafc;
+      --gold: #9a7424;
+      --gold-soft: rgba(154, 116, 36, 0.1);
       --buy: #15803d;
       --buy-soft: rgba(21, 128, 61, 0.1);
       --sell: #b91c1c;
@@ -86,8 +92,8 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(11, 14, 17, 0.92);
-      backdrop-filter: blur(6px);
+      background: rgba(11, 14, 18, 0.92);
+      backdrop-filter: blur(8px);
     }
 
     .loading-card {
@@ -103,7 +109,7 @@
     .loading-title {
       font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       margin-bottom: 6px;
     }
 
@@ -125,7 +131,7 @@
     .loading-bar {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: var(--gold);
       transition: width 0.25s ease;
     }
 
@@ -161,8 +167,9 @@
       height: 24px;
       flex-shrink: 0;
       border-radius: var(--radius-sm);
-      background: var(--accent);
-      color: var(--accent-text);
+      background: var(--gold-soft);
+      border: 1px solid rgba(199, 163, 86, 0.45);
+      color: var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -253,7 +260,7 @@
     }
 
     .btn-primary:hover:not(:disabled) {
-      opacity: 0.92;
+      opacity: 0.93;
       background: var(--accent);
       border-color: var(--accent);
     }
@@ -283,11 +290,41 @@
     /* Auth / Portal View */
     .auth-container {
       width: 100%;
-      max-width: 920px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 32px 20px 60px;
       padding-left: max(20px, env(safe-area-inset-left));
       padding-right: max(20px, env(safe-area-inset-right));
+    }
+
+    /* Realistic Market Tape Deco */
+    .tape-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 9px 14px;
+      margin-bottom: 24px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .tape-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .tape-item strong {
+      color: var(--text);
+      font-weight: 600;
+      margin-left: 5px;
     }
 
     .auth-header {
@@ -296,60 +333,132 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
 
+    .auth-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
     .auth-header h1 {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 4px;
     }
 
     .auth-header p {
       color: var(--text-secondary);
       font-size: 13.5px;
-    }
-
-    .live-ticker-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+      max-width: 600px;
     }
 
     .auth-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
       align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
       min-width: 0;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .card-title {
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 4px;
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(199, 163, 86, 0.35);
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
     }
 
     .card-subtitle {
       font-size: 13px;
       color: var(--text-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    /* Desk Preview Deco */
+    .preview-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 12px;
+    }
+
+    #previewCanvas {
+      display: block;
+      width: 100%;
+      height: 148px;
+      background: var(--bg);
+    }
+
+    .preview-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .preview-stat {
+      padding: 10px 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    .preview-stat:last-child { border-right: none; }
+
+    .preview-stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .preview-stat-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
     .price-banner {
@@ -357,7 +466,7 @@
       align-items: baseline;
       justify-content: space-between;
       padding: 14px 0;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
@@ -369,9 +478,30 @@
 
     .price-amount {
       font-family: var(--font-mono);
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 14px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spec-list li strong {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .vault-trigger {
@@ -418,25 +548,30 @@
       min-width: 0;
     }
 
-    .spec-list {
-      list-style: none;
-      margin: 16px 0;
-      display: flex;
-      flex-direction: column;
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      font-size: 13px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
       color: var(--text-secondary);
     }
 
-    .spec-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
+    .trust-cell {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
     }
 
-    .spec-list li strong {
+    .trust-cell strong {
+      display: block;
       color: var(--text);
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 1px;
     }
 
     .support-footer {
@@ -445,8 +580,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 12.5px;
       color: var(--text-secondary);
@@ -502,6 +637,15 @@
       font-size: 12px;
       color: var(--sell);
       margin-bottom: 10px;
+    }
+
+    .login-foot-note {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     /* Terminal Workspace */
@@ -768,8 +912,8 @@
       .orderbook-panel { display: none; }
     }
 
-    @media (max-width: 820px) {
-      .auth-container { padding-top: 24px; }
+    @media (max-width: 860px) {
+      .auth-container { padding-top: 22px; }
       .auth-grid { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
@@ -783,6 +927,7 @@
       .brand-version { display: none; }
       .status-pill { padding: 0 8px; font-size: 11px; }
       .btn { padding: 0 10px; font-size: 12px; }
+      .trust-strip { grid-template-columns: 1fr; }
       #chartCanvas { height: 220px; }
     }
   </style>
@@ -815,67 +960,117 @@
   </header>
 
   <main id="authView" class="auth-container">
+    <div class="tape-bar" aria-label="Desk telemetry">
+      <div class="tape-items">
+        <span class="tape-item"><span class="status-dot live" style="display:inline-block;margin-right:6px;"></span>BTC/USD<strong id="authTickerPrice">$96,420.00</strong> <span class="text-buy" id="authTickerDelta">+1.42%</span></span>
+        <span class="tape-item">EUR/USD<strong>1.0842</strong></span>
+        <span class="tape-item">XAU/USD<strong>2,648.50</strong></span>
+        <span class="tape-item">BRIDGE<strong>FIX 4.4</strong></span>
+      </div>
+      <span class="text-muted">SESSION · LDN / NY</span>
+    </div>
+
     <div class="auth-header">
       <div>
+        <div class="auth-kicker">Direct Desk Access</div>
         <h1>btc_dragon Execution Terminal</h1>
-        <p>Automated BTC and Forex execution software with 50 supported brokers.</p>
-      </div>
-      <div class="live-ticker-strip">
-        <span class="status-dot live"></span>
-        <span>BTC/USD</span>
-        <strong id="authTickerPrice">$96,420.00</strong>
-        <span class="text-buy" id="authTickerDelta">+1.42%</span>
+        <p>Automated BTC and Forex execution software with 50 supported brokers, live order-book routing, and single-seat licensing.</p>
       </div>
     </div>
 
     <div class="auth-grid">
-      <section class="card">
-        <h2 class="card-title">License &amp; Payment</h2>
-        <p class="card-subtitle">One-time payment for a lifetime single-seat license.</p>
+      <div class="stack">
+        <section class="card preview-card">
+          <div class="preview-top">
+            <span class="mono" style="font-weight:600;">BTC/USD · M1 Feed Preview</span>
+            <span class="mono text-muted" id="previewOhlc">O 96410 · C 96420</span>
+          </div>
+          <canvas id="previewCanvas"></canvas>
+          <div class="preview-stats">
+            <div class="preview-stat">
+              <div class="preview-stat-label">Routing Latency</div>
+              <div class="preview-stat-val">11.4 ms</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-label">Broker Coverage</div>
+              <div class="preview-stat-val">50 Venues</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-label">Seat Status</div>
+              <div class="preview-stat-val text-buy">Active Ready</div>
+            </div>
+          </div>
+        </section>
 
-        <div class="price-banner">
-          <span class="price-label">Lifetime License</span>
-          <span class="price-amount">$49.00</span>
-        </div>
+        <section class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">License &amp; Settlement</h2>
+            <span class="tag-pill">Lifetime Seat</span>
+          </div>
+          <p class="card-subtitle">One-time settlement unlocks operator credentials and terminal access.</p>
 
-        <ul class="spec-list">
-          <li><span>Supported Brokers</span><strong>50</strong></li>
-          <li><span>Execution Modes</span><strong>3 Strategies</strong></li>
-          <li><span>License Type</span><strong>Single Seat (Lifetime)</strong></li>
-        </ul>
+          <div class="price-banner">
+            <span class="price-label">Single-Seat License</span>
+            <span class="price-amount">$49.00</span>
+          </div>
 
-        <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
-          <span id="vaultBtnLabel">Show Payment Addresses (BTC &amp; USDT)</span>
-          <span class="mono text-muted" id="vaultBtnState">Hidden</span>
-        </button>
+          <ul class="spec-list">
+            <li><span>Supported Brokers</span><strong>50 Venues</strong></li>
+            <li><span>Execution Strategies</span><strong>3 Modes (M1 / M5)</strong></li>
+            <li><span>Account Controls</span><strong>Order Book &amp; Audit Log</strong></li>
+          </ul>
 
-        <div id="vaultPanel" class="vault-panel hidden">
-          <div class="address-box">
-            <div class="address-label">Bitcoin (BTC — SegWit)</div>
-            <div class="address-row">
-              <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
-              <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
+          <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
+            <span id="vaultBtnLabel">Show Settlement Addresses (BTC &amp; USDT)</span>
+            <span class="mono text-muted" id="vaultBtnState">Hidden</span>
+          </button>
+
+          <div id="vaultPanel" class="vault-panel hidden">
+            <div class="address-box">
+              <div class="address-label">Bitcoin (BTC — SegWit)</div>
+              <div class="address-row">
+                <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
+                <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
+              </div>
+            </div>
+
+            <div class="address-box">
+              <div class="address-label">USDT (BNB Smart Chain / BEP-20)</div>
+              <div class="address-row">
+                <span class="address-value" id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
+                <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
+              </div>
             </div>
           </div>
 
-          <div class="address-box">
-            <div class="address-label">USDT (BNB Smart Chain / BEP-20)</div>
-            <div class="address-row">
-              <span class="address-value" id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
-              <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
+          <div class="trust-strip">
+            <div class="trust-cell">
+              <strong>No Recurring Fees</strong>
+              <span>$49 flat license</span>
+            </div>
+            <div class="trust-cell">
+              <strong>Manual Verification</strong>
+              <span>TX hash support</span>
+            </div>
+            <div class="trust-cell">
+              <strong>Theme Support</strong>
+              <span>Dark &amp; Light desk</span>
             </div>
           </div>
-        </div>
 
-        <div class="support-footer">
-          <span>Support: <strong class="mono">+1 (681) 241-0924</strong></span>
-          <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        </div>
-      </section>
+          <div class="support-footer">
+            <span>Desk Support: <strong class="mono">+1 (681) 241-0924</strong></span>
+            <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </section>
+      </div>
 
       <form class="card" id="loginForm">
-        <h2 class="card-title">Sign In</h2>
-        <p class="card-subtitle">Enter your licensed account credentials to open the terminal.</p>
+        <div class="card-header-row">
+          <h2 class="card-title">Operator Sign In</h2>
+          <span class="mono text-muted" style="font-size:11px;">TLS 1.3</span>
+        </div>
+        <p class="card-subtitle">Authenticate your licensed seat to launch the execution workspace.</p>
 
         <div class="form-group">
           <label for="emailInput">Email address</label>
@@ -892,11 +1087,15 @@
             <input id="rememberSeat" type="checkbox" checked />
             <span>Keep session active</span>
           </label>
-          <span class="mono">TLS 1.3</span>
+          <span class="mono">V3.4</span>
         </div>
 
         <div class="error-text" id="loginError"></div>
         <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Sign In to Terminal</button>
+
+        <div class="login-foot-note">
+          Need a seat? Settle <strong>$49.00</strong> via BTC or BEP-20 USDT on the left and send your transaction hash to Desk Support for login provisioning.
+        </div>
       </form>
     </div>
   </main>
@@ -1100,6 +1299,7 @@
       root.dataset.theme = next;
       localStorage.setItem("btc_dragon_theme", next);
       themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+      drawPreviewChart();
       drawCandles();
     });
 
@@ -1121,8 +1321,8 @@
       vaultPanel.classList.toggle("hidden", isOpen);
       revealVaultBtn.setAttribute("aria-expanded", String(!isOpen));
       vaultBtnLabel.textContent = isOpen
-        ? "Show Payment Addresses (BTC & USDT)"
-        : "Hide Payment Addresses";
+        ? "Show Settlement Addresses (BTC & USDT)"
+        : "Hide Settlement Addresses";
       vaultBtnState.textContent = isOpen ? "Hidden" : "Visible";
     });
 
@@ -1147,9 +1347,59 @@
       });
     });
 
-    // Subtle live ticker update on login screen
+    // Realistic preview candle strip on auth screen
     const authView = document.getElementById("authView");
+    const previewCanvas = document.getElementById("previewCanvas");
     let tickerVal = 96420;
+    const previewCandles = [];
+    let pSeed = 96320;
+    for (let i = 0; i < 36; i++) {
+      const open = pSeed;
+      const close = open + (Math.random() - 0.48) * 34;
+      const high = Math.max(open, close) + Math.random() * 14;
+      const low = Math.min(open, close) - Math.random() * 14;
+      previewCandles.push({ open, high, low, close });
+      pSeed = close;
+    }
+
+    function drawPreviewChart() {
+      if (authView.classList.contains("hidden")) return;
+      const { ctx, w, h } = fitCanvas(previewCanvas, 148);
+      const gridColor = getCSS("--grid-line");
+      const buyColor = getCSS("--buy");
+      const sellColor = getCSS("--sell");
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let y = 24; y < h - 12; y += 36) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const maxP = Math.max(...previewCandles.map((c) => c.high)) + 14;
+      const minP = Math.min(...previewCandles.map((c) => c.low)) - 14;
+      const range = Math.max(maxP - minP, 1);
+      const yOf = (p) => 12 + ((maxP - p) / range) * (h - 24);
+      const step = (w - 16) / previewCandles.length;
+      const bodyW = Math.max(2.5, step * 0.56);
+
+      previewCandles.forEach((c, i) => {
+        const x = 8 + i * step + step / 2;
+        const col = c.close >= c.open ? buyColor : sellColor;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(x, yOf(c.high)); ctx.lineTo(x, yOf(c.low)); ctx.stroke();
+
+        const top = yOf(Math.max(c.open, c.close));
+        const bot = yOf(Math.min(c.open, c.close));
+        ctx.fillStyle = col;
+        ctx.fillRect(x - bodyW / 2, top, bodyW, Math.max(1.5, bot - top));
+      });
+
+      const last = previewCandles[previewCandles.length - 1];
+      document.getElementById("previewOhlc").textContent =
+        `O ${last.open.toFixed(0)} · C ${last.close.toFixed(0)}`;
+    }
+
     setInterval(() => {
       if (authView.classList.contains("hidden")) return;
       tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 32);
@@ -1158,6 +1408,18 @@
       const dEl = document.getElementById("authTickerDelta");
       dEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
       dEl.className = pct >= 0 ? "text-buy" : "text-sell";
+
+      const prev = previewCandles[previewCandles.length - 1];
+      const nextOpen = prev.close;
+      const nextClose = nextOpen + (Math.random() - 0.48) * 26;
+      previewCandles.push({
+        open: nextOpen,
+        close: nextClose,
+        high: Math.max(nextOpen, nextClose) + Math.random() * 12,
+        low: Math.min(nextOpen, nextClose) - Math.random() * 12
+      });
+      previewCandles.shift();
+      drawPreviewChart();
     }, 1800);
 
     const loadingOverlay = document.getElementById("loadingOverlay");
@@ -1276,7 +1538,10 @@
         `O ${last.open.toFixed(1)}  H ${last.high.toFixed(1)}  L ${last.low.toFixed(1)}  C ${last.close.toFixed(1)}`;
     }
 
-    window.addEventListener("resize", drawCandles);
+    window.addEventListener("resize", () => {
+      drawPreviewChart();
+      drawCandles();
+    });
 
     function updateMetrics() {
       document.getElementById("priceVal").textContent = `$${fmtMoney(price)}`;
@@ -1411,11 +1676,14 @@
       statusDot.classList.remove("live");
       statusText.textContent = "Offline";
       document.getElementById("passwordInput").value = "";
+      drawPreviewChart();
     });
 
     document.getElementById("startBtn").addEventListener("click", startBot);
     document.getElementById("stopBtn").addEventListener("click", stopBot);
     brokerSelect.addEventListener("change", updateMetrics);
+
+    drawPreviewChart();
   </script>
 </body>
 </html>
