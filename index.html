@@ -3,72 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>btc_dragon — Institutional FX &amp; BTC Execution Terminal</title>
+  <title>btc_dragon // Neon BTC &amp; FX Bot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060709;
-      --surface: rgba(14, 17, 23, 0.88);
-      --surface-solid: #0e1117;
-      --surface-elevated: #151a24;
-      --surface-subtle: #181e29;
-      --border: rgba(212, 175, 55, 0.24);
+      --bg: #05050a;
+      --surface: rgba(14, 15, 28, 0.78);
+      --surface-solid: #0d0e1a;
+      --surface-elevated: #14162a;
+      --surface-subtle: #191c34;
+      --border: rgba(0, 245, 255, 0.24);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(240, 215, 140, 0.62);
-      --gold: #d4af37;
-      --gold-bright: #f5df98;
-      --gold-deep: #9c7a1f;
-      --gold-soft: rgba(212, 175, 55, 0.13);
-      --gold-glow: rgba(212, 175, 55, 0.28);
-      --text: #f7f4ec;
-      --text-secondary: #aab2bf;
-      --text-muted: #6c7584;
-      --accent: linear-gradient(120deg, #e7c96d 0%, #fff0bd 42%, #d4af37 56%, #9b771b 100%);
-      --accent-text: #090b0f;
-      --buy: #16a34a;
-      --buy-bright: #22c55e;
-      --buy-soft: rgba(34, 197, 94, 0.14);
-      --sell: #dc2626;
-      --sell-soft: rgba(220, 38, 38, 0.16);
-      --grid-line: rgba(212, 175, 55, 0.085);
-      --spotlight: rgba(240, 215, 140, 0.09);
-      --font-display: "Cinzel", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 6px;
-      --radius-sm: 3px;
-      --shadow-card: 0 28px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(245, 223, 152, 0.18);
+      --border-strong: rgba(0, 245, 255, 0.65);
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff2e97;
+      --neon-green: #00ff9d;
+      --neon-purple: #8b5cf6;
+      --neon-soft: rgba(0, 245, 255, 0.12);
+      --neon-glow: rgba(0, 245, 255, 0.35);
+      --pink-glow: rgba(255, 46, 151, 0.28);
+      --text: #f3f6ff;
+      --text-secondary: #a5b0cf;
+      --text-muted: #687396;
+      --accent: linear-gradient(120deg, #00f5ff 0%, #8b5cf6 52%, #ff2e97 100%);
+      --accent-text: #06060c;
+      --buy: #00c87b;
+      --buy-bright: #00ff9d;
+      --buy-soft: rgba(0, 255, 157, 0.14);
+      --sell: #ff3b6b;
+      --sell-soft: rgba(255, 59, 107, 0.16);
+      --grid-line: rgba(0, 245, 255, 0.07);
+      --spotlight: rgba(0, 245, 255, 0.11);
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 245, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     [data-theme="light"] {
-      --bg: #f4f0e8;
-      --surface: rgba(252, 250, 246, 0.92);
-      --surface-solid: #fcfaf6;
-      --surface-elevated: #ffffff;
-      --surface-subtle: #ede7da;
-      --border: rgba(156, 122, 31, 0.28);
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-solid: #ffffff;
+      --surface-elevated: #f8faff;
+      --surface-subtle: #e7ecff;
+      --border: rgba(99, 102, 241, 0.25);
       --border-subtle: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(156, 122, 31, 0.62);
-      --gold: #9c7a1f;
-      --gold-bright: #b68d21;
-      --gold-deep: #7a5d14;
-      --gold-soft: rgba(156, 122, 31, 0.11);
-      --gold-glow: rgba(156, 122, 31, 0.2);
-      --text: #15181e;
-      --text-secondary: #4a5160;
-      --text-muted: #6e7685;
-      --accent: linear-gradient(120deg, #9c7a1f 0%, #d4af37 45%, #8a6917 100%);
-      --accent-text: #fcfaf6;
-      --buy: #15803d;
-      --buy-bright: #16a34a;
-      --buy-soft: rgba(21, 128, 61, 0.11);
-      --sell: #b91c1c;
-      --sell-soft: rgba(185, 28, 28, 0.11);
-      --grid-line: rgba(156, 122, 31, 0.09);
-      --spotlight: rgba(182, 141, 33, 0.08);
-      --shadow-card: 0 20px 44px rgba(21, 24, 30, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --border-strong: rgba(219, 39, 119, 0.55);
+      --neon-cyan: #0284c7;
+      --neon-pink: #db2777;
+      --neon-green: #059669;
+      --neon-purple: #7c3aed;
+      --neon-soft: rgba(2, 132, 199, 0.1);
+      --neon-glow: rgba(2, 132, 199, 0.22);
+      --pink-glow: rgba(219, 39, 119, 0.18);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: linear-gradient(120deg, #0284c7 0%, #7c3aed 55%, #db2777 100%);
+      --accent-text: #ffffff;
+      --buy: #059669;
+      --buy-bright: #059669;
+      --buy-soft: rgba(5, 150, 105, 0.11);
+      --sell: #e11d48;
+      --sell-soft: rgba(225, 29, 72, 0.11);
+      --grid-line: rgba(99, 102, 241, 0.08);
+      --spotlight: rgba(124, 58, 237, 0.08);
+      --shadow-card: 0 18px 42px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(99, 102, 241, 0.12);
     }
 
     * {
@@ -93,7 +97,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Deco Sunburst + Architectural Lattice Backdrop */
+    /* Neon Orbs + Cyber Grid Backdrop */
     body::before {
       content: "";
       position: fixed;
@@ -101,11 +105,11 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle 520px at var(--mx, 50%) var(--my, 12%), var(--spotlight), transparent 70%),
-        repeating-conic-gradient(from -90deg at 50% -18%, var(--gold-soft) 0deg 2deg, transparent 2deg 14deg),
-        linear-gradient(135deg, transparent 49.5%, var(--grid-line) 49.5%, var(--grid-line) 50.5%, transparent 50.5%) 0 0 / 52px 52px,
-        linear-gradient(45deg, transparent 49.5%, var(--grid-line) 49.5%, var(--grid-line) 50.5%, transparent 50.5%) 0 0 / 52px 52px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.55) 65%, rgba(0, 0, 0, 0.25));
+        radial-gradient(circle 480px at var(--mx, 25%) var(--my, 15%), var(--spotlight), transparent 68%),
+        radial-gradient(circle 420px at 82% 20%, var(--pink-glow), transparent 65%),
+        radial-gradient(circle 500px at 20% 85%, rgba(0, 255, 157, 0.08), transparent 70%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px;
     }
 
     .navbar, .auth-container, .workspace {
@@ -120,21 +124,14 @@
 
     .hidden { display: none !important; }
 
-    /* Entrance Motion */
     @keyframes riseIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .rise-1 { animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .rise-2 { animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
-    .rise-3 { animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .rise-1 { animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .rise-2 { animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .rise-3 { animation: riseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
 
     /* Loading Overlay */
     .loading-overlay {
@@ -145,29 +142,29 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(6, 7, 9, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(5, 5, 10, 0.92);
+      backdrop-filter: blur(12px);
     }
 
     .loading-card {
-      position: relative;
       width: 100%;
       max-width: 380px;
       padding: 36px 28px;
       border-radius: var(--radius);
       background: var(--surface-solid);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 0 40px var(--neon-glow), var(--shadow-card);
       text-align: center;
     }
 
     .loading-title {
-      font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      background: var(--accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       margin-bottom: 8px;
     }
 
@@ -180,9 +177,10 @@
     }
 
     .loading-track {
-      height: 3px;
+      height: 5px;
       width: 100%;
       background: var(--surface-subtle);
+      border-radius: 99px;
       overflow: hidden;
     }
 
@@ -190,6 +188,7 @@
       height: 100%;
       width: 0%;
       background: var(--accent);
+      border-radius: 99px;
       transition: width 0.25s ease;
     }
 
@@ -203,9 +202,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 24px;
-      padding-left: max(24px, env(safe-area-inset-left));
-      padding-right: max(24px, env(safe-area-inset-right));
+      padding: 8px 22px;
+      padding-left: max(22px, env(safe-area-inset-left));
+      padding-right: max(22px, env(safe-area-inset-right));
       position: sticky;
       top: 0;
       z-index: 40;
@@ -214,50 +213,42 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
       min-width: 0;
     }
 
     .brand-name {
-      font-family: var(--font-display);
-      letter-spacing: 0.11em;
+      letter-spacing: -0.02em;
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
-      border: 1px solid var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold-bright);
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 14px;
       font-weight: 700;
-      transform: rotate(45deg);
-      margin: 0 4px;
-      box-shadow: 0 0 18px var(--gold-glow);
+      box-shadow: 0 0 18px var(--neon-glow);
     }
-
-    .brand-mark span { transform: rotate(-45deg); }
 
     .brand-version {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      font-weight: 600;
-      color: var(--gold-bright);
+      font-weight: 700;
+      color: var(--neon-cyan);
       border: 1px solid var(--border);
-      background: var(--gold-soft);
+      background: var(--neon-soft);
       padding: 2px 8px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       white-space: nowrap;
-      letter-spacing: 0.08em;
     }
 
     .nav-actions {
@@ -272,8 +263,8 @@
       align-items: center;
       gap: 6px;
       height: 30px;
-      padding: 0 10px;
-      border-radius: var(--radius-sm);
+      padding: 0 11px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       font-size: 12px;
@@ -282,17 +273,17 @@
     }
 
     .status-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--text-muted);
       flex-shrink: 0;
     }
 
     .status-dot.live {
-      background: var(--buy-bright);
-      box-shadow: 0 0 10px var(--buy-bright);
-      animation: pulse 1.8s infinite;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
@@ -302,15 +293,15 @@
 
     /* Buttons */
     .btn {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-elevated);
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -323,29 +314,27 @@
 
     .btn:hover:not(:disabled) {
       border-color: var(--border-strong);
+      box-shadow: 0 0 16px var(--neon-soft);
       transform: translateY(-1px);
     }
 
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-primary {
-      position: relative;
-      overflow: hidden;
       background: var(--accent);
       background-size: 200% auto;
       color: var(--accent-text);
-      border: 1px solid var(--gold-bright);
+      border: none;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 12.5px;
+      font-size: 13.5px;
       height: 46px;
       width: 100%;
-      box-shadow: 0 10px 28px var(--gold-glow);
-      animation: goldShift 5s ease-in-out infinite alternate;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 28px var(--neon-glow);
+      animation: neonShift 4s ease-in-out infinite alternate;
     }
 
-    @keyframes goldShift {
+    @keyframes neonShift {
       0% { background-position: 0% 50%; }
       100% { background-position: 100% 50%; }
     }
@@ -353,9 +342,10 @@
     .btn-buy {
       background: var(--buy);
       border-color: var(--buy);
-      color: #ffffff;
+      color: #05050a;
       height: 40px;
-      font-weight: 600;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
     }
 
     .btn-sell {
@@ -363,41 +353,14 @@
       border-color: var(--sell);
       color: #ffffff;
       height: 40px;
-      font-weight: 600;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
     }
 
     .btn-sm {
       height: 28px;
-      padding: 0 10px;
+      padding: 0 11px;
       font-size: 11.5px;
-    }
-
-    /* Deco Double-Border Frame */
-    .deco-frame {
-      position: relative;
-    }
-
-    .deco-frame::before,
-    .deco-frame::after {
-      content: "";
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--gold-bright);
-      border-style: solid;
-      pointer-events: none;
-    }
-
-    .deco-frame::before {
-      top: -1px;
-      left: -1px;
-      border-width: 2px 0 0 2px;
-    }
-
-    .deco-frame::after {
-      bottom: -1px;
-      right: -1px;
-      border-width: 0 2px 2px 0;
     }
 
     /* Auth / Portal */
@@ -405,54 +368,46 @@
       width: 100%;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 34px 20px 68px;
+      padding: 36px 20px 68px;
       padding-left: max(20px, env(safe-area-inset-left));
       padding-right: max(20px, env(safe-area-inset-right));
     }
 
-    .deco-crest {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .deco-crest-line {
-      height: 1px;
-      flex: 1;
-      max-width: 110px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-
-    .deco-crest-line.right {
-      background: linear-gradient(270deg, transparent, var(--gold));
+    .auth-header {
+      text-align: center;
+      margin-bottom: 26px;
     }
 
     .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--neon-soft);
+      border: 1px solid var(--border);
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-
-    .auth-header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--neon-cyan);
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px var(--neon-soft);
     }
 
     .auth-header h1 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 4.4vw, 40px);
+      font-size: clamp(30px, 5vw, 46px);
       font-weight: 700;
-      letter-spacing: 0.05em;
-      line-height: 1.12;
-      margin-bottom: 10px;
-      background: linear-gradient(135deg, var(--text) 30%, var(--gold-bright) 100%);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+      background: linear-gradient(110deg, #ffffff 15%, var(--neon-cyan) 55%, var(--neon-pink) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-theme="light"] .auth-header h1 {
+      background: linear-gradient(110deg, #0f172a 15%, #0284c7 55%, #db2777 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -460,9 +415,9 @@
 
     .auth-header p {
       color: var(--text-secondary);
-      font-size: 14px;
-      max-width: 620px;
-      margin: 0 auto 16px;
+      font-size: 15px;
+      max-width: 580px;
+      margin: 0 auto 18px;
     }
 
     .hero-meta-row {
@@ -476,9 +431,9 @@
     .live-ticker-strip, .live-feed-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       padding: 7px 14px;
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
@@ -489,11 +444,7 @@
     .live-feed-pill {
       color: var(--text-secondary);
       font-size: 11.5px;
-    }
-
-    .live-feed-pill strong {
-      color: var(--gold-bright);
-      font-weight: 600;
+      border-color: rgba(255, 46, 151, 0.35);
     }
 
     /* KPI Strip */
@@ -509,17 +460,22 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 15px 14px;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(245, 223, 152, 0.1);
+      box-shadow: var(--shadow-card);
     }
 
     .trust-kpi-value {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--neon-cyan);
+      text-shadow: 0 0 14px var(--neon-soft);
       margin-bottom: 2px;
+    }
+
+    .trust-kpi:nth-child(even) .trust-kpi-value {
+      color: var(--neon-green);
     }
 
     .trust-kpi-label {
@@ -530,18 +486,22 @@
     .auth-grid {
       display: grid;
       grid-template-columns: 1.14fr 0.86fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
 
     .card {
       background: var(--surface);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px;
       min-width: 0;
       box-shadow: var(--shadow-card);
+    }
+
+    .card-glow-pink {
+      border-color: rgba(255, 46, 151, 0.32);
     }
 
     .card-badge-row {
@@ -552,27 +512,30 @@
       margin-bottom: 10px;
     }
 
-    .deco-pill {
+    .neon-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
-      border-radius: var(--radius-sm);
-      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--neon-soft);
       border: 1px solid var(--border);
-      color: var(--gold-bright);
+      color: var(--neon-cyan);
       font-family: var(--font-mono);
       font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .neon-pill.pink {
+      background: rgba(255, 46, 151, 0.14);
+      border-color: rgba(255, 46, 151, 0.45);
+      color: var(--neon-pink);
     }
 
     .card-title {
-      font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
 
@@ -582,7 +545,7 @@
       margin-bottom: 16px;
     }
 
-    /* Interactive Seat Mode Switcher */
+    /* Interactive Engine Switcher */
     .mode-switcher {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -597,17 +560,18 @@
       background: var(--surface-subtle);
       color: var(--text-secondary);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       cursor: pointer;
       transition: all 0.2s ease;
       text-align: center;
     }
 
     .mode-chip.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      font-weight: 600;
+      border-color: var(--neon-cyan);
+      background: var(--neon-soft);
+      color: var(--neon-cyan);
+      font-weight: 700;
+      box-shadow: 0 0 14px var(--neon-soft);
     }
 
     .price-banner {
@@ -617,11 +581,11 @@
       padding: 16px 18px;
       margin-bottom: 16px;
       border: 1px solid var(--border);
-      background: linear-gradient(135deg, var(--gold-soft), transparent 72%);
+      background: linear-gradient(125deg, rgba(0, 245, 255, 0.1), rgba(255, 46, 151, 0.08));
       border-radius: var(--radius-sm);
     }
 
-    .price-label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .price-label { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .price-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
     .price-right { text-align: right; }
 
@@ -637,7 +601,7 @@
       font-family: var(--font-mono);
       font-size: 28px;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--neon-green);
       line-height: 1;
     }
 
@@ -653,23 +617,24 @@
 
     .feature-checklist li { display: flex; align-items: center; gap: 8px; }
 
-    .check-diamond {
-      width: 14px;
-      height: 14px;
+    .check-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
       flex-shrink: 0;
-      border: 1px solid var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold-bright);
+      background: var(--buy-soft);
+      color: var(--neon-green);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
     }
 
     .vault-trigger {
       width: 100%;
-      height: 42px;
+      height: 44px;
+      border-radius: var(--radius-sm);
       justify-content: space-between;
       padding: 0 14px;
       background: var(--surface-subtle);
@@ -694,7 +659,7 @@
     .address-label {
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--gold-bright);
+      color: var(--neon-cyan);
       margin-bottom: 4px;
     }
 
@@ -727,7 +692,7 @@
     .step-item strong {
       display: block;
       font-family: var(--font-mono);
-      color: var(--gold-bright);
+      color: var(--neon-pink);
       font-size: 10.5px;
       margin-bottom: 2px;
     }
@@ -758,8 +723,8 @@
 
     .brokers-showcase-title {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.15em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
       text-align: center;
@@ -783,10 +748,10 @@
     }
 
     .broker-chip {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
@@ -809,9 +774,9 @@
       padding: 16px;
     }
 
-    .review-stars { color: var(--gold-bright); font-size: 12px; letter-spacing: 2px; margin-bottom: 6px; }
+    .review-stars { color: var(--neon-cyan); font-size: 12px; letter-spacing: 2px; margin-bottom: 6px; }
     .review-text { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px; }
-    .review-author { font-size: 11.5px; font-weight: 600; color: var(--text); }
+    .review-author { font-size: 12px; font-weight: 700; color: var(--text); }
     .review-role { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
 
     /* Forms */
@@ -837,11 +802,15 @@
       font-family: var(--font-sans);
       font-size: 16px;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .form-group input.mono-input { font-family: var(--font-mono); font-size: 14.5px; }
-    .form-group input:focus, .form-group select:focus { border-color: var(--gold); background: var(--surface-elevated); }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 3px var(--neon-soft);
+      background: var(--surface-elevated);
+    }
 
     .auth-meta-row {
       display: flex;
@@ -855,9 +824,9 @@
     .security-note {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       margin-top: 16px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
@@ -885,10 +854,10 @@
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--gold-bright);
+      color: var(--neon-cyan);
       margin-bottom: 12px;
     }
 
@@ -899,23 +868,23 @@
     .metric-cell { padding: 12px 16px; border-right: 1px solid var(--border); min-width: 0; }
     .metric-cell:last-child { border-right: none; }
     .metric-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 2px; }
-    .metric-value { font-family: var(--font-mono); font-size: 14px; font-weight: 600; }
+    .metric-value { font-family: var(--font-mono); font-size: 14px; font-weight: 700; }
     .metric-value.broker-name { font-family: var(--font-sans); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .chart-section { background: var(--surface-solid); border-bottom: 1px solid var(--border); padding: 16px; }
     .chart-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chart-title { font-size: 13px; font-weight: 600; color: var(--gold-bright); }
+    .chart-title { font-size: 13px; font-weight: 700; color: var(--neon-cyan); }
     .ohlc-bar { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
     #chartCanvas { display: block; width: 100%; height: 260px; }
     .activity-section { background: var(--surface-solid); flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .tabs-bar { display: flex; gap: 6px; padding: 0 16px; border-bottom: 1px solid var(--border); }
     .tab-btn { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 500; padding: 10px 8px; cursor: pointer; }
-    .tab-btn.active { color: var(--gold-bright); border-bottom-color: var(--gold); font-weight: 600; }
+    .tab-btn.active { color: var(--neon-cyan); border-bottom-color: var(--neon-cyan); font-weight: 700; }
     .table-scroll { overflow-x: auto; max-height: 240px; overflow-y: auto; padding: 0 16px 16px; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
     th { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); position: sticky; top: 0; background: var(--surface-solid); }
     td.num, th.num { text-align: right; font-family: var(--font-mono); }
-    .badge { display: inline-flex; padding: 2px 6px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; }
+    .badge { display: inline-flex; padding: 2px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
     .badge-buy { background: var(--buy-soft); color: var(--buy-bright); }
     .badge-sell { background: var(--sell-soft); color: var(--sell); }
     .text-buy { color: var(--buy-bright); }
@@ -926,7 +895,7 @@
     .ob-header, .ob-row { display: grid; grid-template-columns: 1fr 1fr 1fr; font-family: var(--font-mono); font-size: 11px; padding: 3px 0; }
     .ob-header { color: var(--text-muted); font-family: var(--font-sans); font-size: 11px; font-weight: 500; margin-bottom: 6px; }
     .ob-header span:nth-child(2), .ob-header span:nth-child(3), .ob-row span:nth-child(2), .ob-row span:nth-child(3) { text-align: right; }
-    .spread-strip { margin: 10px 0; padding: 7px 10px; background: var(--gold-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--gold-bright); }
+    .spread-strip { margin: 10px 0; padding: 7px 10px; background: var(--neon-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--neon-cyan); }
     .empty-state { text-align: center; color: var(--text-muted); font-size: 12.5px; padding: 28px 10px; }
 
     @media (max-width: 1180px) { .workspace { grid-template-columns: 280px 1fr; } .orderbook-panel { display: none; } }
@@ -953,10 +922,10 @@
   </style>
 </head>
 <body>
-  <div id="loadingOverlay" class="loading-overlay hidden" role="dialog" aria-modal="true" aria-label="Initializing terminal">
-    <div class="loading-card deco-frame">
-      <div class="loading-title">btc_dragon Terminal</div>
-      <div class="loading-status" id="loadingStatus">Verifying license...</div>
+  <div id="loadingOverlay" class="loading-overlay hidden" role="dialog" aria-modal="true" aria-label="Loading terminal">
+    <div class="loading-card">
+      <div class="loading-title">btc_dragon // booting</div>
+      <div class="loading-status" id="loadingStatus">Checking your key...</div>
       <div class="loading-track">
         <div class="loading-bar" id="loadingBar"></div>
       </div>
@@ -965,9 +934,9 @@
 
   <header class="navbar">
     <div class="brand">
-      <span class="brand-mark"><span>B</span></span>
+      <span class="brand-mark">B</span>
       <span class="brand-name">btc_dragon</span>
-      <span class="brand-version">V3.4 PRO</span>
+      <span class="brand-version">V3.4</span>
     </div>
     <div class="nav-actions">
       <div class="status-pill">
@@ -975,19 +944,15 @@
         <span id="statusText">Offline</span>
       </div>
       <button class="btn" id="themeBtn" type="button">Light</button>
-      <button class="btn hidden" id="logoutBtn" type="button">Sign Out</button>
+      <button class="btn hidden" id="logoutBtn" type="button">Log out</button>
     </div>
   </header>
 
   <main id="authView" class="auth-container">
     <div class="auth-header rise-1">
-      <div class="deco-crest">
-        <span class="deco-crest-line"></span>
-        <span class="hero-eyebrow">◈ Institutional Grade · Edition V3.4 ◈</span>
-        <span class="deco-crest-line right"></span>
-      </div>
-      <h1>btc_dragon Execution Terminal</h1>
-      <p>Precision automated BTC &amp; Forex execution engine with 50 connected global brokers, ultra-low latency routing, and lifetime single-seat licensing.</p>
+      <div class="hero-eyebrow">⚡ Live BTC &amp; FX Bot · One-Time Key</div>
+      <h1>Trade faster with btc_dragon.</h1>
+      <p>Plug into 50 brokers, pick your mode, and let the bot fire trades while you chill. No monthly rent—pay once, keep it forever.</p>
       <div class="hero-meta-row">
         <div class="live-ticker-strip">
           <span class="status-dot live"></span>
@@ -997,7 +962,7 @@
         </div>
         <div class="live-feed-pill">
           <span class="status-dot live"></span>
-          <span id="liveActivationText">Seat #418 activated on Exness · 2m ago</span>
+          <span id="liveActivationText">Seat #418 grabbed on Exness · 2m ago</span>
         </div>
       </div>
     </div>
@@ -1005,41 +970,41 @@
     <div class="trust-strip rise-2">
       <div class="trust-kpi">
         <div class="trust-kpi-value">50+</div>
-        <div class="trust-kpi-label">Global Brokers Supported</div>
+        <div class="trust-kpi-label">Brokers Ready</div>
       </div>
       <div class="trust-kpi">
         <div class="trust-kpi-value">14 ms</div>
-        <div class="trust-kpi-label">Avg. Order Routing Speed</div>
+        <div class="trust-kpi-label">Avg. Ping</div>
       </div>
       <div class="trust-kpi">
-        <div class="trust-kpi-value">3 Engines</div>
-        <div class="trust-kpi-label">Built-In Execution Modes</div>
+        <div class="trust-kpi-value">3 Modes</div>
+        <div class="trust-kpi-label">Built-In Strats</div>
       </div>
       <div class="trust-kpi">
         <div class="trust-kpi-value">Lifetime</div>
-        <div class="trust-kpi-label">One-Time Seat Access</div>
+        <div class="trust-kpi-label">Pay Once Only</div>
       </div>
     </div>
 
     <div class="auth-grid rise-2">
-      <section class="card deco-frame">
+      <section class="card">
         <div class="card-badge-row">
-          <span class="deco-pill">★ Most Popular</span>
-          <span class="mono text-muted" style="font-size:11px;">Instant Delivery</span>
+          <span class="neon-pill pink">🔥 Hot Drop</span>
+          <span class="mono text-muted" style="font-size:11px;">Instant key</span>
         </div>
-        <h2 class="card-title">License &amp; Activation</h2>
-        <p class="card-subtitle">Own the complete execution terminal forever. Zero monthly renewals, zero hidden fees.</p>
+        <h2 class="card-title">Grab Your Login</h2>
+        <p class="card-subtitle">One payment unlocks the full terminal, all 3 strategies, and future updates.</p>
 
-        <div class="mode-switcher" role="tablist" aria-label="Execution profile preview">
-          <button class="mode-chip active" type="button" data-tier="scalp">Momentum Scalp</button>
-          <button class="mode-chip" type="button" data-tier="breakout">Liquidity Breakout</button>
-          <button class="mode-chip" type="button" data-tier="reversion">Mean Reversion</button>
+        <div class="mode-switcher" role="tablist" aria-label="Strategy preview">
+          <button class="mode-chip active" type="button" data-tier="scalp">Scalp M1</button>
+          <button class="mode-chip" type="button" data-tier="breakout">Breakout M5</button>
+          <button class="mode-chip" type="button" data-tier="reversion">Reversion</button>
         </div>
 
         <div class="price-banner">
           <div>
-            <div class="price-label" id="tierLabel">Lifetime Single-Seat License</div>
-            <div class="price-sub" id="tierSub">Full access to V3.4 + all future updates</div>
+            <div class="price-label" id="tierLabel">Lifetime Key · Scalp Pack</div>
+            <div class="price-sub" id="tierSub">Fast M1 entries + 50 brokers pre-loaded</div>
           </div>
           <div class="price-right">
             <span class="price-strike">$149</span>
@@ -1048,22 +1013,22 @@
         </div>
 
         <ul class="feature-checklist">
-          <li><span class="check-diamond">✓</span><span>50 Pre-Configured Brokers</span></li>
-          <li><span class="check-diamond">✓</span><span>Momentum Scalp Engine (M1)</span></li>
-          <li><span class="check-diamond">✓</span><span>Liquidity Breakout (M5)</span></li>
-          <li><span class="check-diamond">✓</span><span>Mean Reversion Engine (M1)</span></li>
-          <li><span class="check-diamond">✓</span><span>Live Depth &amp; Order Book</span></li>
-          <li><span class="check-diamond">✓</span><span>Direct WhatsApp Onboarding</span></li>
+          <li><span class="check-dot">✓</span><span>50 Brokers Built In</span></li>
+          <li><span class="check-dot">✓</span><span>Momentum Scalp (M1)</span></li>
+          <li><span class="check-dot">✓</span><span>Liquidity Breakout (M5)</span></li>
+          <li><span class="check-dot">✓</span><span>Mean Reversion (M1)</span></li>
+          <li><span class="check-dot">✓</span><span>Live Order Book</span></li>
+          <li><span class="check-dot">✓</span><span>Fast WhatsApp Setup</span></li>
         </ul>
 
         <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
-          <span id="vaultBtnLabel">Unlock Payment Addresses (BTC &amp; USDT)</span>
+          <span id="vaultBtnLabel">Show Payment Wallets (BTC &amp; USDT)</span>
           <span class="mono text-muted" id="vaultBtnState">Hidden</span>
         </button>
 
         <div id="vaultPanel" class="vault-panel hidden">
           <div class="address-box">
-            <div class="address-label">Bitcoin (BTC — SegWit Network)</div>
+            <div class="address-label">Bitcoin (BTC — SegWit)</div>
             <div class="address-row">
               <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
               <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
@@ -1080,55 +1045,55 @@
         </div>
 
         <div class="steps-row">
-          <div class="step-item"><strong>01 · TRANSFER</strong>Send $49 in BTC or USDT (BEP-20).</div>
-          <div class="step-item"><strong>02 · CONFIRM</strong>Share TX hash on WhatsApp support.</div>
-          <div class="step-item"><strong>03 · LAUNCH</strong>Receive your login &amp; start trading.</div>
+          <div class="step-item"><strong>01 · SEND</strong>Pay $49 in BTC or USDT (BEP-20).</div>
+          <div class="step-item"><strong>02 · DM TX</strong>Drop the TX hash on WhatsApp.</div>
+          <div class="step-item"><strong>03 · TRADE</strong>Get your login &amp; fire it up.</div>
         </div>
 
         <div class="support-footer">
-          <span>24/7 Activation Desk: <strong class="mono">+1 (681) 241-0924</strong></span>
-          <a class="btn btn-sm" style="border-color:var(--gold); color:var(--gold-bright);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          <span>WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
+          <a class="btn btn-sm" style="border-color:var(--neon-cyan); color:var(--neon-cyan);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat Now</a>
         </div>
       </section>
 
-      <form class="card deco-frame" id="loginForm">
+      <form class="card card-glow-pink" id="loginForm">
         <div class="card-badge-row">
-          <span class="deco-pill">Member Access</span>
-          <span class="mono text-muted" style="font-size:11px;">Encrypted Session</span>
+          <span class="neon-pill">Member Login</span>
+          <span class="mono text-muted" style="font-size:11px;">Locked in</span>
         </div>
-        <h2 class="card-title">Terminal Sign In</h2>
-        <p class="card-subtitle">Enter your licensed credentials to launch the execution desk.</p>
+        <h2 class="card-title">Jump In</h2>
+        <p class="card-subtitle">Got your key already? Drop your email and password below.</p>
 
         <div class="form-group">
-          <label for="emailInput">Email address</label>
-          <input id="emailInput" type="email" autocomplete="username" placeholder="name@example.com" required />
+          <label for="emailInput">Email</label>
+          <input id="emailInput" type="email" autocomplete="username" placeholder="you@email.com" required />
         </div>
 
         <div class="form-group">
           <label for="passwordInput">Password</label>
-          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter password" required />
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required />
         </div>
 
         <div class="auth-meta-row">
           <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
             <input id="rememberSeat" type="checkbox" checked />
-            <span>Keep session active</span>
+            <span>Keep me logged in</span>
           </label>
-          <span class="mono">TLS 1.3</span>
+          <span class="mono">SSL</span>
         </div>
 
         <div class="error-text" id="loginError"></div>
-        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Launch Execution Terminal</button>
+        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Open Terminal →</button>
 
         <div class="security-note">
-          <span style="color:var(--gold-bright); font-size:14px;">◈</span>
-          <span>Don’t have a license yet? Unlock the payment addresses on the left and message our activation desk to receive your login immediately after confirmation.</span>
+          <span style="color:var(--neon-cyan); font-size:15px;">⚡</span>
+          <span>Need a login? Reveal the wallets on the left, send $49, and ping WhatsApp to get activated in minutes.</span>
         </div>
       </form>
     </div>
 
     <section class="brokers-showcase rise-3">
-      <div class="brokers-showcase-title">Direct Compatibility Across 50 Tier-1 Exchanges &amp; Brokers</div>
+      <div class="brokers-showcase-title">Works straight out the box with 50 brokers &amp; exchanges</div>
       <div class="marquee-track">
         <span class="broker-chip">Binance</span>
         <span class="broker-chip">Bybit</span>
@@ -1160,21 +1125,21 @@
     <section class="testimonials-grid rise-3">
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">“Activated in under 5 minutes after sending USDT. The layout is razor clean and switching between Exness and Binance takes seconds.”</p>
+        <p class="review-text">“Sent USDT, got my login in like 4 minutes. Switching between Exness and Binance is crazy smooth.”</p>
         <div class="review-author">Daniel K.</div>
-        <div class="review-role">Verified License · Momentum Scalp</div>
+        <div class="review-role">Scalp M1</div>
       </div>
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">“Worth way more than $49 for a lifetime seat. No bloated subscriptions, fast mobile UI, and WhatsApp support actually replies.”</p>
+        <p class="review-text">“$49 one time is a steal. Clean neon UI on my phone and WhatsApp actually answers fast.”</p>
         <div class="review-author">Brian M.</div>
-        <div class="review-role">Verified License · Liquidity Breakout</div>
+        <div class="review-role">Breakout M5</div>
       </div>
       <div class="review-card">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">“Cleanest trading terminal I’ve purchased. Having the order book, trade logs, and 50 brokers pre-loaded saves a ton of setup time.”</p>
+        <p class="review-text">“Best looking bot dashboard I’ve used. Order book, logs, and 50 brokers already wired in.”</p>
         <div class="review-author">Sarah T.</div>
-        <div class="review-role">Verified License · Mean Reversion</div>
+        <div class="review-role">Mean Reversion</div>
       </div>
     </section>
   </main>
@@ -1183,12 +1148,12 @@
     <aside class="sidebar">
       <div>
         <div class="panel-heading">
-          <span>Broker Connection</span>
+          <span>Broker Setup</span>
           <span id="connBadge" class="text-muted">Idle</span>
         </div>
 
         <div class="form-group">
-          <label for="brokerSelect">Broker (50 Supported)</label>
+          <label for="brokerSelect">Broker (50 Loaded)</label>
           <select id="brokerSelect"></select>
         </div>
 
@@ -1212,7 +1177,7 @@
 
       <div>
         <div class="panel-heading">
-          <span>Execution Settings</span>
+          <span>Bot Controls</span>
         </div>
 
         <div class="form-group">
@@ -1239,7 +1204,7 @@
     <section class="main-stage">
       <div class="metrics-bar">
         <div class="metric-cell">
-          <div class="metric-label">Instrument</div>
+          <div class="metric-label">Pair</div>
           <div class="metric-value">BTC/USD</div>
         </div>
         <div class="metric-cell">
@@ -1289,7 +1254,7 @@
             </thead>
             <tbody id="tradesBody">
               <tr id="emptyTradesRow">
-                <td colspan="7" class="empty-state">No trades executed yet. Click Start to begin.</td>
+                <td colspan="7" class="empty-state">No trades yet. Hit Start to kick it off.</td>
               </tr>
             </tbody>
           </table>
@@ -1319,7 +1284,6 @@
   </main>
 
   <script>
-    // Subtle cursor-following Deco spotlight
     window.addEventListener("pointermove", (e) => {
       const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + "%";
       const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + "%";
@@ -1327,11 +1291,10 @@
       document.body.style.setProperty("--my", y);
     }, { passive: true });
 
-    // Interactive strategy preview chips on landing card
     const tierMeta = {
-      scalp: { label: "Lifetime Single-Seat · Scalp Core", sub: "High-frequency M1 orderflow + 50 brokers" },
-      breakout: { label: "Lifetime Single-Seat · Breakout Core", sub: "Session liquidity sweeps + M5 volatility filter" },
-      reversion: { label: "Lifetime Single-Seat · Reversion Core", sub: "Mean-band entries + automated risk guard" }
+      scalp: { label: "Lifetime Key · Scalp Pack", sub: "Fast M1 entries + 50 brokers pre-loaded" },
+      breakout: { label: "Lifetime Key · Breakout Pack", sub: "Liquidity sweeps + M5 volatility filter" },
+      reversion: { label: "Lifetime Key · Reversion Pack", sub: "Band snap-backs + auto risk guard" }
     };
     document.querySelectorAll(".mode-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -1345,12 +1308,11 @@
       });
     });
 
-    // Rotating buyer activation ticker
     const activationFeed = [
-      "Seat #418 activated on Exness · 2m ago",
-      "Seat #419 activated on Binance · 5m ago",
-      "Seat #421 activated on IC Markets · 9m ago",
-      "Seat #424 activated on Bybit · 14m ago"
+      "Seat #418 grabbed on Exness · 2m ago",
+      "Seat #419 grabbed on Binance · 5m ago",
+      "Seat #421 grabbed on IC Markets · 9m ago",
+      "Seat #424 grabbed on Bybit · 14m ago"
     ];
     let feedIdx = 0;
     setInterval(() => {
@@ -1359,7 +1321,6 @@
       if (el) el.textContent = activationFeed[feedIdx];
     }, 3600);
 
-    // Block pinch-zoom & double-tap zoom on mobile browsers
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
     let lastTouchEnd = 0;
@@ -1439,8 +1400,8 @@
       vaultPanel.classList.toggle("hidden", isOpen);
       revealVaultBtn.setAttribute("aria-expanded", String(!isOpen));
       vaultBtnLabel.textContent = isOpen
-        ? "Unlock Payment Addresses (BTC & USDT)"
-        : "Hide Payment Addresses";
+        ? "Show Payment Wallets (BTC & USDT)"
+        : "Hide Payment Wallets";
       vaultBtnState.textContent = isOpen ? "Hidden" : "Visible";
     });
 
@@ -1449,7 +1410,7 @@
         const el = document.getElementById(btn.dataset.copy);
         try {
           await navigator.clipboard.writeText(el.textContent.trim());
-          btn.textContent = "Copied";
+          btn.textContent = "Copied!";
           setTimeout(() => (btn.textContent = "Copy"), 1200);
         } catch {}
       });
@@ -1511,7 +1472,7 @@
       const ts = new Date().toTimeString().split(" ")[0];
       const div = document.createElement("div");
       div.className = "log-row";
-      div.innerHTML = `<span class="text-muted">${ts}</span><span class="${cls}" style="font-weight:600; min-width:48px;">${tag}</span><span>${msg}</span>`;
+      div.innerHTML = `<span class="text-muted">${ts}</span><span class="${cls}" style="font-weight:700; min-width:48px;">${tag}</span><span>${msg}</span>`;
       logList.prepend(div);
     }
 
@@ -1614,7 +1575,7 @@
       statusText.textContent = "Standby";
       connBadge.textContent = "Stopped";
       connBadge.className = "text-muted";
-      addLog("SYS", "Execution halted.");
+      addLog("SYS", "Bot paused.");
     }
 
     function startBot() {
@@ -1684,19 +1645,19 @@
       const errEl = document.getElementById("loginError");
 
       if (email !== LICENSE_EMAIL.toLowerCase() || pass !== LICENSE_PASS) {
-        errEl.textContent = "Invalid credentials. Please verify your email and password.";
+        errEl.textContent = "Wrong email or password. Double-check and try again.";
         return;
       }
 
       errEl.textContent = "";
       loadingOverlay.classList.remove("hidden");
       loadingBar.style.width = "15%";
-      loadingStatus.textContent = "Verifying license...";
+      loadingStatus.textContent = "Checking your key...";
 
       const stages = [
-        [45, "Loading market feed..."],
-        [80, "Connecting broker list..."],
-        [100, "Ready."]
+        [45, "Syncing BTC feed..."],
+        [80, "Loading 50 brokers..."],
+        [100, "Let's go."]
       ];
 
       stages.forEach(([pct, label], i) => {
@@ -1716,7 +1677,7 @@
         updateMetrics();
         drawCandles();
         renderOrderBook();
-        addLog("AUTH", "Session verified. Ready to connect.");
+        addLog("AUTH", "Logged in. Pick a broker and hit Start.");
       }, 1450);
     });
 
