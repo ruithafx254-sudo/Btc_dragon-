@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>btc_dragon // Neon BTC &amp; FX Bot</title>
+  <title>btc_dragon // BTC &amp; FX Bot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #05050a;
-      --surface: rgba(14, 15, 28, 0.78);
+      --surface: rgba(14, 15, 28, 0.8);
       --surface-solid: #0d0e1a;
       --surface-elevated: #14162a;
       --surface-subtle: #191c34;
@@ -23,10 +23,10 @@
       --neon-purple: #8b5cf6;
       --neon-soft: rgba(0, 245, 255, 0.12);
       --neon-glow: rgba(0, 245, 255, 0.35);
-      --pink-glow: rgba(255, 46, 151, 0.28);
-      --text: #f3f6ff;
-      --text-secondary: #a5b0cf;
-      --text-muted: #687396;
+      --pink-glow: rgba(255, 46, 151, 0.26);
+      --text: #f5f7ff;
+      --text-secondary: #adb8d6;
+      --text-muted: #707ba0;
       --accent: linear-gradient(120deg, #00f5ff 0%, #8b5cf6 52%, #ff2e97 100%);
       --accent-text: #06060c;
       --buy: #00c87b;
@@ -34,19 +34,18 @@
       --buy-soft: rgba(0, 255, 157, 0.14);
       --sell: #ff3b6b;
       --sell-soft: rgba(255, 59, 107, 0.16);
-      --grid-line: rgba(0, 245, 255, 0.07);
+      --grid-line: rgba(0, 245, 255, 0.065);
       --spotlight: rgba(0, 245, 255, 0.11);
-      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --radius: 14px;
-      --radius-sm: 8px;
-      --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 245, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --radius-sm: 9px;
+      --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(0, 245, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     [data-theme="light"] {
       --bg: #eef2ff;
-      --surface: rgba(255, 255, 255, 0.85);
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
       --surface-elevated: #f8faff;
       --surface-subtle: #e7ecff;
@@ -92,12 +91,14 @@
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
+      letter-spacing: -0.01em;
       touch-action: manipulation;
       -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    /* Neon Orbs + Cyber Grid Backdrop */
     body::before {
       content: "";
       position: fixed;
@@ -120,6 +121,7 @@
     .mono {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
 
     .hidden { display: none !important; }
@@ -158,9 +160,9 @@
     }
 
     .loading-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: -0.02em;
       background: var(--accent);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -215,11 +217,13 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 16.5px;
       min-width: 0;
     }
 
-    .brand-name { letter-spacing: -0.02em; }
+    .brand-name {
+      letter-spacing: -0.03em;
+    }
 
     .brand-mark {
       width: 30px;
@@ -241,6 +245,7 @@
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
+      letter-spacing: 0.02em;
       color: var(--neon-cyan);
       border: 1px solid var(--border);
       background: var(--neon-soft);
@@ -266,6 +271,7 @@
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
       white-space: nowrap;
     }
@@ -300,6 +306,7 @@
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -324,7 +331,8 @@
       color: var(--accent-text);
       border: none;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14px;
+      letter-spacing: -0.01em;
       height: 46px;
       width: 100%;
       border-radius: var(--radius-sm);
@@ -357,23 +365,23 @@
 
     .btn-sm {
       height: 28px;
-      padding: 0 11px;
+      padding: 0 12px;
       font-size: 11.5px;
     }
 
-    /* Auth / Portal */
+    /* Auth / Buyer Page */
     .auth-container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 36px 20px 68px;
+      padding: 38px 20px 64px;
       padding-left: max(20px, env(safe-area-inset-left));
       padding-right: max(20px, env(safe-area-inset-right));
     }
 
     .auth-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .hero-eyebrow {
@@ -385,7 +393,7 @@
       background: var(--neon-soft);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--neon-cyan);
       margin-bottom: 14px;
@@ -393,10 +401,10 @@
     }
 
     .auth-header h1 {
-      font-size: clamp(30px, 5vw, 46px);
+      font-size: clamp(32px, 5.2vw, 50px);
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
       margin-bottom: 12px;
       background: linear-gradient(110deg, #ffffff 15%, var(--neon-cyan) 55%, var(--neon-pink) 95%);
       -webkit-background-clip: text;
@@ -413,9 +421,10 @@
 
     .auth-header p {
       color: var(--text-secondary);
-      font-size: 15px;
-      max-width: 580px;
-      margin: 0 auto 18px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      max-width: 540px;
+      margin: 0 auto 20px;
     }
 
     .hero-meta-row {
@@ -435,7 +444,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       box-shadow: var(--shadow-card);
     }
 
@@ -445,7 +454,7 @@
       border-color: rgba(255, 46, 151, 0.35);
     }
 
-    /* KPI Strip */
+    /* Quick Perks Strip */
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -467,15 +476,18 @@
       font-family: var(--font-mono);
       font-size: 19px;
       font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--neon-cyan);
       text-shadow: 0 0 14px var(--neon-soft);
       margin-bottom: 2px;
     }
 
-    .trust-kpi:nth-child(even) .trust-kpi-value { color: var(--neon-green); }
+    .trust-kpi:nth-child(even) .trust-kpi-value {
+      color: var(--neon-green);
+    }
 
     .trust-kpi-label {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-secondary);
     }
 
@@ -496,7 +508,9 @@
       box-shadow: var(--shadow-card);
     }
 
-    .card-glow-pink { border-color: rgba(255, 46, 151, 0.32); }
+    .card-glow-pink {
+      border-color: rgba(255, 46, 151, 0.32);
+    }
 
     .card-badge-row {
       display: flex;
@@ -516,7 +530,7 @@
       border: 1px solid var(--border);
       color: var(--neon-cyan);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
     }
 
@@ -527,19 +541,18 @@
     }
 
     .card-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       margin-bottom: 4px;
     }
 
     .card-subtitle {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-secondary);
       margin-bottom: 16px;
     }
 
-    /* Interactive Engine Switcher */
     .mode-switcher {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -555,6 +568,7 @@
       color: var(--text-secondary);
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
       text-align: center;
@@ -572,17 +586,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       padding: 16px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border: 1px solid var(--border);
       background: linear-gradient(125deg, rgba(0, 245, 255, 0.1), rgba(255, 46, 151, 0.08));
       border-radius: var(--radius-sm);
     }
 
-    .price-label { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .price-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
-    .price-right { text-align: right; flex-shrink: 0; }
+    .price-label { font-size: 14px; font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+    .price-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .price-right { text-align: right; }
 
     .price-strike {
       font-family: var(--font-mono);
@@ -596,40 +609,9 @@
       font-family: var(--font-mono);
       font-size: 28px;
       font-weight: 700;
+      letter-spacing: -0.03em;
       color: var(--neon-green);
       line-height: 1;
-    }
-
-    .savings-tag {
-      display: inline-block;
-      margin-top: 5px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--neon-pink);
-    }
-
-    .buyer-perks-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .buyer-perk {
-      padding: 9px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-subtle);
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .buyer-perk strong {
-      display: block;
-      color: var(--text);
-      font-size: 11.5px;
-      margin-bottom: 1px;
     }
 
     .feature-checklist {
@@ -638,15 +620,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px 14px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
     .feature-checklist li { display: flex; align-items: center; gap: 8px; }
 
     .check-dot {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       flex-shrink: 0;
       background: var(--buy-soft);
@@ -654,7 +636,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
@@ -675,42 +657,12 @@
       border-top: 1px solid var(--border);
     }
 
-    .chain-selector {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .chain-btn {
-      height: 32px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-elevated);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chain-btn.active {
-      border-color: var(--neon-green);
-      background: var(--buy-soft);
-      color: var(--neon-green);
-    }
-
     .address-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 11px 12px;
       margin-bottom: 10px;
-    }
-
-    .address-box.highlighted {
-      border-color: var(--neon-green);
-      box-shadow: 0 0 16px rgba(0, 255, 157, 0.14);
     }
 
     .address-label {
@@ -742,7 +694,7 @@
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-secondary);
     }
 
@@ -751,6 +703,7 @@
       font-family: var(--font-mono);
       color: var(--neon-pink);
       font-size: 10.5px;
+      letter-spacing: 0.03em;
       margin-bottom: 2px;
     }
 
@@ -767,13 +720,6 @@
       color: var(--text-secondary);
     }
 
-    .footer-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     /* Broker Marquee */
     .brokers-showcase {
       margin-top: 24px;
@@ -788,8 +734,7 @@
     .brokers-showcase-title {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
       text-align: center;
       margin-bottom: 12px;
@@ -816,49 +761,10 @@
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       white-space: nowrap;
-    }
-
-    /* Buyer FAQ Strip (replaces reviews) */
-    .buyer-faq-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .faq-card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .faq-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-
-    .faq-q {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .faq-a {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
     }
 
     /* Forms */
@@ -866,7 +772,7 @@
 
     .form-group label {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--text-secondary);
       margin-bottom: 6px;
@@ -912,7 +818,8 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      font-size: 11.5px;
+      font-size: 12px;
+      line-height: 1.45;
       color: var(--text-secondary);
     }
 
@@ -938,7 +845,7 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--neon-cyan);
       margin-bottom: 12px;
     }
@@ -949,7 +856,7 @@
     .metrics-bar { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface-solid); border-bottom: 1px solid var(--border); }
     .metric-cell { padding: 12px 16px; border-right: 1px solid var(--border); min-width: 0; }
     .metric-cell:last-child { border-right: none; }
-    .metric-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 2px; }
+    .metric-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 2px; }
     .metric-value { font-family: var(--font-mono); font-size: 14px; font-weight: 700; }
     .metric-value.broker-name { font-family: var(--font-sans); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .chart-section { background: var(--surface-solid); border-bottom: 1px solid var(--border); padding: 16px; }
@@ -985,9 +892,7 @@
       .auth-container { padding-top: 24px; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
       .auth-grid { grid-template-columns: 1fr; }
-      .buyer-perks-strip { grid-template-columns: 1fr; }
       .feature-checklist { grid-template-columns: 1fr; }
-      .buyer-faq-grid { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
       .metrics-bar { grid-template-columns: repeat(2, 1fr); }
@@ -1005,9 +910,9 @@
   </style>
 </head>
 <body>
-  <div id="loadingOverlay" class="loading-overlay hidden" role="dialog" aria-modal="true" aria-label="Loading terminal">
+  <div id="loadingOverlay" class="loading-overlay hidden" role="dialog" aria-modal="true" aria-label="Loading bot">
     <div class="loading-card">
-      <div class="loading-title">btc_dragon // booting</div>
+      <div class="loading-title">btc_dragon // loading</div>
       <div class="loading-status" id="loadingStatus">Checking your key...</div>
       <div class="loading-track">
         <div class="loading-bar" id="loadingBar"></div>
@@ -1033,9 +938,9 @@
 
   <main id="authView" class="auth-container">
     <div class="auth-header rise-1">
-      <div class="hero-eyebrow">⚡ Live BTC &amp; FX Bot · One-Time Key</div>
-      <h1>Trade faster with btc_dragon.</h1>
-      <p>Plug into 50 brokers, pick your mode, and let the bot fire trades while you chill. No monthly rent—pay once, keep it forever.</p>
+      <div class="hero-eyebrow">BTC &amp; FX Bot · One-Time Buy</div>
+      <h1>Trade smarter with btc_dragon.</h1>
+      <p>Connect to 50 brokers, pick your mode, and let it run. No monthly fees—pay once, keep it yours forever.</p>
       <div class="hero-meta-row">
         <div class="live-ticker-strip">
           <span class="status-dot live"></span>
@@ -1057,26 +962,26 @@
       </div>
       <div class="trust-kpi">
         <div class="trust-kpi-value">14 ms</div>
-        <div class="trust-kpi-label">Avg. Ping</div>
+        <div class="trust-kpi-label">Avg. Speed</div>
       </div>
       <div class="trust-kpi">
         <div class="trust-kpi-value">3 Modes</div>
         <div class="trust-kpi-label">Built-In Strats</div>
       </div>
       <div class="trust-kpi">
-        <div class="trust-kpi-value">Lifetime</div>
-        <div class="trust-kpi-label">Pay Once Only</div>
+        <div class="trust-kpi-value">Once</div>
+        <div class="trust-kpi-label">No Monthly Fee</div>
       </div>
     </div>
 
     <div class="auth-grid rise-2">
       <section class="card">
         <div class="card-badge-row">
-          <span class="neon-pill pink">🔥 Drop Price</span>
-          <span class="mono text-muted" style="font-size:11px;">Direct key unlock</span>
+          <span class="neon-pill pink">Drop Price</span>
+          <span class="mono text-muted" style="font-size:11px;">Instant setup</span>
         </div>
-        <h2 class="card-title">Grab Your Login</h2>
-        <p class="card-subtitle">One payment unlocks the full terminal, all 3 strategies, and future updates.</p>
+        <h2 class="card-title">Get Your Key</h2>
+        <p class="card-subtitle">One payment unlocks the full bot, all 3 modes, and every update.</p>
 
         <div class="mode-switcher" role="tablist" aria-label="Strategy preview">
           <button class="mode-chip active" type="button" data-tier="scalp">Scalp M1</button>
@@ -1086,28 +991,12 @@
 
         <div class="price-banner">
           <div>
-            <div class="price-label" id="tierLabel">Lifetime Key · Scalp Pack</div>
-            <div class="price-sub" id="tierSub">Fast M1 entries + 50 brokers pre-loaded</div>
+            <div class="price-label" id="tierLabel">Full Access · Scalp Pack</div>
+            <div class="price-sub" id="tierSub">Fast M1 entries + 50 brokers ready to go</div>
           </div>
           <div class="price-right">
             <span class="price-strike">$149</span>
             <span class="price-amount">$49.00</span>
-            <span class="savings-tag">SAVE $100 · NO RENEWALS</span>
-          </div>
-        </div>
-
-        <div class="buyer-perks-strip">
-          <div class="buyer-perk">
-            <strong>All 3 Modes Included</strong>
-            Switch packs anytime
-          </div>
-          <div class="buyer-perk">
-            <strong>Zero Lock-In</strong>
-            Works on mobile &amp; desktop
-          </div>
-          <div class="buyer-perk">
-            <strong>Fast Activation</strong>
-            Key sent right after TX check
           </div>
         </div>
 
@@ -1117,7 +1006,7 @@
           <li><span class="check-dot">✓</span><span>Liquidity Breakout (M5)</span></li>
           <li><span class="check-dot">✓</span><span>Mean Reversion (M1)</span></li>
           <li><span class="check-dot">✓</span><span>Live Order Book</span></li>
-          <li><span class="check-dot">✓</span><span>Fast WhatsApp Setup</span></li>
+          <li><span class="check-dot">✓</span><span>Fast WhatsApp Help</span></li>
         </ul>
 
         <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
@@ -1126,21 +1015,16 @@
         </button>
 
         <div id="vaultPanel" class="vault-panel hidden">
-          <div class="chain-selector" role="group" aria-label="Highlight payment chain">
-            <button class="chain-btn active" type="button" data-chain="btc">BTC (SegWit)</button>
-            <button class="chain-btn" type="button" data-chain="bnb">USDT (BEP-20)</button>
-          </div>
-
-          <div class="address-box highlighted" id="box-btc">
-            <div class="address-label">Bitcoin (BTC — SegWit) · Send $49 eq.</div>
+          <div class="address-box">
+            <div class="address-label">Bitcoin (BTC — SegWit)</div>
             <div class="address-row">
               <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
               <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
             </div>
           </div>
 
-          <div class="address-box" id="box-bnb">
-            <div class="address-label">USDT (BNB Smart Chain / BEP-20) · Send 49 USDT</div>
+          <div class="address-box">
+            <div class="address-label">USDT (BNB Smart Chain / BEP-20)</div>
             <div class="address-row">
               <span class="address-value" id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
               <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
@@ -1149,27 +1033,24 @@
         </div>
 
         <div class="steps-row">
-          <div class="step-item"><strong>01 · SEND</strong>Pay $49 in BTC or USDT (BEP-20).</div>
-          <div class="step-item"><strong>02 · DM TX</strong>Drop the TX hash on WhatsApp.</div>
-          <div class="step-item"><strong>03 · TRADE</strong>Get your login &amp; fire it up.</div>
+          <div class="step-item"><strong>01 · PAY</strong>Send $49 in BTC or USDT (BEP-20).</div>
+          <div class="step-item"><strong>02 · DM TX</strong>Send the TX hash on WhatsApp.</div>
+          <div class="step-item"><strong>03 · START</strong>Get your login and start trading.</div>
         </div>
 
         <div class="support-footer">
           <span>WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
-          <div class="footer-cta-group">
-            <a class="btn btn-sm" id="txWhatsAppBtn" style="background:var(--buy); border-color:var(--buy); color:#05050a;" href="https://wa.me/16812410924?text=Hi%20btc_dragon%2C%20I%20just%20sent%20%2449%20via%20BTC%20SegWit%20for%20Scalp%20Pack.%20TX%20hash%3A%20" target="_blank" rel="noopener noreferrer">Send TX Hash</a>
-            <a class="btn btn-sm" style="border-color:var(--neon-cyan); color:var(--neon-cyan);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat Now</a>
-          </div>
+          <a class="btn btn-sm" style="border-color:var(--neon-cyan); color:var(--neon-cyan);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat Now</a>
         </div>
       </section>
 
       <form class="card card-glow-pink" id="loginForm">
         <div class="card-badge-row">
           <span class="neon-pill">Member Login</span>
-          <span class="mono text-muted" style="font-size:11px;">Locked in</span>
+          <span class="mono text-muted" style="font-size:11px;">Ready</span>
         </div>
         <h2 class="card-title">Jump In</h2>
-        <p class="card-subtitle">Got your key already? Drop your email and password below.</p>
+        <p class="card-subtitle">Already bought? Drop your email and password below.</p>
 
         <div class="form-group">
           <label for="emailInput">Email</label>
@@ -1190,17 +1071,17 @@
         </div>
 
         <div class="error-text" id="loginError"></div>
-        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Open Terminal →</button>
+        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Open Bot →</button>
 
         <div class="security-note">
           <span style="color:var(--neon-cyan); font-size:15px;">⚡</span>
-          <span>Need a login? Reveal the wallets on the left, send $49, and tap <strong>Send TX Hash</strong> to get activated fast.</span>
+          <span>Need a login? Open the wallets on the left, send $49, and message us on WhatsApp to get activated fast.</span>
         </div>
       </form>
     </div>
 
     <section class="brokers-showcase rise-3">
-      <div class="brokers-showcase-title">Works straight out the box with 50 brokers &amp; exchanges</div>
+      <div class="brokers-showcase-title">Ready right out the box with 50 brokers &amp; exchanges</div>
       <div class="marquee-track">
         <span class="broker-chip">Binance</span>
         <span class="broker-chip">Bybit</span>
@@ -1226,24 +1107,6 @@
         <span class="broker-chip">Interactive Brokers</span>
         <span class="broker-chip">OANDA</span>
         <span class="broker-chip">Deribit</span>
-      </div>
-    </section>
-
-    <section class="buyer-faq-grid rise-3" aria-label="Buyer quick answers">
-      <div class="faq-card">
-        <div class="faq-tag">Billing</div>
-        <div class="faq-q">Is $49 really a one-time payment?</div>
-        <div class="faq-a">Yes. No recurring card charges, no seat expiry, and all 3 strategy modes stay unlocked.</div>
-      </div>
-      <div class="faq-card">
-        <div class="faq-tag">Brokers</div>
-        <div class="faq-q">Can I switch brokers later?</div>
-        <div class="faq-a">Yep—swap between any of the 50 pre-loaded brokers and servers right inside the sidebar.</div>
-      </div>
-      <div class="faq-card">
-        <div class="faq-tag">Activation</div>
-        <div class="faq-q">How fast do I get my login?</div>
-        <div class="faq-a">Send BTC (SegWit) or USDT (BEP-20), tap Send TX Hash, and support provisions your seat.</div>
       </div>
     </section>
   </main>
@@ -1396,21 +1259,10 @@
     }, { passive: true });
 
     const tierMeta = {
-      scalp: { label: "Lifetime Key · Scalp Pack", sub: "Fast M1 entries + 50 brokers pre-loaded" },
-      breakout: { label: "Lifetime Key · Breakout Pack", sub: "Liquidity sweeps + M5 volatility filter" },
-      reversion: { label: "Lifetime Key · Reversion Pack", sub: "Band snap-backs + auto risk guard" }
+      scalp: { label: "Full Access · Scalp Pack", sub: "Fast M1 entries + 50 brokers ready to go" },
+      breakout: { label: "Full Access · Breakout Pack", sub: "Liquidity sweeps + M5 volatility filter" },
+      reversion: { label: "Full Access · Reversion Pack", sub: "Band snap-backs + auto risk guard" }
     };
-
-    let selectedTier = "Scalp Pack";
-    let selectedChain = "BTC SegWit";
-
-    function syncWhatsAppLink() {
-      const link = document.getElementById("txWhatsAppBtn");
-      if (!link) return;
-      const msg = `Hi btc_dragon, I just sent $49 via ${selectedChain} for ${selectedTier}. TX hash: `;
-      link.href = `https://wa.me/16812410924?text=${encodeURIComponent(msg)}`;
-    }
-
     document.querySelectorAll(".mode-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         document.querySelectorAll(".mode-chip").forEach((c) => c.classList.remove("active"));
@@ -1419,21 +1271,7 @@
         if (meta) {
           document.getElementById("tierLabel").textContent = meta.label;
           document.getElementById("tierSub").textContent = meta.sub;
-          selectedTier = meta.label.replace("Lifetime Key · ", "");
-          syncWhatsAppLink();
         }
-      });
-    });
-
-    document.querySelectorAll(".chain-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".chain-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const chain = btn.dataset.chain;
-        document.getElementById("box-btc").classList.toggle("highlighted", chain === "btc");
-        document.getElementById("box-bnb").classList.toggle("highlighted", chain === "bnb");
-        selectedChain = chain === "btc" ? "BTC SegWit" : "USDT BEP-20";
-        syncWhatsAppLink();
       });
     });
 
