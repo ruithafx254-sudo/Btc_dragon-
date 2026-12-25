@@ -3,57 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>btc_dragon — Institutional FX &amp; BTC Execution Terminal</title>
+  <title>btc_dragon — FX &amp; BTC Execution Terminal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b12;
-      --surface: #0e1420;
-      --surface-subtle: #141c2c;
-      --border: #222e44;
-      --border-strong: #354766;
-      --text: #eef2f7;
-      --text-secondary: #9fb0c7;
-      --text-muted: #687991;
-      --gold: #c9a24d;
-      --gold-bright: #dfc078;
-      --gold-soft: rgba(201, 162, 77, 0.14);
-      --primary: #c9a24d;
-      --primary-text: #070b12;
-      --buy: #1ea672;
-      --buy-soft: rgba(30, 166, 114, 0.15);
-      --sell: #d64d56;
-      --sell-soft: rgba(214, 77, 86, 0.15);
-      --grid-line: rgba(159, 176, 199, 0.08);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --bg: #0b0e11;
+      --surface: #12161c;
+      --surface-subtle: #181d25;
+      --border: #252c37;
+      --border-strong: #364152;
+      --text: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #f3f4f6;
+      --accent-text: #0b0e11;
+      --buy: #16a34a;
+      --buy-soft: rgba(22, 163, 74, 0.14);
+      --sell: #dc2626;
+      --sell-soft: rgba(220, 38, 38, 0.14);
+      --grid-line: rgba(156, 163, 175, 0.08);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 8px;
-      --radius-sm: 6px;
+      --radius: 6px;
+      --radius-sm: 4px;
     }
 
     [data-theme="light"] {
-      --bg: #f1f4f8;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-subtle: #e7ecf3;
-      --border: #cfd8e4;
-      --border-strong: #b0bdd0;
-      --text: #0d1624;
-      --text-secondary: #415269;
-      --text-muted: #6b7c93;
-      --gold: #9a7424;
-      --gold-bright: #b68c32;
-      --gold-soft: rgba(154, 116, 36, 0.11);
-      --primary: #0d1624;
-      --primary-text: #f8fafc;
-      --buy: #137a52;
-      --buy-soft: rgba(19, 122, 82, 0.11);
-      --sell: #b83740;
-      --sell-soft: rgba(184, 55, 64, 0.11);
-      --grid-line: rgba(13, 22, 36, 0.07);
-      --shadow: 0 6px 20px rgba(13, 22, 36, 0.06);
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f172a;
+      --accent-text: #f8fafc;
+      --buy: #15803d;
+      --buy-soft: rgba(21, 128, 61, 0.1);
+      --sell: #b91c1c;
+      --sell-soft: rgba(185, 28, 28, 0.1);
+      --grid-line: rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -72,7 +64,7 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
       touch-action: manipulation;
       -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
@@ -85,8 +77,8 @@
 
     .hidden { display: none !important; }
 
-    /* Splash Overlay */
-    .splash-overlay {
+    /* Minimal Loading Overlay */
+    .loading-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
@@ -94,100 +86,61 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: #060910;
-      overflow: hidden;
-      touch-action: none;
+      background: rgba(11, 14, 17, 0.92);
+      backdrop-filter: blur(6px);
     }
 
-    #splashCanvas {
-      position: absolute;
-      inset: 0;
+    .loading-card {
       width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .splash-card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 420px;
-      padding: 28px 22px 20px;
-      border-radius: 10px;
-      background: rgba(12, 18, 30, 0.9);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(201, 162, 77, 0.42);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+      max-width: 360px;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
       text-align: center;
     }
 
-    .splash-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--gold-bright);
+    .loading-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       margin-bottom: 6px;
     }
 
-    .splash-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #f4f6f9;
-      margin-bottom: 4px;
-    }
-
-    .splash-sub {
+    .loading-status {
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .splash-status {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: #eef2f7;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       min-height: 18px;
     }
 
-    .splash-track {
+    .loading-track {
       height: 2px;
       width: 100%;
-      background: rgba(201, 162, 77, 0.2);
+      background: var(--border);
       overflow: hidden;
-      margin-bottom: 12px;
     }
 
-    .splash-bar {
+    .loading-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #9a7424, #e2c47c);
-      transition: width 0.28s ease;
-    }
-
-    .splash-footer {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
+      background: var(--accent);
+      transition: width 0.25s ease;
     }
 
     /* Top Navigation */
     .navbar {
-      min-height: 54px;
+      min-height: 56px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 14px;
-      padding-left: max(14px, env(safe-area-inset-left));
-      padding-right: max(14px, env(safe-area-inset-right));
+      gap: 12px;
+      padding: 8px 20px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
       position: sticky;
       top: 0;
       z-index: 40;
@@ -196,11 +149,10 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
       min-width: 0;
     }
 
@@ -208,10 +160,9 @@
       width: 24px;
       height: 24px;
       flex-shrink: 0;
-      border-radius: 5px;
-      border: 1px solid var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold-bright);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -222,21 +173,19 @@
 
     .brand-version {
       font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(201, 162, 77, 0.32);
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
       white-space: nowrap;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -246,10 +195,10 @@
       gap: 6px;
       height: 30px;
       padding: 0 10px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface-subtle);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       white-space: nowrap;
     }
@@ -263,20 +212,19 @@
     }
 
     .status-dot.live {
-      background: var(--gold);
-      box-shadow: 0 0 8px rgba(201, 162, 77, 0.75);
+      background: var(--buy);
     }
 
     /* Buttons */
     .btn {
       height: 32px;
-      padding: 0 11px;
+      padding: 0 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
@@ -288,22 +236,26 @@
     }
 
     .btn:hover:not(:disabled) {
-      border-color: var(--gold);
+      border-color: var(--border-strong);
       background: var(--surface-subtle);
     }
 
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-primary {
-      background: var(--primary);
-      color: var(--primary-text);
-      border-color: var(--primary);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-size: 12.5px;
-      height: 44px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      height: 42px;
       width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .btn-buy {
@@ -328,192 +280,112 @@
       font-size: 11.5px;
     }
 
-    /* Auth / Access View */
+    /* Auth / Portal View */
     .auth-container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 18px 14px 44px;
-      padding-left: max(14px, env(safe-area-inset-left));
-      padding-right: max(14px, env(safe-area-inset-right));
+      padding: 40px 20px 60px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
     }
 
     .auth-header {
       display: flex;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
 
-    .auth-kicker {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
     .auth-header h1 {
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .auth-header p {
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .live-ticker-strip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-sm);
       background: var(--surface);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .auth-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
       align-items: start;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 24px;
       min-width: 0;
     }
 
     .card-title {
       font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      margin-bottom: 3px;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
     .card-subtitle {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
-    /* Telemetry Preview */
-    .telemetry-card { padding: 0; overflow: hidden; }
-
-    .telemetry-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-subtle);
-    }
-
-    .telemetry-tabs {
-      display: inline-flex;
-      gap: 2px;
-      background: var(--surface);
-      padding: 2px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
-
-    .telemetry-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .telemetry-tab.active {
-      background: var(--gold);
-      color: var(--primary-text);
-    }
-
-    .telemetry-canvas-wrap {
-      position: relative;
-      background: #060910;
-    }
-
-    #authAnimCanvas {
-      display: block;
-      width: 100%;
-      height: 196px;
-    }
-
-    .telemetry-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 9px 14px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-
-    /* Hidden Vault */
     .price-banner {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding: 12px 0;
-      margin-bottom: 14px;
+      padding: 14px 0;
+      margin-bottom: 16px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .price-label { font-size: 12.5px; color: var(--text-secondary); }
+    .price-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
 
     .price-amount {
       font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--gold);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .vault-trigger {
       width: 100%;
-      height: 42px;
+      height: 40px;
       justify-content: space-between;
       padding: 0 12px;
       background: var(--surface-subtle);
     }
 
     .vault-panel {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-strong);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .address-box {
@@ -521,14 +393,14 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .address-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .address-row {
@@ -540,10 +412,31 @@
 
     .address-value {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       word-break: break-all;
       user-select: all;
       min-width: 0;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spec-list li strong {
+      color: var(--text);
+      font-weight: 500;
     }
 
     .support-footer {
@@ -552,30 +445,28 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-secondary);
     }
 
-    /* Form Controls — 16px prevents iOS Safari zoom on focus */
-    .form-group { margin-bottom: 12px; }
+    /* Forms — 16px prevents iOS Safari zoom */
+    .form-group { margin-bottom: 14px; }
 
     .form-group label {
       display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .form-group input,
     .form-group select {
       width: 100%;
-      height: 42px;
+      height: 40px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -588,12 +479,12 @@
 
     .form-group input.mono-input {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .form-group input:focus,
     .form-group select:focus {
-      border-color: var(--gold);
+      border-color: var(--border-strong);
       background: var(--surface);
     }
 
@@ -603,21 +494,21 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .error-text {
       min-height: 18px;
       font-size: 12px;
       color: var(--sell);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     /* Terminal Workspace */
     .workspace {
       display: grid;
-      grid-template-columns: 310px 1fr 260px;
-      min-height: calc(100vh - 54px);
+      grid-template-columns: 300px 1fr 250px;
+      min-height: calc(100vh - 56px);
       width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
@@ -626,17 +517,17 @@
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 16px 14px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       min-width: 0;
     }
 
     .orderbook-panel {
       background: var(--surface);
       border-left: 1px solid var(--border);
-      padding: 16px 14px;
+      padding: 18px 14px;
       min-width: 0;
     }
 
@@ -644,12 +535,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
     .divider { height: 1px; background: var(--border); }
@@ -676,7 +567,7 @@
     }
 
     .metric-cell {
-      padding: 11px 14px;
+      padding: 12px 16px;
       border-right: 1px solid var(--border);
       min-width: 0;
     }
@@ -684,9 +575,7 @@
     .metric-cell:last-child { border-right: none; }
 
     .metric-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 11px;
       color: var(--text-muted);
       margin-bottom: 2px;
     }
@@ -708,7 +597,7 @@
     .chart-section {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px;
+      padding: 16px;
     }
 
     .chart-toolbar {
@@ -722,21 +611,19 @@
 
     .chart-title {
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-weight: 600;
     }
 
     .ohlc-bar {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
     #chartCanvas {
       display: block;
       width: 100%;
-      height: 250px;
+      height: 260px;
     }
 
     .activity-section {
@@ -749,8 +636,8 @@
 
     .tabs-bar {
       display: flex;
-      gap: 4px;
-      padding: 0 14px;
+      gap: 6px;
+      padding: 0 16px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -766,8 +653,8 @@
     }
 
     .tab-btn.active {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
+      color: var(--text);
+      border-bottom-color: var(--text);
       font-weight: 600;
     }
 
@@ -775,7 +662,7 @@
       overflow-x: auto;
       max-height: 240px;
       overflow-y: auto;
-      padding: 0 14px 16px;
+      padding: 0 16px 16px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -783,15 +670,16 @@
 
     th, td {
       text-align: left;
-      padding: 8px 6px;
+      padding: 9px 6px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     th {
-      font-size: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
       position: sticky;
       top: 0;
@@ -803,7 +691,7 @@
     .badge {
       display: inline-flex;
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 600;
@@ -817,7 +705,7 @@
     .text-muted { color: var(--text-muted); }
 
     .logs-container {
-      padding: 10px 14px 16px;
+      padding: 10px 16px 16px;
       max-height: 240px;
       overflow-y: auto;
       font-family: var(--font-mono);
@@ -827,8 +715,8 @@
 
     .log-row {
       display: flex;
-      gap: 8px;
-      padding: 4px 0;
+      gap: 10px;
+      padding: 5px 0;
       border-bottom: 1px solid var(--border);
       word-break: break-word;
     }
@@ -844,9 +732,9 @@
     .ob-header {
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 10.5px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 6px;
     }
 
     .ob-header span:nth-child(2),
@@ -855,8 +743,8 @@
     .ob-row span:nth-child(3) { text-align: right; }
 
     .spread-strip {
-      margin: 8px 0;
-      padding: 7px 9px;
+      margin: 10px 0;
+      padding: 7px 10px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -866,22 +754,22 @@
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
-      color: var(--gold);
     }
 
     .empty-state {
       text-align: center;
       color: var(--text-muted);
       font-size: 12.5px;
-      padding: 24px 10px;
+      padding: 28px 10px;
     }
 
     @media (max-width: 1180px) {
-      .workspace { grid-template-columns: 290px 1fr; }
+      .workspace { grid-template-columns: 280px 1fr; }
       .orderbook-panel { display: none; }
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 820px) {
+      .auth-container { padding-top: 24px; }
       .auth-grid { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
@@ -894,25 +782,18 @@
     @media (max-width: 520px) {
       .brand-version { display: none; }
       .status-pill { padding: 0 8px; font-size: 11px; }
-      .btn { padding: 0 9px; font-size: 11.5px; }
-      #chartCanvas { height: 210px; }
+      .btn { padding: 0 10px; font-size: 12px; }
+      #chartCanvas { height: 220px; }
     }
   </style>
 </head>
 <body>
-  <div id="splashOverlay" class="splash-overlay hidden" role="dialog" aria-modal="true" aria-label="Desk initialization">
-    <canvas id="splashCanvas"></canvas>
-    <div class="splash-card">
-      <div class="splash-eyebrow">Institutional Desk</div>
-      <div class="splash-title">btc_dragon</div>
-      <div class="splash-sub">FX &amp; BTC Execution Terminal</div>
-      <div class="splash-status" id="splashStatus">Authenticating seat...</div>
-      <div class="splash-track">
-        <div class="splash-bar" id="splashBar"></div>
-      </div>
-      <div class="splash-footer">
-        <span>FIX 4.4 / Prime Bridge</span>
-        <span>Please wait</span>
+  <div id="loadingOverlay" class="loading-overlay hidden" role="dialog" aria-modal="true" aria-label="Initializing terminal">
+    <div class="loading-card">
+      <div class="loading-title">btc_dragon Terminal</div>
+      <div class="loading-status" id="loadingStatus">Verifying license...</div>
+      <div class="loading-track">
+        <div class="loading-bar" id="loadingBar"></div>
       </div>
     </div>
   </div>
@@ -936,9 +817,8 @@
   <main id="authView" class="auth-container">
     <div class="auth-header">
       <div>
-        <div class="auth-kicker">Algorithmic FX &amp; Digital Liquidity</div>
         <h1>btc_dragon Execution Terminal</h1>
-        <p>Automated Bitcoin &amp; Forex execution engine with 50 prime broker integrations.</p>
+        <p>Automated BTC and Forex execution software with 50 supported brokers.</p>
       </div>
       <div class="live-ticker-strip">
         <span class="status-dot live"></span>
@@ -949,91 +829,74 @@
     </div>
 
     <div class="auth-grid">
-      <div class="stack">
-        <section class="card telemetry-card">
-          <div class="telemetry-head">
-            <div>
-              <div class="card-title" style="margin-bottom:0;">Liquidity Telemetry</div>
-              <div class="text-muted" style="font-size:11.5px;">Routing lattice &amp; OHLCV tape</div>
-            </div>
-            <div class="telemetry-tabs" role="tablist">
-              <button class="telemetry-tab active" type="button" data-anim-mode="both">Combined</button>
-              <button class="telemetry-tab" type="button" data-anim-mode="ai">Lattice</button>
-              <button class="telemetry-tab" type="button" data-anim-mode="market">Tape</button>
-            </div>
-          </div>
-          <div class="telemetry-canvas-wrap">
-            <canvas id="authAnimCanvas"></canvas>
-          </div>
-          <div class="telemetry-foot">
-            <span>ENGINE: V3.4 · RTT: 11ms</span>
-            <span>SESSION: LDN/NY · CONF: 84.2%</span>
-          </div>
-        </section>
+      <section class="card">
+        <h2 class="card-title">License &amp; Payment</h2>
+        <p class="card-subtitle">One-time payment for a lifetime single-seat license.</p>
 
-        <section class="card">
-          <h2 class="card-title">License &amp; Settlement</h2>
-          <p class="card-subtitle">Single-seat lifetime activation. Addresses remain hidden until revealed.</p>
+        <div class="price-banner">
+          <span class="price-label">Lifetime License</span>
+          <span class="price-amount">$49.00</span>
+        </div>
 
-          <div class="price-banner">
-            <span class="price-label">Lifetime Seat</span>
-            <span class="price-amount">$99.00</span>
-          </div>
+        <ul class="spec-list">
+          <li><span>Supported Brokers</span><strong>50</strong></li>
+          <li><span>Execution Modes</span><strong>3 Strategies</strong></li>
+          <li><span>License Type</span><strong>Single Seat (Lifetime)</strong></li>
+        </ul>
 
-          <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
-            <span id="vaultBtnLabel">Show Payment Addresses (BTC &amp; USDT)</span>
-            <span class="mono text-muted" id="vaultBtnState">HIDDEN</span>
-          </button>
+        <button class="btn vault-trigger" id="revealVaultBtn" type="button" aria-expanded="false">
+          <span id="vaultBtnLabel">Show Payment Addresses (BTC &amp; USDT)</span>
+          <span class="mono text-muted" id="vaultBtnState">Hidden</span>
+        </button>
 
-          <div id="vaultPanel" class="vault-panel hidden">
-            <div class="address-box">
-              <div class="address-label">Bitcoin (BTC — SegWit)</div>
-              <div class="address-row">
-                <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
-                <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
-              </div>
-            </div>
-
-            <div class="address-box">
-              <div class="address-label">USDT (BNB Smart Chain / BEP-20)</div>
-              <div class="address-row">
-                <span class="address-value" id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
-                <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
-              </div>
+        <div id="vaultPanel" class="vault-panel hidden">
+          <div class="address-box">
+            <div class="address-label">Bitcoin (BTC — SegWit)</div>
+            <div class="address-row">
+              <span class="address-value" id="btcAddr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
+              <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
             </div>
           </div>
 
-          <div class="support-footer">
-            <span>Desk: <strong class="mono">+1 (681) 241-0924</strong></span>
-            <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+          <div class="address-box">
+            <div class="address-label">USDT (BNB Smart Chain / BEP-20)</div>
+            <div class="address-row">
+              <span class="address-value" id="bnbAddr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
+              <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+
+        <div class="support-footer">
+          <span>Support: <strong class="mono">+1 (681) 241-0924</strong></span>
+          <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </section>
 
       <form class="card" id="loginForm">
-        <h2 class="card-title">Operator Sign In</h2>
-        <p class="card-subtitle">Authenticate your licensed seat to launch the terminal.</p>
+        <h2 class="card-title">Sign In</h2>
+        <p class="card-subtitle">Enter your licensed account credentials to open the terminal.</p>
 
         <div class="form-group">
           <label for="emailInput">Email address</label>
-          <input id="emailInput" type="email" autocomplete="username" placeholder="operator@desk.com" required />
+          <input id="emailInput" type="email" autocomplete="username" placeholder="name@example.com" required />
         </div>
 
         <div class="form-group">
           <label for="passwordInput">Password</label>
-          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter license password" required />
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter password" required />
         </div>
 
         <div class="auth-meta-row">
           <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-            <input id="rememberSeat" type="checkbox" checked style="accent-color: var(--gold);" />
-            <span>Trust terminal session</span>
+            <input id="rememberSeat" type="checkbox" checked />
+            <span>Keep session active</span>
           </label>
           <span class="mono">TLS 1.3</span>
         </div>
 
         <div class="error-text" id="loginError"></div>
-        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Authenticate &amp; Launch</button>
+        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Sign In to Terminal</button>
       </form>
     </div>
   </main>
@@ -1052,12 +915,12 @@
         </div>
 
         <div class="form-group">
-          <label for="brokerServer">Server / Endpoint</label>
-          <input id="brokerServer" class="mono-input" type="text" placeholder="LD4-Prime-01.server.com" />
+          <label for="brokerServer">Server</label>
+          <input id="brokerServer" class="mono-input" type="text" placeholder="server.broker.com" />
         </div>
 
         <div class="form-group">
-          <label for="brokerLogin">Account ID / Login</label>
+          <label for="brokerLogin">Account ID</label>
           <input id="brokerLogin" class="mono-input" type="text" placeholder="Account number" />
         </div>
 
@@ -1071,7 +934,7 @@
 
       <div>
         <div class="panel-heading">
-          <span>Execution Parameters</span>
+          <span>Execution Settings</span>
         </div>
 
         <div class="form-group">
@@ -1080,7 +943,7 @@
         </div>
 
         <div class="form-group">
-          <label for="strategySelect">Strategy Mode</label>
+          <label for="strategySelect">Strategy</label>
           <select id="strategySelect">
             <option value="Momentum Scalp">Momentum Scalp (M1)</option>
             <option value="Liquidity Breakout">Liquidity Breakout (M5)</option>
@@ -1089,7 +952,7 @@
         </div>
 
         <div class="btn-grid">
-          <button class="btn btn-buy" id="startBtn" type="button">Start Bot</button>
+          <button class="btn btn-buy" id="startBtn" type="button">Start</button>
           <button class="btn btn-sell" id="stopBtn" type="button">Stop</button>
         </div>
       </div>
@@ -1114,14 +977,14 @@
           <div class="metric-value" id="equityVal">$10,000.00</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-label">Active Broker</div>
+          <div class="metric-label">Broker</div>
           <div class="metric-value broker-name" id="brokerVal">—</div>
         </div>
       </div>
 
       <div class="chart-section">
         <div class="chart-toolbar">
-          <span class="chart-title">BTC/USD · M1 Candles</span>
+          <span class="chart-title">BTC/USD · M1</span>
           <span class="ohlc-bar" id="ohlcReadout">O 96420.0  H 96480.0  L 96390.0  C 96420.0</span>
         </div>
         <canvas id="chartCanvas"></canvas>
@@ -1130,7 +993,7 @@
       <div class="activity-section">
         <div class="tabs-bar">
           <button class="tab-btn active" type="button" data-tab="positions">Trades (<span id="tradeCount">0</span>)</button>
-          <button class="tab-btn" type="button" data-tab="logs">Execution Log</button>
+          <button class="tab-btn" type="button" data-tab="logs">Logs</button>
         </div>
 
         <div id="tab-positions" class="table-scroll">
@@ -1148,7 +1011,7 @@
             </thead>
             <tbody id="tradesBody">
               <tr id="emptyTradesRow">
-                <td colspan="7" class="empty-state">No trades executed yet. Click Start Bot to begin.</td>
+                <td colspan="7" class="empty-state">No trades executed yet. Click Start to begin.</td>
               </tr>
             </tbody>
           </table>
@@ -1190,7 +1053,6 @@
 
     const LICENSE_EMAIL = "joseeruitha@gmail.com";
     const LICENSE_PASS = "@Ruithafx254";
-    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const BROKERS = [
       "Binance", "Coinbase Advanced", "Kraken Pro", "Bybit", "OKX",
@@ -1261,7 +1123,7 @@
       vaultBtnLabel.textContent = isOpen
         ? "Show Payment Addresses (BTC & USDT)"
         : "Hide Payment Addresses";
-      vaultBtnState.textContent = isOpen ? "HIDDEN" : "VISIBLE";
+      vaultBtnState.textContent = isOpen ? "Hidden" : "Visible";
     });
 
     document.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -1285,135 +1147,22 @@
       });
     });
 
-    function createTape(count) {
-      let p = 0.55;
-      return Array.from({ length: count }, (_, i) => {
-        const delta = Math.sin(i * 0.28) * 0.04 + (Math.random() - 0.5) * 0.09;
-        const open = p;
-        const close = Math.max(0.24, Math.min(0.76, open + delta));
-        const high = Math.min(open, close) - Math.random() * 0.07;
-        const low = Math.max(open, close) + Math.random() * 0.07;
-        p = close;
-        return { open, close, high, low, bull: close < open };
-      });
-    }
-
-    function drawDeskScene(ctx, w, h, t, tape, mode) {
-      const bg = ctx.createRadialGradient(w * 0.5, h * 0.48, 16, w * 0.5, h * 0.48, Math.max(w, h) * 0.72);
-      bg.addColorStop(0, "#121c2e");
-      bg.addColorStop(0.65, "#090f1a");
-      bg.addColorStop(1, "#05080f");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = "rgba(201, 162, 77, 0.08)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 64) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-
-      if (mode === "both" || mode === "market") {
-        const gap = 14;
-        const span = tape.length * gap;
-        const offset = ((t * 20) % span + span) % span;
-        tape.forEach((c, i) => {
-          const x = ((i * gap - offset) % span + span) % span - gap;
-          if (x < -20 || x > w + 20) return;
-          const fade = Math.max(0.15, Math.min(1, Math.min(x, w - x) / 90));
-          const col = c.bull ? `rgba(201, 162, 77, ${0.48 * fade})` : `rgba(214, 77, 86, ${0.45 * fade})`;
-          ctx.strokeStyle = col;
-          ctx.beginPath();
-          ctx.moveTo(x, c.high * h);
-          ctx.lineTo(x, c.low * h);
-          ctx.stroke();
-
-          ctx.fillStyle = col;
-          const top = Math.min(c.open, c.close) * h;
-          const bh = Math.max(2.5, Math.abs(c.close - c.open) * h);
-          ctx.fillRect(x - 3, top, 6, bh);
-        });
-      }
-
-      if (mode === "both" || mode === "ai") {
-        const cx = w * 0.5;
-        const cy = h * 0.5;
-        const maxR = Math.min(w, h) * 0.42;
-        [0.55, 0.8, 1].forEach((scale, idx) => {
-          const r = maxR * scale;
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(t * (idx % 2 === 0 ? 0.14 : -0.1));
-          ctx.strokeStyle = `rgba(201, 162, 77, ${0.34 - idx * 0.08})`;
-          ctx.lineWidth = 1;
-          ctx.setLineDash([5, 9]);
-          ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-
-          ctx.setLineDash([]);
-          ctx.fillStyle = "#e2c47c";
-          ctx.beginPath();
-          ctx.arc(Math.cos(t * 1.4 + idx) * r, Math.sin(t * 1.4 + idx) * r, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-      }
-    }
-
-    let animMode = "both";
-    document.querySelectorAll(".telemetry-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".telemetry-tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        animMode = btn.dataset.animMode;
-      });
-    });
-
-    const authCanvas = document.getElementById("authAnimCanvas");
+    // Subtle live ticker update on login screen
     const authView = document.getElementById("authView");
-    const authTape = createTape(48);
-    let authTime = 0;
     let tickerVal = 96420;
+    setInterval(() => {
+      if (authView.classList.contains("hidden")) return;
+      tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 32);
+      const pct = ((tickerVal - 95050) / 95050) * 100;
+      document.getElementById("authTickerPrice").textContent = `$${fmtMoney(tickerVal)}`;
+      const dEl = document.getElementById("authTickerDelta");
+      dEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+      dEl.className = pct >= 0 ? "text-buy" : "text-sell";
+    }, 1800);
 
-    function tickAuthAnim() {
-      if (!authView.classList.contains("hidden")) {
-        const { ctx, w, h } = fitCanvas(authCanvas, 196);
-        if (!REDUCED_MOTION) authTime += 0.015;
-        drawDeskScene(ctx, w, h, authTime, authTape, animMode);
-
-        if (Math.random() > 0.85) {
-          tickerVal = Math.max(50000, tickerVal + (Math.random() - 0.49) * 32);
-          const pct = ((tickerVal - 95050) / 95050) * 100;
-          document.getElementById("authTickerPrice").textContent = `$${fmtMoney(tickerVal)}`;
-          const dEl = document.getElementById("authTickerDelta");
-          dEl.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
-          dEl.className = pct >= 0 ? "text-buy" : "text-sell";
-        }
-      }
-      requestAnimationFrame(tickAuthAnim);
-    }
-    requestAnimationFrame(tickAuthAnim);
-
-    const splashOverlay = document.getElementById("splashOverlay");
-    const splashCanvas = document.getElementById("splashCanvas");
-    const splashStatus = document.getElementById("splashStatus");
-    const splashBar = document.getElementById("splashBar");
-    const splashTape = createTape(68);
-    let splashRAF = null;
-    let splashTime = 0;
-
-    function startSplashLoop() {
-      function frame() {
-        const { ctx, w, h } = fitCanvas(splashCanvas, window.innerHeight);
-        if (!REDUCED_MOTION) splashTime += 0.016;
-        drawDeskScene(ctx, w, h, splashTime, splashTape, "both");
-        splashRAF = requestAnimationFrame(frame);
-      }
-      frame();
-    }
-
-    function stopSplashLoop() {
-      if (splashRAF) cancelAnimationFrame(splashRAF);
-      splashRAF = null;
-    }
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingStatus = document.getElementById("loadingStatus");
+    const loadingBar = document.getElementById("loadingBar");
 
     const dashView = document.getElementById("dashView");
     const logoutBtn = document.getElementById("logoutBtn");
@@ -1477,7 +1226,7 @@
 
     function drawCandles() {
       if (dashView.classList.contains("hidden")) return;
-      const chartH = window.innerWidth <= 520 ? 210 : 250;
+      const chartH = window.innerWidth <= 520 ? 220 : 260;
       const { ctx, w, h } = fitCanvas(canvas, chartH);
 
       const gridColor = getCSS("--grid-line");
@@ -1618,34 +1367,31 @@
       const errEl = document.getElementById("loginError");
 
       if (email !== LICENSE_EMAIL.toLowerCase() || pass !== LICENSE_PASS) {
-        errEl.textContent = "Invalid seat credentials. Verify your email and password.";
+        errEl.textContent = "Invalid credentials. Please verify your email and password.";
         return;
       }
 
       errEl.textContent = "";
-      splashOverlay.classList.remove("hidden");
-      splashBar.style.width = "8%";
-      splashStatus.textContent = "Verifying seat signature...";
-      startSplashLoop();
+      loadingOverlay.classList.remove("hidden");
+      loadingBar.style.width = "15%";
+      loadingStatus.textContent = "Verifying license...";
 
       const stages = [
-        [28, "Loading V3.4 execution weights..."],
-        [60, "Subscribing BTC/USD depth..."],
-        [88, "Binding 50-broker router..."],
-        [100, "Terminal ready."]
+        [45, "Loading market feed..."],
+        [80, "Connecting broker list..."],
+        [100, "Ready."]
       ];
 
       stages.forEach(([pct, label], i) => {
         setTimeout(() => {
-          splashBar.style.width = `${pct}%`;
-          splashStatus.textContent = label;
-        }, 320 + i * 520);
+          loadingBar.style.width = `${pct}%`;
+          loadingStatus.textContent = label;
+        }, 250 + i * 380);
       });
 
       setTimeout(() => {
-        stopSplashLoop();
-        splashOverlay.classList.add("hidden");
-        splashBar.style.width = "0%";
+        loadingOverlay.classList.add("hidden");
+        loadingBar.style.width = "0%";
         authView.classList.add("hidden");
         dashView.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
@@ -1653,8 +1399,8 @@
         updateMetrics();
         drawCandles();
         renderOrderBook();
-        addLog("AUTH", "Seat verified. Ready for broker routing.");
-      }, 2400);
+        addLog("AUTH", "Session verified. Ready to connect.");
+      }, 1450);
     });
 
     logoutBtn.addEventListener("click", () => {
