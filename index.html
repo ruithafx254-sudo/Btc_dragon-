@@ -9,14 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #11151f;
-      --surface-elevated: #171c29;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(212, 175, 106, 0.45);
+      --bg: #080a0f;
+      --surface: #10141e;
+      --surface-elevated: #161b28;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(229, 198, 138, 0.45);
       --text: #f3f5f8;
-      --text-secondary: #a8b0c2;
-      --text-muted: #6c758a;
+      --text-secondary: #a5aec2;
+      --text-muted: #69738a;
       --gold: #e5c68a;
       --gold-soft: rgba(229, 198, 138, 0.12);
       --buy: #22c55e;
@@ -30,9 +30,9 @@
     }
 
     [data-theme="light"] {
-      --bg: #f5f6f8;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-elevated: #eef1f6;
+      --surface-elevated: #eef2f6;
       --border: rgba(15, 23, 42, 0.1);
       --border-strong: rgba(154, 119, 55, 0.45);
       --text: #0f172a;
@@ -47,6 +47,8 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
 
     html, body {
       width: 100%;
@@ -66,23 +68,25 @@
 
     /* Navbar */
     .navbar {
-      height: 60px;
-      padding: 0 20px;
+      height: 58px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--surface);
+      background: rgba(16, 20, 30, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
     }
+    [data-theme="light"] .navbar { background: rgba(255, 255, 255, 0.92); }
 
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
     .brand-mark {
       width: 28px; height: 28px; border-radius: 7px;
-      background: var(--gold); color: #090b10;
+      background: var(--gold); color: #080a0f;
       display: inline-flex; align-items: center; justify-content: center;
       font-family: var(--font-mono); font-size: 13px; font-weight: 700;
     }
@@ -98,7 +102,7 @@
       border-radius: 999px; border: 1px solid var(--border); background: var(--surface-elevated);
       font-size: 12px; color: var(--text-secondary);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
     .dot.live { background: var(--buy); box-shadow: 0 0 8px var(--buy); }
 
     .btn {
@@ -106,90 +110,97 @@
       border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
       font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none;
+      text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .btn:hover { border-color: var(--border-strong); }
     .btn-sm { height: 28px; padding: 0 10px; font-size: 11.5px; }
 
     .btn-primary {
       width: 100%; height: 44px; border: none; border-radius: var(--radius-sm);
-      background: var(--gold); color: #090b10; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      background: var(--gold); color: #080a0f; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .btn-primary:hover { filter: brightness(1.05); }
 
     .btn-buy { background: var(--buy); border-color: var(--buy); color: #07110a; height: 38px; font-weight: 700; }
     .btn-sell { background: var(--sell); border-color: var(--sell); color: #fff; height: 38px; font-weight: 700; }
 
-    /* Buyer Landing */
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 64px; }
+    /* Container */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 22px;
-      align-items: center;
-      margin-bottom: 24px;
+    /* Top Strip */
+    .top-strip {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 18px;
     }
-
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono); font-size: 11.5px; color: var(--gold);
-      background: var(--gold-soft); border: 1px solid var(--border-strong);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 4.2vw, 40px);
-      line-height: 1.12;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-
-    .hero p { color: var(--text-secondary); font-size: 15px; margin-bottom: 16px; }
-
-    .hero-bullets {
-      list-style: none; display: grid; grid-template-columns: 1fr 1fr;
-      gap: 8px 14px; font-size: 13px; color: var(--text); margin-bottom: 18px;
-    }
-    .hero-bullets li::before { content: "✓ "; color: var(--buy); font-weight: 700; }
-
-    .ticker-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      font-family: var(--font-mono); font-size: 12px;
-    }
+    .ticker-bar { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; }
     .ticker-chip {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 6px 12px; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--border);
     }
 
-    /* Sample Terminal Preview Card */
-    .sample-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
+    /* Main Asymmetric Layout */
+    .layout-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      gap: 20px;
+      align-items: start;
     }
+
+    .col-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    .sticky-col {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Hero + Preview */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .hero-copy { padding: 22px 22px 18px; }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: 11px; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid var(--border-strong);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero-copy h1 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .hero-copy p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
     .sample-top {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary);
+      padding: 10px 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--surface-elevated);
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
     }
-    .sample-img-wrap { position: relative; background: #0b0e16; }
-    .sample-img-wrap img { display: block; width: 100%; height: 260px; object-fit: cover; }
+    .sample-img-wrap { background: #0b0e16; }
+    .sample-img-wrap img { display: block; width: 100%; height: 245px; object-fit: cover; }
     .sample-caption {
-      padding: 10px 14px; font-size: 12px; color: var(--text-secondary);
+      padding: 10px 16px; font-size: 12px; color: var(--text-secondary);
       display: flex; justify-content: space-between; gap: 8px;
       border-top: 1px solid var(--border);
     }
 
-    /* Two-column Buy + Login */
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; margin-bottom: 24px; }
-
+    /* Cards */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px;
+      border-radius: var(--radius); padding: 20px;
     }
-    .card h2 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+    .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
     .card-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; }
 
     .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
@@ -201,16 +212,22 @@
     .mode-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
 
     .price-box {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 14px 16px; border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong); background: var(--gold-soft);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .price-strike { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-decoration: line-through; margin-right: 6px; }
     .price-num { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--gold); }
 
+    .perks-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
+      font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px;
+    }
+    .perks-grid span::before { content: "✓ "; color: var(--buy); font-weight: 700; }
+
     .wallet-box {
-      margin-top: 12px; padding: 12px; border-radius: var(--radius-sm);
+      margin-top: 10px; padding: 12px; border-radius: var(--radius-sm);
       background: var(--surface-elevated); border: 1px solid var(--border);
     }
     .wallet-item { margin-bottom: 10px; }
@@ -219,22 +236,31 @@
     .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .wallet-addr { font-family: var(--font-mono); font-size: 11.5px; word-break: break-all; }
 
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-secondary);
+    }
     .steps strong { display: block; color: var(--gold); font-family: var(--font-mono); font-size: 11px; margin-bottom: 2px; }
 
-    .support-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-secondary); }
+    .support-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-secondary);
+    }
 
-    /* Buyer Details / FAQ */
-    .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-    .detail-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-    .detail-box h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--gold); }
+    /* Details */
+    .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .detail-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; }
+    .detail-box h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--gold); }
     .detail-box p { font-size: 12.5px; color: var(--text-secondary); }
 
+    /* Brokers */
     .brokers-bar {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px; overflow: hidden;
+      padding: 13px 14px; overflow: hidden;
     }
-    .brokers-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 10px; }
+    .brokers-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 9px; }
     .marquee { display: flex; gap: 8px; width: max-content; animation: scroll 28s linear infinite; }
     .brokers-bar:hover .marquee { animation-play-state: paused; }
     @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -257,14 +283,14 @@
     /* Loading */
     .overlay {
       position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-      background: rgba(9, 11, 16, 0.88); padding: 16px;
+      background: rgba(8, 10, 15, 0.88); padding: 16px;
     }
     .loader-card { width: 100%; max-width: 360px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border-strong); text-align: center; }
     .track { height: 4px; background: var(--surface-elevated); border-radius: 99px; overflow: hidden; margin-top: 14px; }
     .bar { height: 100%; width: 0%; background: var(--gold); transition: width 0.25s ease; }
 
     /* Workspace */
-    .workspace { display: grid; grid-template-columns: 290px 1fr 240px; min-height: calc(100vh - 60px); }
+    .workspace { display: grid; grid-template-columns: 290px 1fr 240px; min-height: calc(100vh - 58px); }
     .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
     .ob { background: var(--surface); border-left: 1px solid var(--border); padding: 16px 12px; }
     .heading { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
@@ -299,9 +325,11 @@
     .spread { margin: 8px 0; padding: 6px 9px; border-radius: var(--radius-sm); background: var(--gold-soft); border: 1px solid var(--border-strong); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); }
 
     @media (max-width: 1100px) { .workspace { grid-template-columns: 270px 1fr; } .ob { display: none; } }
-    @media (max-width: 860px) {
-      .hero, .grid-2, .details-grid { grid-template-columns: 1fr; }
-      .hero-bullets, .steps { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .layout-main { grid-template-columns: 1fr; }
+      .sticky-col { position: static; }
+      .details-grid { grid-template-columns: 1fr; }
+      .perks-grid, .steps { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
       .metrics { grid-template-columns: repeat(2, 1fr); }
@@ -331,150 +359,160 @@
   </header>
 
   <main id="authView" class="wrap">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">One-Time Login · $49 Forever</div>
-        <h1>Automated BTC &amp; FX bot with 50 brokers ready.</h1>
-        <p>Buy a login once, sign in from your phone or laptop, pick a mode, and watch live candles, depth, and trades in one screen.</p>
-        <ul class="hero-bullets">
-          <li>No monthly subscription</li>
-          <li>3 modes (Scalp, Breakout, Reversion)</li>
-          <li>50 brokers pre-loaded</li>
-          <li>Manual activation on WhatsApp</li>
-        </ul>
-        <div class="ticker-bar">
-          <div class="ticker-chip"><span class="dot live"></span><span>BTC/USD</span><strong id="authTickerPrice">$96,420.00</strong><span id="authTickerDelta" class="buy">+1.42%</span></div>
-          <div class="ticker-chip"><span class="dot live"></span><span id="liveActivationText">Login #418 active on Exness · 2m ago</span></div>
-        </div>
+    <div class="top-strip">
+      <div class="ticker-bar">
+        <div class="ticker-chip"><span class="dot live"></span><span>BTC/USD</span><strong id="authTickerPrice">$96,420.00</strong><span id="authTickerDelta" class="buy">+1.42%</span></div>
+        <div class="ticker-chip"><span class="dot live"></span><span id="liveActivationText">Login #418 active on Exness · 2m ago</span></div>
       </div>
+      <span class="mono muted" style="font-size:11.5px;">One-time login · No recurring billing</span>
+    </div>
 
-      <div class="sample-card">
-        <div class="sample-top">
-          <span>SAMPLE TERMINAL PREVIEW</span>
-          <span class="buy">LIVE CHART + DEPTH</span>
-        </div>
-        <div class="sample-img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80"
-            alt="Sample trading terminal showing live candlestick charts and market depth"
-          />
-        </div>
-        <div class="sample-caption">
-          <span>What you unlock after login</span>
-          <span class="mono">BTC/USD · M1</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <h2>Buy a Login ($49)</h2>
-        <p class="card-sub">Preview the mode you want, reveal the wallet, pay once, and send your TX hash.</p>
-
-        <div class="mode-row">
-          <button class="mode-btn active" type="button" data-tier="scalp">Scalp M1</button>
-          <button class="mode-btn" type="button" data-tier="breakout">Breakout M5</button>
-          <button class="mode-btn" type="button" data-tier="reversion">Reversion</button>
-        </div>
-
-        <div class="price-box">
-          <div>
-            <div id="tierLabel" style="font-weight:700;">Lifetime Login · Scalp Pack</div>
-            <div id="tierSub" class="muted" style="font-size:12px;">Fast M1 entries + 50 brokers pre-loaded</div>
-          </div>
-          <div><span class="price-strike">$149</span><span class="price-num">$49</span></div>
-        </div>
-
-        <button id="revealVaultBtn" class="btn" style="width:100%; height:40px;" type="button" aria-expanded="false">
-          <span id="vaultBtnLabel">Show Payment Wallets (BTC &amp; USDT)</span>
-          <span id="vaultBtnState" class="mono muted">Hidden</span>
-        </button>
-
-        <div id="vaultPanel" class="wallet-box hidden">
-          <div class="wallet-item">
-            <div class="wallet-label">Bitcoin (BTC — SegWit)</div>
-            <div class="wallet-row">
-              <span id="btcAddr" class="wallet-addr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
-              <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
+    <div class="layout-main">
+      <div class="col-stack">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow">$49 Lifetime Login</div>
+            <h1>Automated BTC &amp; FX bot with 50 brokers ready.</h1>
+            <p>Buy a login once, sign in from mobile or desktop, pick a mode, and watch live candles, depth, and fills in one workspace.</p>
+            <div class="hero-actions">
+              <a class="btn" style="border-color:var(--border-strong); color:var(--gold);" href="#buyCard">Get Login ($49)</a>
+              <a class="btn" href="#loginCard">Member Login</a>
             </div>
           </div>
-          <div class="wallet-item">
-            <div class="wallet-label">USDT (BNB Smart Chain / BEP-20)</div>
-            <div class="wallet-row">
-              <span id="bnbAddr" class="wallet-addr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
-              <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
+          <div class="sample-top">
+            <span>SAMPLE TERMINAL PREVIEW</span>
+            <span class="buy">LIVE CHART + DEPTH</span>
+          </div>
+          <div class="sample-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80"
+              alt="Sample trading terminal showing live candlestick charts and market depth"
+            />
+          </div>
+          <div class="sample-caption">
+            <span>What you unlock after login</span>
+            <span class="mono">BTC/USD · M1</span>
+          </div>
+        </section>
+
+        <section id="buyCard" class="card">
+          <h2>Buy a Login ($49)</h2>
+          <p class="card-sub">Select a mode, reveal the wallet, pay once, and send your TX hash on WhatsApp.</p>
+
+          <div class="mode-row">
+            <button class="mode-btn active" type="button" data-tier="scalp">Scalp M1</button>
+            <button class="mode-btn" type="button" data-tier="breakout">Breakout M5</button>
+            <button class="mode-btn" type="button" data-tier="reversion">Reversion</button>
+          </div>
+
+          <div class="price-box">
+            <div>
+              <div id="tierLabel" style="font-weight:700;">Lifetime Login · Scalp Pack</div>
+              <div id="tierSub" class="muted" style="font-size:12px;">Fast M1 entries + 50 brokers pre-loaded</div>
+            </div>
+            <div><span class="price-strike">$149</span><span class="price-num">$49</span></div>
+          </div>
+
+          <div class="perks-grid">
+            <span>No monthly subscription</span>
+            <span>50 brokers pre-loaded</span>
+            <span>3 modes (Scalp, Breakout, Reversion)</span>
+            <span>Manual activation on WhatsApp</span>
+          </div>
+
+          <button id="revealVaultBtn" class="btn" style="width:100%; height:40px;" type="button" aria-expanded="false">
+            <span id="vaultBtnLabel">Show Payment Wallets (BTC &amp; USDT)</span>
+            <span id="vaultBtnState" class="mono muted">Hidden</span>
+          </button>
+
+          <div id="vaultPanel" class="wallet-box hidden">
+            <div class="wallet-item">
+              <div class="wallet-label">Bitcoin (BTC — SegWit)</div>
+              <div class="wallet-row">
+                <span id="btcAddr" class="wallet-addr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
+                <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
+              </div>
+            </div>
+            <div class="wallet-item">
+              <div class="wallet-label">USDT (BNB Smart Chain / BEP-20)</div>
+              <div class="wallet-row">
+                <span id="bnbAddr" class="wallet-addr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
+                <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="steps">
-          <div><strong>1. Pay $49</strong>BTC or USDT (BEP-20).</div>
-          <div><strong>2. Send TX</strong>Drop hash on WhatsApp.</div>
-          <div><strong>3. Log in</strong>Use your issued details.</div>
-        </div>
+          <div class="steps">
+            <div><strong>1. Pay $49</strong>BTC or USDT (BEP-20).</div>
+            <div><strong>2. Send TX</strong>Drop hash on WhatsApp.</div>
+            <div><strong>3. Log in</strong>Use your issued details.</div>
+          </div>
 
-        <div class="support-row">
-          <span>WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
-          <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </div>
+          <div class="support-row">
+            <span>WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
+            <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+        </section>
+
+        <section class="details-grid">
+          <div class="detail-box">
+            <h3>Why buyers pick it</h3>
+            <p>One $49 payment instead of recurring bot fees, with 50 brokers already listed and a clean mobile layout.</p>
+          </div>
+          <div class="detail-box">
+            <h3>What's inside</h3>
+            <p>Broker selector, server/account fields, order size &amp; strategy controls, live M1 candles, order book, and logs.</p>
+          </div>
+          <div class="detail-box">
+            <h3>Before you pay</h3>
+            <p>Double-check the network (BTC SegWit or USDT BEP-20) and keep your TX hash handy for fast setup.</p>
+          </div>
+        </section>
+
+        <section class="brokers-bar">
+          <div class="brokers-label">50 brokers &amp; exchanges included</div>
+          <div class="marquee">
+            <span class="chip">Binance</span><span class="chip">Bybit</span><span class="chip">OKX</span>
+            <span class="chip">Exness</span><span class="chip">IC Markets</span><span class="chip">XM</span>
+            <span class="chip">Pepperstone</span><span class="chip">HFM</span><span class="chip">RoboForex</span>
+            <span class="chip">OANDA</span><span class="chip">Deribit</span><span class="chip">Interactive Brokers</span>
+            <span class="chip">Binance</span><span class="chip">Bybit</span><span class="chip">OKX</span>
+            <span class="chip">Exness</span><span class="chip">IC Markets</span><span class="chip">XM</span>
+            <span class="chip">Pepperstone</span><span class="chip">HFM</span><span class="chip">RoboForex</span>
+            <span class="chip">OANDA</span><span class="chip">Deribit</span><span class="chip">Interactive Brokers</span>
+          </div>
+        </section>
       </div>
 
-      <form id="loginForm" class="card">
-        <h2>Member Login</h2>
-        <p class="card-sub">Already have a login? Sign in to open the bot.</p>
+      <aside class="sticky-col">
+        <form id="loginCard" class="card">
+          <h2>Member Login</h2>
+          <p class="card-sub">Already have a login? Sign in to open the bot.</p>
 
-        <div class="field">
-          <label for="emailInput">Email</label>
-          <input id="emailInput" type="email" autocomplete="username" placeholder="you@email.com" required />
-        </div>
+          <div class="field">
+            <label for="emailInput">Email</label>
+            <input id="emailInput" type="email" autocomplete="username" placeholder="you@email.com" required />
+          </div>
 
-        <div class="field">
-          <label for="passwordInput">Password</label>
-          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required />
-        </div>
+          <div class="field">
+            <label for="passwordInput">Password</label>
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
 
-        <div class="form-meta">
-          <label style="display:inline-flex; gap:6px; align-items:center;"><input id="rememberSeat" type="checkbox" checked /> Remember me</label>
-          <span class="mono">SSL</span>
-        </div>
+          <div class="form-meta">
+            <label style="display:inline-flex; gap:6px; align-items:center;"><input id="rememberSeat" type="checkbox" checked /> Remember me</label>
+            <span class="mono">SSL</span>
+          </div>
 
-        <div id="loginError" class="err"></div>
-        <button class="btn-primary" type="submit">Open Bot</button>
+          <div id="loginError" class="err"></div>
+          <button class="btn-primary" type="submit">Open Bot</button>
 
-        <div class="note">
-          Need a login first? Pay $49 on the left and send your transaction hash on WhatsApp for setup.
-        </div>
-      </form>
-    </section>
-
-    <section class="details-grid">
-      <div class="detail-box">
-        <h3>Why buyers pick it</h3>
-        <p>One $49 payment instead of recurring bot fees, with 50 brokers already listed and a clean mobile layout.</p>
-      </div>
-      <div class="detail-box">
-        <h3>What's inside the login</h3>
-        <p>Broker selector, server/account fields, order size &amp; strategy controls, live M1 candles, order book, and trade logs.</p>
-      </div>
-      <div class="detail-box">
-        <h3>Before you pay</h3>
-        <p>Double-check the network (BTC SegWit or USDT BEP-20) and keep your TX hash handy so support can link your login.</p>
-      </div>
-    </section>
-
-    <section class="brokers-bar">
-      <div class="brokers-label">50 brokers &amp; exchanges included</div>
-      <div class="marquee">
-        <span class="chip">Binance</span><span class="chip">Bybit</span><span class="chip">OKX</span>
-        <span class="chip">Exness</span><span class="chip">IC Markets</span><span class="chip">XM</span>
-        <span class="chip">Pepperstone</span><span class="chip">HFM</span><span class="chip">RoboForex</span>
-        <span class="chip">OANDA</span><span class="chip">Deribit</span><span class="chip">Interactive Brokers</span>
-        <span class="chip">Binance</span><span class="chip">Bybit</span><span class="chip">OKX</span>
-        <span class="chip">Exness</span><span class="chip">IC Markets</span><span class="chip">XM</span>
-        <span class="chip">Pepperstone</span><span class="chip">HFM</span><span class="chip">RoboForex</span>
-        <span class="chip">OANDA</span><span class="chip">Deribit</span><span class="chip">Interactive Brokers</span>
-      </div>
-    </section>
+          <div class="note">
+            Need a login first? Reveal the wallets on the left, pay $49, and send your TX hash on WhatsApp.
+          </div>
+        </form>
+      </aside>
+    </div>
   </main>
 
   <main id="dashView" class="workspace hidden">
@@ -798,7 +836,7 @@
       }, 950);
     }
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+    document.getElementById("loginCard").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("emailInput").value.trim().toLowerCase();
       const pass = document.getElementById("passwordInput").value;
