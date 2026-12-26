@@ -3,51 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>btc_dragon // BTC &amp; FX Trading Bot</title>
+  <title>🐉 btc_dragon // Vibe-Coded BTC &amp; FX Bot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080a0f;
-      --surface: #10141e;
-      --surface-elevated: #161b28;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(229, 198, 138, 0.45);
-      --text: #f3f5f8;
-      --text-secondary: #a5aec2;
-      --text-muted: #69738a;
-      --gold: #e5c68a;
-      --gold-soft: rgba(229, 198, 138, 0.12);
+      --bg: #07080d;
+      --surface: rgba(16, 20, 30, 0.72);
+      --surface-solid: #10141e;
+      --surface-elevated: rgba(24, 30, 44, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(245, 208, 122, 0.5);
+      --text: #f6f8fc;
+      --text-secondary: #b0b9cf;
+      --text-muted: #707b94;
+      --gold: #f5d07a;
+      --gold-soft: rgba(245, 208, 122, 0.14);
       --buy: #22c55e;
-      --buy-soft: rgba(34, 197, 94, 0.14);
+      --buy-soft: rgba(34, 197, 94, 0.16);
       --sell: #ef4444;
-      --sell-soft: rgba(239, 68, 68, 0.14);
-      --radius: 14px;
-      --radius-sm: 9px;
+      --sell-soft: rgba(239, 68, 68, 0.16);
+      --violet: #a855f7;
+      --radius: 16px;
+      --radius-sm: 10px;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --glow: 0 0 24px rgba(245, 208, 122, 0.18);
     }
 
     [data-theme="light"] {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-elevated: #eef2f6;
+      --bg: #f3f5fa;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(238, 242, 248, 0.92);
       --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(154, 119, 55, 0.45);
+      --border-strong: rgba(180, 130, 40, 0.45);
       --text: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --gold: #9a7737;
-      --gold-soft: rgba(154, 119, 55, 0.1);
+      --gold: #b48228;
+      --gold-soft: rgba(180, 130, 40, 0.12);
       --buy: #16a34a;
       --buy-soft: rgba(22, 163, 74, 0.12);
       --sell: #dc2626;
       --sell-soft: rgba(220, 38, 38, 0.12);
+      --glow: 0 8px 24px rgba(180, 130, 40, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     html { scroll-behavior: smooth; }
 
     html, body {
@@ -55,7 +59,12 @@
       max-width: 100vw;
       overflow-x: hidden;
       min-height: 100%;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 208, 122, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.12), transparent 36%),
+        radial-gradient(circle at 75% 85%, rgba(168, 85, 247, 0.12), transparent 40%);
+      background-attachment: fixed;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -66,66 +75,84 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Navbar */
     .navbar {
-      height: 58px;
+      height: 62px;
       padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(16, 20, 30, 0.92);
-      backdrop-filter: blur(12px);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
     }
-    [data-theme="light"] .navbar { background: rgba(255, 255, 255, 0.92); }
 
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
     .brand-mark {
-      width: 28px; height: 28px; border-radius: 7px;
-      background: var(--gold); color: #080a0f;
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #f5d07a, #f97316);
+      color: #080a0f;
       display: inline-flex; align-items: center; justify-content: center;
-      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+      font-size: 17px;
+      box-shadow: 0 0 14px rgba(245, 208, 122, 0.35);
     }
     .brand-tag {
       font-family: var(--font-mono); font-size: 11px; color: var(--gold);
       background: var(--gold-soft); border: 1px solid var(--border-strong);
-      padding: 2px 8px; border-radius: 999px;
+      padding: 2px 9px; border-radius: 999px;
     }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
       border-radius: 999px; border: 1px solid var(--border); background: var(--surface-elevated);
       font-size: 12px; color: var(--text-secondary);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
-    .dot.live { background: var(--buy); box-shadow: 0 0 8px var(--buy); }
+    .dot.live { background: var(--buy); box-shadow: 0 0 10px var(--buy); }
 
     .btn {
-      height: 34px; padding: 0 14px; border-radius: var(--radius-sm);
+      height: 35px; padding: 0 14px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
       font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
+      text-decoration: none; transition: all 0.18s ease;
     }
-    .btn:hover { border-color: var(--border-strong); }
-    .btn-sm { height: 28px; padding: 0 10px; font-size: 11.5px; }
+    .btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .btn-sm { height: 29px; padding: 0 10px; font-size: 11.5px; }
 
     .btn-primary {
-      width: 100%; height: 44px; border: none; border-radius: var(--radius-sm);
-      background: var(--gold); color: #080a0f; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      width: 100%; height: 46px; border: none; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #f5d07a, #eab308);
+      color: #080a0f; font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 208, 122, 0.25);
+      transition: all 0.18s ease;
     }
-    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .btn-buy { background: var(--buy); border-color: var(--buy); color: #07110a; height: 38px; font-weight: 700; }
-    .btn-sell { background: var(--sell); border-color: var(--sell); color: #fff; height: 38px; font-weight: 700; }
+    .btn-buy { background: linear-gradient(135deg, #22c55e, #16a34a); border: none; color: #04130a; height: 40px; font-weight: 800; }
+    .btn-sell { background: linear-gradient(135deg, #ef4444, #dc2626); border: none; color: #fff; height: 40px; font-weight: 800; }
 
     /* Container */
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 18px 64px; }
 
     /* Top Strip */
     .top-strip {
@@ -135,8 +162,9 @@
     .ticker-bar { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; }
     .ticker-chip {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
     }
 
     /* Main Asymmetric Layout */
@@ -146,39 +174,37 @@
       gap: 20px;
       align-items: start;
     }
-
     .col-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-
-    .sticky-col {
-      position: sticky;
-      top: 76px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .sticky-col { position: sticky; top: 78px; display: flex; flex-direction: column; gap: 16px; }
 
     /* Hero + Preview */
     .hero-card {
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: var(--glow);
     }
-    .hero-copy { padding: 22px 22px 18px; }
+    .hero-copy { padding: 24px 24px 20px; position: relative; }
     .eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono); font-size: 11px; color: var(--gold);
-      background: var(--gold-soft); border: 1px solid var(--border-strong);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--gold);
+      background: linear-gradient(90deg, var(--gold-soft), rgba(245, 208, 122, 0.28), var(--gold-soft));
+      background-size: 200% 100%;
+      animation: shimmer 3.5s linear infinite;
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
     }
     .hero-copy h1 {
-      font-size: clamp(26px, 3.6vw, 36px);
-      line-height: 1.12;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-size: clamp(27px, 3.8vw, 38px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       margin-bottom: 10px;
     }
-    .hero-copy p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 14px; }
+    .hero-copy p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 16px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .sample-top {
@@ -187,29 +213,70 @@
       background: var(--surface-elevated);
       font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
     }
-    .sample-img-wrap { background: #0b0e16; }
-    .sample-img-wrap img { display: block; width: 100%; height: 245px; object-fit: cover; }
+    .sample-img-wrap { position: relative; background: #0b0e16; overflow: hidden; }
+    .sample-img-wrap img { display: block; width: 100%; height: 255px; object-fit: cover; transition: transform 0.5s ease; }
+    .hero-card:hover .sample-img-wrap img { transform: scale(1.03); }
+    .float-badge {
+      position: absolute;
+      background: rgba(10, 12, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .fb-1 { top: 14px; left: 14px; }
+    .fb-2 { top: 14px; right: 14px; animation-delay: 0.9s; }
+    .fb-3 { bottom: 14px; left: 14px; animation-delay: 1.8s; }
+    .fb-4 { bottom: 14px; right: 14px; animation-delay: 2.4s; }
+
     .sample-caption {
-      padding: 10px 16px; font-size: 12px; color: var(--text-secondary);
+      padding: 11px 16px; font-size: 12px; color: var(--text-secondary);
       display: flex; justify-content: space-between; gap: 8px;
       border-top: 1px solid var(--border);
     }
 
+    /* Mini Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .gallery-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .gallery-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .gallery-card img { display: block; width: 100%; height: 105px; object-fit: cover; }
+    .gallery-card .g-cap { padding: 9px 11px; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+
     /* Cards */
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
     }
-    .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+    .card h2 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
     .card-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; }
 
     .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
     .mode-btn {
-      padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      padding: 9px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border);
       background: var(--surface-elevated); color: var(--text-secondary);
       font-family: var(--font-mono); font-size: 11.5px; cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .mode-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+    .mode-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
 
     .price-box {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -218,21 +285,20 @@
       margin-bottom: 12px;
     }
     .price-strike { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-decoration: line-through; margin-right: 6px; }
-    .price-num { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--gold); }
+    .price-num { font-family: var(--font-mono); font-size: 27px; font-weight: 800; color: var(--gold); }
 
     .perks-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
       font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px;
     }
-    .perks-grid span::before { content: "✓ "; color: var(--buy); font-weight: 700; }
 
     .wallet-box {
-      margin-top: 10px; padding: 12px; border-radius: var(--radius-sm);
-      background: var(--surface-elevated); border: 1px solid var(--border);
+      margin-top: 10px; padding: 13px; border-radius: var(--radius-sm);
+      background: var(--surface-elevated); border: 1px solid var(--border-strong);
     }
     .wallet-item { margin-bottom: 10px; }
     .wallet-item:last-child { margin-bottom: 0; }
-    .wallet-label { font-family: var(--font-mono); font-size: 11px; color: var(--gold); margin-bottom: 3px; }
+    .wallet-label { font-family: var(--font-mono); font-size: 11px; color: var(--gold); margin-bottom: 3px; font-weight: 600; }
     .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .wallet-addr { font-family: var(--font-mono); font-size: 11.5px; word-break: break-all; }
 
@@ -241,7 +307,7 @@
       margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
       font-size: 12px; color: var(--text-secondary);
     }
-    .steps strong { display: block; color: var(--gold); font-family: var(--font-mono); font-size: 11px; margin-bottom: 2px; }
+    .steps strong { display: block; color: var(--gold); font-family: var(--font-mono); font-size: 11.5px; margin-bottom: 2px; }
 
     .support-row {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -251,84 +317,87 @@
 
     /* Details */
     .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .detail-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; }
+    .detail-box {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 15px;
+    }
     .detail-box h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--gold); }
     .detail-box p { font-size: 12.5px; color: var(--text-secondary); }
 
     /* Brokers */
     .brokers-bar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
       padding: 13px 14px; overflow: hidden;
     }
     .brokers-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 9px; }
     .marquee { display: flex; gap: 8px; width: max-content; animation: scroll 28s linear infinite; }
     .brokers-bar:hover .marquee { animation-play-state: paused; }
-    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .chip { padding: 5px 12px; border-radius: 999px; background: var(--surface-elevated); border: 1px solid var(--border); font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; }
 
     /* Form */
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
     .field input, .field select {
-      width: 100%; height: 40px; padding: 0 11px; border-radius: var(--radius-sm);
+      width: 100%; height: 42px; padding: 0 12px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
-      font-family: var(--font-sans); font-size: 15px; outline: none;
+      font-family: var(--font-sans); font-size: 14.5px; outline: none;
     }
-    .field input.mono-in { font-family: var(--font-mono); font-size: 13.5px; }
-    .field input:focus, .field select:focus { border-color: var(--gold); }
+    .field input.mono-in { font-family: var(--font-mono); font-size: 13px; }
+    .field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
     .form-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
     .err { min-height: 18px; font-size: 12px; color: var(--sell); margin-bottom: 8px; }
-    .note { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-elevated); font-size: 12px; color: var(--text-secondary); }
+    .note { margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-elevated); font-size: 12px; color: var(--text-secondary); border: 1px solid var(--border); }
 
     /* Loading */
     .overlay {
       position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-      background: rgba(8, 10, 15, 0.88); padding: 16px;
+      background: rgba(7, 8, 13, 0.88); backdrop-filter: blur(8px); padding: 16px;
     }
-    .loader-card { width: 100%; max-width: 360px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border-strong); text-align: center; }
-    .track { height: 4px; background: var(--surface-elevated); border-radius: 99px; overflow: hidden; margin-top: 14px; }
-    .bar { height: 100%; width: 0%; background: var(--gold); transition: width 0.25s ease; }
+    .loader-card { width: 100%; max-width: 360px; padding: 28px; border-radius: var(--radius); background: var(--surface-solid); border: 1px solid var(--border-strong); text-align: center; box-shadow: var(--glow); }
+    .track { height: 5px; background: var(--surface-elevated); border-radius: 99px; overflow: hidden; margin-top: 14px; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, #f5d07a, #22c55e); transition: width 0.25s ease; }
 
     /* Workspace */
-    .workspace { display: grid; grid-template-columns: 290px 1fr 240px; min-height: calc(100vh - 58px); }
-    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
-    .ob { background: var(--surface); border-left: 1px solid var(--border); padding: 16px 12px; }
-    .heading { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .workspace { display: grid; grid-template-columns: 290px 1fr 245px; min-height: calc(100vh - 62px); }
+    .sidebar { background: var(--surface); backdrop-filter: blur(14px); border-right: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .ob { background: var(--surface); backdrop-filter: blur(14px); border-left: 1px solid var(--border); padding: 16px 12px; }
+    .heading { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; font-weight: 700; }
     .hr { height: 1px; background: var(--border); }
     .btn-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .stage { display: flex; flex-direction: column; min-width: 0; }
     .metrics { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-bottom: 1px solid var(--border); }
-    .metric { padding: 11px 14px; border-right: 1px solid var(--border); }
+    .metric { padding: 12px 14px; border-right: 1px solid var(--border); }
     .metric:last-child { border-right: none; }
-    .m-lbl { font-size: 10px; text-transform: uppercase; color: var(--text-muted); }
-    .m-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .m-lbl { font-size: 10.5px; text-transform: uppercase; color: var(--text-muted); }
+    .m-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; margin-top: 2px; }
     .chart-box { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px; }
-    #chartCanvas { display: block; width: 100%; height: 250px; }
+    #chartCanvas { display: block; width: 100%; height: 260px; }
     .tabs { display: flex; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
-    .tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-secondary); padding: 10px 6px; font-size: 12.5px; cursor: pointer; }
-    .tab.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
-    .table-wrap { overflow-x: auto; max-height: 230px; padding: 0 14px 14px; background: var(--surface); flex: 1; }
+    .tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-secondary); padding: 11px 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .table-wrap { overflow-x: auto; max-height: 240px; padding: 0 14px 14px; background: var(--surface); flex: 1; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; text-align: left; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; text-align: left; }
     th.num, td.num { text-align: right; font-family: var(--font-mono); }
-    .badge { padding: 2px 7px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
     .b-buy { background: var(--buy-soft); color: var(--buy); }
     .b-sell { background: var(--sell-soft); color: var(--sell); }
     .buy { color: var(--buy); }
     .sell { color: var(--sell); }
     .muted { color: var(--text-muted); }
-    .logs { padding: 10px 14px; max-height: 230px; overflow-y: auto; font-family: var(--font-mono); font-size: 11.5px; background: var(--surface); flex: 1; }
-    .log { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--border); }
-    .ob-h, .ob-r { display: grid; grid-template-columns: 1fr 1fr 1fr; font-family: var(--font-mono); font-size: 11px; padding: 2px 0; }
+    .logs { padding: 10px 14px; max-height: 240px; overflow-y: auto; font-family: var(--font-mono); font-size: 11.5px; background: var(--surface); flex: 1; }
+    .log { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+    .ob-h, .ob-r { display: grid; grid-template-columns: 1fr 1fr 1fr; font-family: var(--font-mono); font-size: 11px; padding: 2.5px 0; }
     .ob-h { color: var(--text-muted); margin-bottom: 6px; }
     .ob-h span:nth-child(n+2), .ob-r span:nth-child(n+2) { text-align: right; }
-    .spread { margin: 8px 0; padding: 6px 9px; border-radius: var(--radius-sm); background: var(--gold-soft); border: 1px solid var(--border-strong); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); }
+    .spread { margin: 8px 0; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--gold-soft); border: 1px solid var(--border-strong); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11.5px; color: var(--gold); font-weight: 700; }
 
     @media (max-width: 1100px) { .workspace { grid-template-columns: 270px 1fr; } .ob { display: none; } }
     @media (max-width: 900px) {
       .layout-main { grid-template-columns: 1fr; }
       .sticky-col { position: static; }
-      .details-grid { grid-template-columns: 1fr; }
+      .details-grid, .gallery-grid { grid-template-columns: 1fr; }
       .perks-grid, .steps { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
@@ -339,7 +408,8 @@
 <body>
   <div id="loadingOverlay" class="overlay hidden">
     <div class="loader-card">
-      <div class="mono" style="font-weight:700; color:var(--gold);">btc_dragon</div>
+      <div style="font-size:32px; margin-bottom:6px;">🐉</div>
+      <div class="mono" style="font-weight:800; color:var(--gold); font-size:15px;">btc_dragon</div>
       <div id="loadingStatus" class="mono muted" style="font-size:12px; margin-top:8px;">Checking login...</div>
       <div class="track"><div id="loadingBar" class="bar"></div></div>
     </div>
@@ -347,130 +417,149 @@
 
   <header class="navbar">
     <div class="brand">
-      <span class="brand-mark">B</span>
+      <span class="brand-mark">🐉</span>
       <span>btc_dragon</span>
-      <span class="brand-tag">V3.4</span>
+      <span class="brand-tag">⚡ V3.4</span>
     </div>
     <div class="nav-actions">
       <div class="status-pill"><span id="statusDot" class="dot"></span><span id="statusText">Offline</span></div>
-      <button id="themeBtn" class="btn" type="button">Light</button>
-      <button id="logoutBtn" class="btn hidden" type="button">Log out</button>
+      <button id="themeBtn" class="btn" type="button">☀️ Light</button>
+      <button id="logoutBtn" class="btn hidden" type="button">🚪 Log out</button>
     </div>
   </header>
 
   <main id="authView" class="wrap">
     <div class="top-strip">
       <div class="ticker-bar">
-        <div class="ticker-chip"><span class="dot live"></span><span>BTC/USD</span><strong id="authTickerPrice">$96,420.00</strong><span id="authTickerDelta" class="buy">+1.42%</span></div>
-        <div class="ticker-chip"><span class="dot live"></span><span id="liveActivationText">Login #418 active on Exness · 2m ago</span></div>
+        <div class="ticker-chip"><span class="dot live"></span><span>🪙 BTC/USD</span><strong id="authTickerPrice">$96,420.00</strong><span id="authTickerDelta" class="buy">+1.42%</span></div>
+        <div class="ticker-chip"><span class="dot live"></span><span id="liveActivationText">🔥 Login #418 active on Exness · 2m ago</span></div>
       </div>
-      <span class="mono muted" style="font-size:11.5px;">One-time login · No recurring billing</span>
+      <span class="mono muted" style="font-size:11.5px;">💎 One-time login · No recurring billing</span>
     </div>
 
     <div class="layout-main">
       <div class="col-stack">
         <section class="hero-card">
           <div class="hero-copy">
-            <div class="eyebrow">$49 Lifetime Login</div>
-            <h1>Automated BTC &amp; FX bot with 50 brokers ready.</h1>
-            <p>Buy a login once, sign in from mobile or desktop, pick a mode, and watch live candles, depth, and fills in one workspace.</p>
+            <div class="eyebrow">🔥 $49 Lifetime Login</div>
+            <h1>Automated BTC &amp; FX bot with 50 brokers ready. 🚀</h1>
+            <p>Buy a login once, sign in from mobile or desktop, pick a vibe mode, and watch live candles, depth, and fills in one glowing workspace. 📊✨</p>
             <div class="hero-actions">
-              <a class="btn" style="border-color:var(--border-strong); color:var(--gold);" href="#buyCard">Get Login ($49)</a>
-              <a class="btn" href="#loginCard">Member Login</a>
+              <a class="btn" style="border-color:var(--border-strong); color:var(--gold);" href="#buyCard">💎 Get Login ($49)</a>
+              <a class="btn" href="#loginCard">🔐 Member Login</a>
             </div>
           </div>
           <div class="sample-top">
-            <span>SAMPLE TERMINAL PREVIEW</span>
-            <span class="buy">LIVE CHART + DEPTH</span>
+            <span>🖥️ SAMPLE TERMINAL PREVIEW</span>
+            <span class="buy">● LIVE CHART + DEPTH</span>
           </div>
           <div class="sample-img-wrap">
             <img
               src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80"
               alt="Sample trading terminal showing live candlestick charts and market depth"
             />
+            <span class="float-badge fb-1">🐉 Dragon Engine</span>
+            <span class="float-badge fb-2">⚡ M1 Scalper</span>
+            <span class="float-badge fb-3">📈 Live Candles</span>
+            <span class="float-badge fb-4">🔥 50 Brokers</span>
           </div>
           <div class="sample-caption">
-            <span>What you unlock after login</span>
+            <span>✨ What you unlock after login</span>
             <span class="mono">BTC/USD · M1</span>
           </div>
         </section>
 
+        <section class="gallery-grid">
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" alt="Live Candlestick Charts" />
+            <div class="g-cap"><span>📊 Live Charts</span><span>⚡</span></div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=600&q=80" alt="Bitcoin Execution" />
+            <div class="g-cap"><span>🪙 BTC Ready</span><span>🔥</span></div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80" alt="50 Brokers Network" />
+            <div class="g-cap"><span>🏦 50 Brokers</span><span>🌍</span></div>
+          </div>
+        </section>
+
         <section id="buyCard" class="card">
-          <h2>Buy a Login ($49)</h2>
-          <p class="card-sub">Select a mode, reveal the wallet, pay once, and send your TX hash on WhatsApp.</p>
+          <h2>💎 Buy a Login ($49)</h2>
+          <p class="card-sub">Select a mode, reveal the wallet, pay once, and send your TX hash on WhatsApp. 📲</p>
 
           <div class="mode-row">
-            <button class="mode-btn active" type="button" data-tier="scalp">Scalp M1</button>
-            <button class="mode-btn" type="button" data-tier="breakout">Breakout M5</button>
-            <button class="mode-btn" type="button" data-tier="reversion">Reversion</button>
+            <button class="mode-btn active" type="button" data-tier="scalp">⚡ Scalp M1</button>
+            <button class="mode-btn" type="button" data-tier="breakout">💥 Breakout M5</button>
+            <button class="mode-btn" type="button" data-tier="reversion">🎯 Reversion</button>
           </div>
 
           <div class="price-box">
             <div>
-              <div id="tierLabel" style="font-weight:700;">Lifetime Login · Scalp Pack</div>
+              <div id="tierLabel" style="font-weight:700;">⚡ Lifetime Login · Scalp Pack</div>
               <div id="tierSub" class="muted" style="font-size:12px;">Fast M1 entries + 50 brokers pre-loaded</div>
             </div>
             <div><span class="price-strike">$149</span><span class="price-num">$49</span></div>
           </div>
 
           <div class="perks-grid">
-            <span>No monthly subscription</span>
-            <span>50 brokers pre-loaded</span>
-            <span>3 modes (Scalp, Breakout, Reversion)</span>
-            <span>Manual activation on WhatsApp</span>
+            <span>✅ No monthly subscription</span>
+            <span>🏦 50 brokers pre-loaded</span>
+            <span>🎛️ 3 modes included</span>
+            <span>📲 Fast WhatsApp activation</span>
           </div>
 
-          <button id="revealVaultBtn" class="btn" style="width:100%; height:40px;" type="button" aria-expanded="false">
-            <span id="vaultBtnLabel">Show Payment Wallets (BTC &amp; USDT)</span>
+          <button id="revealVaultBtn" class="btn" style="width:100%; height:42px; border-color:var(--border-strong);" type="button" aria-expanded="false">
+            <span id="vaultBtnLabel">🔓 Show Payment Wallets (BTC &amp; USDT)</span>
             <span id="vaultBtnState" class="mono muted">Hidden</span>
           </button>
 
           <div id="vaultPanel" class="wallet-box hidden">
             <div class="wallet-item">
-              <div class="wallet-label">Bitcoin (BTC — SegWit)</div>
+              <div class="wallet-label">₿ Bitcoin (BTC — SegWit)</div>
               <div class="wallet-row">
                 <span id="btcAddr" class="wallet-addr">bc1qvl8tan4a05tz7l69fnnf8t9gg3azjlujs3uv9y</span>
-                <button class="btn btn-sm" type="button" data-copy="btcAddr">Copy</button>
+                <button class="btn btn-sm" type="button" data-copy="btcAddr">📋 Copy</button>
               </div>
             </div>
             <div class="wallet-item">
-              <div class="wallet-label">USDT (BNB Smart Chain / BEP-20)</div>
+              <div class="wallet-label">💵 USDT (BNB Smart Chain / BEP-20)</div>
               <div class="wallet-row">
                 <span id="bnbAddr" class="wallet-addr">0x855eaeEa08e5b50aF346E6e5eA18FB93c22658DF</span>
-                <button class="btn btn-sm" type="button" data-copy="bnbAddr">Copy</button>
+                <button class="btn btn-sm" type="button" data-copy="bnbAddr">📋 Copy</button>
               </div>
             </div>
           </div>
 
           <div class="steps">
-            <div><strong>1. Pay $49</strong>BTC or USDT (BEP-20).</div>
-            <div><strong>2. Send TX</strong>Drop hash on WhatsApp.</div>
-            <div><strong>3. Log in</strong>Use your issued details.</div>
+            <div><strong>1️⃣ Pay $49</strong>BTC or USDT (BEP-20).</div>
+            <div><strong>2️⃣ Send TX</strong>Drop hash on WhatsApp.</div>
+            <div><strong>3️⃣ Log in</strong>Launch your dragon bot.</div>
           </div>
 
           <div class="support-row">
-            <span>WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
-            <a class="btn btn-sm" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <span>💬 WhatsApp: <strong class="mono">+1 (681) 241-0924</strong></span>
+            <a class="btn btn-sm" style="border-color:var(--buy); color:var(--buy);" href="https://wa.me/16812410924" target="_blank" rel="noopener noreferrer">📲 Chat on WhatsApp</a>
           </div>
         </section>
 
         <section class="details-grid">
           <div class="detail-box">
-            <h3>Why buyers pick it</h3>
+            <h3>🏆 Why buyers pick it</h3>
             <p>One $49 payment instead of recurring bot fees, with 50 brokers already listed and a clean mobile layout.</p>
           </div>
           <div class="detail-box">
-            <h3>What's inside</h3>
+            <h3>🧰 What's inside</h3>
             <p>Broker selector, server/account fields, order size &amp; strategy controls, live M1 candles, order book, and logs.</p>
           </div>
           <div class="detail-box">
-            <h3>Before you pay</h3>
+            <h3>🛡️ Before you pay</h3>
             <p>Double-check the network (BTC SegWit or USDT BEP-20) and keep your TX hash handy for fast setup.</p>
           </div>
         </section>
 
         <section class="brokers-bar">
-          <div class="brokers-label">50 brokers &amp; exchanges included</div>
+          <div class="brokers-label">🌍 50 brokers &amp; exchanges included</div>
           <div class="marquee">
             <span class="chip">Binance</span><span class="chip">Bybit</span><span class="chip">OKX</span>
             <span class="chip">Exness</span><span class="chip">IC Markets</span><span class="chip">XM</span>
@@ -486,29 +575,29 @@
 
       <aside class="sticky-col">
         <form id="loginCard" class="card">
-          <h2>Member Login</h2>
-          <p class="card-sub">Already have a login? Sign in to open the bot.</p>
+          <h2>🔐 Member Login</h2>
+          <p class="card-sub">Already have a login? Sign in to open the bot. 🐉</p>
 
           <div class="field">
-            <label for="emailInput">Email</label>
+            <label for="emailInput">📧 Email</label>
             <input id="emailInput" type="email" autocomplete="username" placeholder="you@email.com" required />
           </div>
 
           <div class="field">
-            <label for="passwordInput">Password</label>
+            <label for="passwordInput">🔑 Password</label>
             <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required />
           </div>
 
           <div class="form-meta">
             <label style="display:inline-flex; gap:6px; align-items:center;"><input id="rememberSeat" type="checkbox" checked /> Remember me</label>
-            <span class="mono">SSL</span>
+            <span class="mono">🔒 SSL</span>
           </div>
 
           <div id="loginError" class="err"></div>
-          <button class="btn-primary" type="submit">Open Bot</button>
+          <button class="btn-primary" type="submit">🚀 Open Bot</button>
 
           <div class="note">
-            Need a login first? Reveal the wallets on the left, pay $49, and send your TX hash on WhatsApp.
+            💡 Need a login first? Reveal the wallets on the left, pay $49, and send your TX hash on WhatsApp.
           </div>
         </form>
       </aside>
@@ -518,64 +607,64 @@
   <main id="dashView" class="workspace hidden">
     <aside class="sidebar">
       <div>
-        <div class="heading"><span>Broker Setup</span><span id="connBadge" class="muted">Idle</span></div>
+        <div class="heading"><span>🏦 Broker Setup</span><span id="connBadge" class="muted">Idle</span></div>
         <div class="field"><label for="brokerSelect">Broker (50 Loaded)</label><select id="brokerSelect"></select></div>
-        <div class="field"><label for="brokerServer">Server</label><input id="brokerServer" class="mono-in" type="text" placeholder="server.broker.com" /></div>
-        <div class="field"><label for="brokerLogin">Account ID</label><input id="brokerLogin" class="mono-in" type="text" placeholder="Account number" /></div>
-        <div class="field"><label for="brokerPassword">Password</label><input id="brokerPassword" class="mono-in" type="password" placeholder="Broker password" /></div>
+        <div class="field"><label for="brokerServer">🌐 Server</label><input id="brokerServer" class="mono-in" type="text" placeholder="server.broker.com" /></div>
+        <div class="field"><label for="brokerLogin">🆔 Account ID</label><input id="brokerLogin" class="mono-in" type="text" placeholder="Account number" /></div>
+        <div class="field"><label for="brokerPassword">🔑 Password</label><input id="brokerPassword" class="mono-in" type="password" placeholder="Broker password" /></div>
       </div>
       <div class="hr"></div>
       <div>
-        <div class="heading"><span>Bot Controls</span></div>
-        <div class="field"><label for="lotSize">Order Size (BTC)</label><input id="lotSize" class="mono-in" type="number" step="0.01" min="0.01" value="0.10" /></div>
+        <div class="heading"><span>🎮 Bot Controls</span></div>
+        <div class="field"><label for="lotSize">⚖️ Order Size (BTC)</label><input id="lotSize" class="mono-in" type="number" step="0.01" min="0.01" value="0.10" /></div>
         <div class="field">
-          <label for="strategySelect">Strategy</label>
+          <label for="strategySelect">🧠 Strategy</label>
           <select id="strategySelect">
-            <option value="Momentum Scalp">Momentum Scalp (M1)</option>
-            <option value="Liquidity Breakout">Liquidity Breakout (M5)</option>
-            <option value="Mean Reversion">Mean Reversion (M1)</option>
+            <option value="Momentum Scalp">⚡ Momentum Scalp (M1)</option>
+            <option value="Liquidity Breakout">💥 Liquidity Breakout (M5)</option>
+            <option value="Mean Reversion">🎯 Mean Reversion (M1)</option>
           </select>
         </div>
         <div class="btn-2">
-          <button id="startBtn" class="btn btn-buy" type="button">Start</button>
-          <button id="stopBtn" class="btn btn-sell" type="button">Stop</button>
+          <button id="startBtn" class="btn btn-buy" type="button">▶️ Start</button>
+          <button id="stopBtn" class="btn btn-sell" type="button">⏹️ Stop</button>
         </div>
       </div>
     </aside>
 
     <section class="stage">
       <div class="metrics">
-        <div class="metric"><div class="m-lbl">Pair</div><div class="m-val">BTC/USD</div></div>
-        <div class="metric"><div class="m-lbl">Last Price</div><div id="priceVal" class="m-val">$96,420.00</div></div>
-        <div class="metric"><div class="m-lbl">Session PnL</div><div id="pnlVal" class="m-val buy">+$0.00</div></div>
-        <div class="metric"><div class="m-lbl">Equity</div><div id="equityVal" class="m-val">$10,000.00</div></div>
-        <div class="metric"><div class="m-lbl">Broker</div><div id="brokerVal" class="m-val">—</div></div>
+        <div class="metric"><div class="m-lbl">🪙 Pair</div><div class="m-val">BTC/USD</div></div>
+        <div class="metric"><div class="m-lbl">💲 Last Price</div><div id="priceVal" class="m-val">$96,420.00</div></div>
+        <div class="metric"><div class="m-lbl">📈 Session PnL</div><div id="pnlVal" class="m-val buy">+$0.00</div></div>
+        <div class="metric"><div class="m-lbl">💼 Equity</div><div id="equityVal" class="m-val">$10,000.00</div></div>
+        <div class="metric"><div class="m-lbl">🏦 Broker</div><div id="brokerVal" class="m-val">—</div></div>
       </div>
 
       <div class="chart-box">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-          <strong class="mono" style="color:var(--gold); font-size:12.5px;">BTC/USD · M1</strong>
+          <strong class="mono" style="color:var(--gold); font-size:12.5px;">📊 BTC/USD · M1</strong>
           <span id="ohlcReadout" class="mono muted" style="font-size:11px;">O 96420.0  H 96480.0  L 96390.0  C 96420.0</span>
         </div>
         <canvas id="chartCanvas"></canvas>
       </div>
 
       <div class="tabs">
-        <button class="tab active" type="button" data-tab="positions">Trades (<span id="tradeCount">0</span>)</button>
-        <button class="tab" type="button" data-tab="logs">Logs</button>
+        <button class="tab active" type="button" data-tab="positions">📋 Trades (<span id="tradeCount">0</span>)</button>
+        <button class="tab" type="button" data-tab="logs">🧾 Logs</button>
       </div>
 
       <div id="tab-positions" class="table-wrap">
         <table>
           <thead><tr><th>Time</th><th>Broker</th><th>Side</th><th class="num">Size</th><th class="num">Entry</th><th class="num">Exit</th><th class="num">PnL</th></tr></thead>
-          <tbody id="tradesBody"><tr id="emptyTradesRow"><td colspan="7" class="muted" style="text-align:center; padding:24px;">No trades yet. Hit Start to run.</td></tr></tbody>
+          <tbody id="tradesBody"><tr id="emptyTradesRow"><td colspan="7" class="muted" style="text-align:center; padding:24px;">😴 No trades yet. Hit ▶️ Start to run.</td></tr></tbody>
         </table>
       </div>
       <div id="tab-logs" class="logs hidden"></div>
     </section>
 
     <aside class="ob">
-      <div class="heading"><span>Order Book</span><span class="muted">BTC/USD</span></div>
+      <div class="heading"><span>📖 Order Book</span><span class="muted">BTC/USD</span></div>
       <div class="ob-h"><span>Price</span><span>Size</span><span>Total</span></div>
       <div id="asksBox"></div>
       <div class="spread"><span id="midPrice">$96,420.00</span><span id="spreadVal" class="muted">Spread 1.6</span></div>
@@ -585,9 +674,9 @@
 
   <script>
     const tierMeta = {
-      scalp: { label: "Lifetime Login · Scalp Pack", sub: "Fast M1 entries + 50 brokers pre-loaded" },
-      breakout: { label: "Lifetime Login · Breakout Pack", sub: "Liquidity sweeps + M5 volatility filter" },
-      reversion: { label: "Lifetime Login · Reversion Pack", sub: "Band snap-backs + auto risk guard" }
+      scalp: { label: "⚡ Lifetime Login · Scalp Pack", sub: "Fast M1 entries + 50 brokers pre-loaded" },
+      breakout: { label: "💥 Lifetime Login · Breakout Pack", sub: "Liquidity sweeps + M5 volatility filter" },
+      reversion: { label: "🎯 Lifetime Login · Reversion Pack", sub: "Band snap-backs + auto risk guard" }
     };
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -602,10 +691,10 @@
     });
 
     const feed = [
-      "Login #418 active on Exness · 2m ago",
-      "Login #419 active on Binance · 5m ago",
-      "Login #421 active on IC Markets · 9m ago",
-      "Login #424 active on Bybit · 14m ago"
+      "🔥 Login #418 active on Exness · 2m ago",
+      "⚡ Login #419 active on Binance · 5m ago",
+      "🚀 Login #421 active on IC Markets · 9m ago",
+      "💎 Login #424 active on Bybit · 14m ago"
     ];
     let feedIdx = 0;
     setInterval(() => {
@@ -633,7 +722,7 @@
     const themeBtn = document.getElementById("themeBtn");
     const savedTheme = localStorage.getItem("btc_dragon_theme") || "dark";
     root.dataset.theme = savedTheme;
-    themeBtn.textContent = savedTheme === "dark" ? "Light" : "Dark";
+    themeBtn.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
 
     const brokerSelect = document.getElementById("brokerSelect");
     BROKERS.forEach((b, i) => {
@@ -649,7 +738,7 @@
       const open = !vaultPanel.classList.contains("hidden");
       vaultPanel.classList.toggle("hidden", open);
       revealVaultBtn.setAttribute("aria-expanded", String(!open));
-      document.getElementById("vaultBtnLabel").textContent = open ? "Show Payment Wallets (BTC & USDT)" : "Hide Payment Wallets";
+      document.getElementById("vaultBtnLabel").textContent = open ? "🔓 Show Payment Wallets (BTC & USDT)" : "🔒 Hide Payment Wallets";
       document.getElementById("vaultBtnState").textContent = open ? "Hidden" : "Visible";
     });
 
@@ -658,8 +747,8 @@
         const el = document.getElementById(btn.dataset.copy);
         try {
           await navigator.clipboard.writeText(el.textContent.trim());
-          btn.textContent = "Copied";
-          setTimeout(() => (btn.textContent = "Copy"), 1200);
+          btn.textContent = "✅ Copied";
+          setTimeout(() => (btn.textContent = "📋 Copy"), 1200);
         } catch {}
       });
     });
@@ -713,7 +802,7 @@
       const ts = new Date().toTimeString().split(" ")[0];
       const div = document.createElement("div");
       div.className = "log";
-      div.innerHTML = `<span class="muted">${ts}</span><span class="${cls}" style="font-weight:700; min-width:44px;">${tag}</span><span>${msg}</span>`;
+      div.innerHTML = `<span class="muted">${ts}</span><span class="${cls}" style="font-weight:700; min-width:48px;">${tag}</span><span>${msg}</span>`;
       logList.prepend(div);
     }
 
@@ -742,7 +831,7 @@
       if (dashView.classList.contains("hidden")) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.round(canvas.getBoundingClientRect().width || 320));
-      const h = 250;
+      const h = 260;
       if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
         canvas.width = w * dpr; canvas.height = h * dpr;
       }
@@ -756,11 +845,15 @@
       const step = Math.max(40, w - padRight - 8) / candles.length;
       const bodyW = Math.max(2.5, step * 0.58);
 
+      ctx.strokeStyle = getComputedStyle(root).getPropertyValue("--border").trim();
+      ctx.lineWidth = 1;
       ctx.fillStyle = getComputedStyle(root).getPropertyValue("--text-muted").trim();
       ctx.font = '10.5px "JetBrains Mono", monospace';
       for (let i = 0; i <= 4; i++) {
         const val = maxP - (i / 4) * range;
-        ctx.fillText(val.toFixed(0), w - padRight + 4, yOf(val) + 3);
+        const y = yOf(val);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w - padRight, y); ctx.stroke();
+        ctx.fillText(val.toFixed(0), w - padRight + 4, y + 3);
       }
 
       candles.forEach((c, idx) => {
@@ -782,7 +875,7 @@
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
       localStorage.setItem("btc_dragon_theme", next);
-      themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+      themeBtn.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
       drawCandles();
     });
 
@@ -801,7 +894,7 @@
       running = false; clearInterval(timer); timer = null;
       statusDot.classList.remove("live"); statusText.textContent = "Standby";
       connBadge.textContent = "Stopped"; connBadge.className = "muted";
-      addLog("SYS", "Bot stopped.");
+      addLog("SYS", "⏹️ Bot stopped.");
     }
 
     function startBot() {
@@ -810,8 +903,8 @@
       const lot = Math.max(0.01, parseFloat(document.getElementById("lotSize").value) || 0.1);
       const mode = document.getElementById("strategySelect").value;
       running = true; statusDot.classList.add("live"); statusText.textContent = `Live · ${broker}`;
-      connBadge.textContent = "Live"; connBadge.className = "buy";
-      addLog("CONN", `Connected ${broker} (${acct}) · ${mode} · ${lot.toFixed(2)} BTC`, "buy");
+      connBadge.textContent = "● Live"; connBadge.className = "buy";
+      addLog("CONN", `🚀 Connected ${broker} (${acct}) · ${mode} · ${lot.toFixed(2)} BTC`, "buy");
 
       clearInterval(timer);
       timer = setInterval(() => {
@@ -828,7 +921,7 @@
           const tPnl = (side === "BUY" ? exit - open : open - exit) * lot;
           pnl += tPnl;
           const tr = document.createElement("tr");
-          tr.innerHTML = `<td class="mono muted">${new Date().toTimeString().split(" ")[0]}</td><td>${broker}</td><td><span class="badge ${side === "BUY" ? "b-buy" : "b-sell"}">${side}</span></td><td class="num">${lot.toFixed(2)}</td><td class="num">${open.toFixed(2)}</td><td class="num">${exit.toFixed(2)}</td><td class="num ${tPnl >= 0 ? "buy" : "sell"}">${tPnl >= 0 ? "+" : ""}${tPnl.toFixed(2)}</td>`;
+          tr.innerHTML = `<td class="mono muted">${new Date().toTimeString().split(" ")[0]}</td><td>${broker}</td><td><span class="badge ${side === "BUY" ? "b-buy" : "b-sell"}">${side === "BUY" ? "🟢 BUY" : "🔴 SELL"}</span></td><td class="num">${lot.toFixed(2)}</td><td class="num">${open.toFixed(2)}</td><td class="num">${exit.toFixed(2)}</td><td class="num ${tPnl >= 0 ? "buy" : "sell"}">${tPnl >= 0 ? "+" : ""}${tPnl.toFixed(2)}</td>`;
           tradesBody.prepend(tr);
           addLog(side, `${broker} ${lot.toFixed(2)} BTC @ ${open.toFixed(2)} → ${exit.toFixed(2)}`, side === "BUY" ? "buy" : "sell");
         }
@@ -842,7 +935,7 @@
       const pass = document.getElementById("passwordInput").value;
       const err = document.getElementById("loginError");
       if (email !== LICENSE_EMAIL.toLowerCase() || pass !== LICENSE_PASS) {
-        err.textContent = "Wrong email or password.";
+        err.textContent = "❌ Wrong email or password.";
         return;
       }
       err.textContent = "";
@@ -850,14 +943,14 @@
       const bar = document.getElementById("loadingBar");
       const status = document.getElementById("loadingStatus");
       overlay.classList.remove("hidden");
-      bar.style.width = "30%"; status.textContent = "Checking login...";
-      setTimeout(() => { bar.style.width = "75%"; status.textContent = "Loading 50 brokers..."; }, 350);
+      bar.style.width = "30%"; status.textContent = "🔐 Checking login...";
+      setTimeout(() => { bar.style.width = "75%"; status.textContent = "🏦 Loading 50 brokers..."; }, 350);
       setTimeout(() => {
         overlay.classList.add("hidden"); bar.style.width = "0%";
         authView.classList.add("hidden"); dashView.classList.remove("hidden"); logoutBtn.classList.remove("hidden");
         statusText.textContent = "Standby";
         updateMetrics(); drawCandles(); renderOrderBook();
-        addLog("AUTH", "Logged in. Pick a broker and hit Start.");
+        addLog("AUTH", "🐉 Logged in. Pick a broker and hit ▶️ Start.");
       }, 900);
     });
 
