@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>scalperEA // BTC &amp; FX Bot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg: #07090e;
-      --surface: rgba(17, 22, 32, 0.8);
-      --surface-elevated: rgba(25, 32, 46, 0.9);
+      --surface: rgba(17, 22, 32, 0.84);
+      --surface-elevated: rgba(25, 32, 46, 0.94);
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(56, 189, 248, 0.45);
       --text: #f8fafc;
@@ -31,7 +31,7 @@
 
     [data-theme="light"] {
       --bg: #f1f5f9;
-      --surface: rgba(255, 255, 255, 0.9);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-elevated: #e2e8f0;
       --border: rgba(15, 23, 42, 0.1);
       --border-strong: rgba(2, 132, 199, 0.45);
@@ -56,7 +56,7 @@
       min-height: 100%;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.15), transparent 36%),
         radial-gradient(circle at 90% 20%, rgba(34, 197, 94, 0.12), transparent 36%),
         radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.1), transparent 40%);
       background-attachment: fixed;
@@ -96,7 +96,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 800;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
     }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; }
@@ -106,7 +106,12 @@
       font-size: 12px; color: var(--text-secondary); font-family: var(--font-mono);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
-    .dot.live { background: var(--buy); box-shadow: 0 0 10px var(--buy); }
+    .dot.live { background: var(--buy); box-shadow: 0 0 10px var(--buy); animation: pulse 1.6s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
+    }
 
     .btn {
       height: 34px; padding: 0 13px; border-radius: var(--radius-sm);
@@ -148,9 +153,7 @@
       border-radius: var(--radius);
       padding: 22px;
     }
-    .hero-card {
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.12);
-    }
+    .hero-card { box-shadow: 0 0 32px rgba(56, 189, 248, 0.14); }
     .eyebrow {
       display: inline-block;
       font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent);
@@ -168,9 +171,7 @@
     .card-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
-    .badges-row {
-      display: flex; flex-wrap: wrap; gap: 8px;
-    }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .badge-chip {
       padding: 7px 12px; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--border);
@@ -181,7 +182,7 @@
     .mode-btn {
       padding: 9px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border);
       background: var(--surface-elevated); color: var(--text-secondary);
-      font-family: var(--font-mono); font-size: 11.5px; cursor: pointer;
+      font-family: var(--font-mono); font-size: 11.5px; cursor: pointer; transition: all 0.14s ease;
     }
     .mode-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
@@ -216,7 +217,7 @@
     .field input, .field select {
       width: 100%; height: 42px; padding: 0 12px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
-      font-family: var(--font-sans); font-size: 14px; outline: none;
+      font-family: var(--font-sans); font-size: 14px; outline: none; transition: border-color 0.14s ease;
     }
     .field input.mono-in { font-family: var(--font-mono); font-size: 12.5px; }
     .field input:focus, .field select:focus { border-color: var(--accent); }
@@ -262,14 +263,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
     }
-    .btn-big:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-big:active { transform: translateY(0); }
+    .btn-big:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-big:active:not(:disabled) { transform: translateY(0); }
+    .btn-big:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
     .btn-big-run {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #03150a;
-      box-shadow: 0 6px 22px rgba(34, 197, 94, 0.3);
+      box-shadow: 0 6px 22px rgba(34, 197, 94, 0.32);
+    }
+    .btn-big-run.is-active {
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.55), 0 0 26px rgba(34, 197, 94, 0.45);
     }
     .btn-big-stop {
       background: linear-gradient(135deg, #ef4444, #dc2626);
@@ -281,7 +286,7 @@
     .metric { padding: 11px 14px; border-right: 1px solid var(--border); }
     .metric:last-child { border-right: none; }
     .m-lbl { font-size: 10px; text-transform: uppercase; color: var(--text-muted); }
-    .m-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .m-val { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chart-box { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px; }
     #chartCanvas { display: block; width: 100%; height: 255px; }
     .tabs { display: flex; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
@@ -315,7 +320,7 @@
   </style>
 </head>
 <body>
-  <div id="loadingOverlay" class="overlay hidden">
+  <div id="loadingOverlay" class="overlay hidden" role="status" aria-live="polite">
     <div class="loader-card">
       <div class="mono" style="font-weight:800; color:var(--accent); font-size:15px;">scalperEA</div>
       <div id="loadingStatus" class="mono muted" style="font-size:12px; margin-top:8px;">Connecting...</div>
@@ -418,11 +423,11 @@
           </div>
 
           <div class="form-meta">
-            <label style="display:inline-flex; gap:6px; align-items:center;"><input id="rememberSeat" type="checkbox" checked /> Remember me</label>
+            <label style="display:inline-flex; gap:6px; align-items:center; cursor:pointer;"><input id="rememberSeat" type="checkbox" checked /> Remember me</label>
             <span class="mono">🔒 SSL</span>
           </div>
 
-          <div id="loginError" class="err"></div>
+          <div id="loginError" class="err" aria-live="polite"></div>
           <button class="btn-primary" type="submit">Open Bot</button>
         </form>
       </aside>
@@ -454,10 +459,9 @@
     </aside>
 
     <section class="stage">
-      <!-- Big Run & Stop Buttons -->
       <div class="run-stop-bar">
         <button id="startBtn" class="btn-big btn-big-run" type="button">▶ RUN BOT</button>
-        <button id="stopBtn" class="btn-big btn-big-stop" type="button">■ STOP</button>
+        <button id="stopBtn" class="btn-big btn-big-stop" type="button" disabled>■ STOP</button>
       </div>
 
       <div class="metrics">
@@ -538,6 +542,14 @@
     root.dataset.theme = savedTheme;
     themeBtn.textContent = savedTheme === "dark" ? "Light" : "Dark";
 
+    const emailInput = document.getElementById("emailInput");
+    const rememberSeat = document.getElementById("rememberSeat");
+    const savedEmail = localStorage.getItem("scalperea_email");
+    if (savedEmail) {
+      emailInput.value = savedEmail;
+      rememberSeat.checked = true;
+    }
+
     const brokerSelect = document.getElementById("brokerSelect");
     BROKERS.forEach((b, i) => {
       const opt = document.createElement("option");
@@ -559,11 +571,20 @@
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        const text = el.textContent.trim();
         try {
-          await navigator.clipboard.writeText(el.textContent.trim());
-          btn.textContent = "Copied";
-          setTimeout(() => (btn.textContent = "Copy"), 1200);
-        } catch {}
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = "Copy"), 1200);
       });
     });
 
@@ -590,6 +611,8 @@
     const tradesBody = document.getElementById("tradesBody");
     const logList = document.getElementById("tab-logs");
     const canvas = document.getElementById("chartCanvas");
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
 
     let running = false, timer = null, price = 96420, pnl = 0, tradeCount = 0;
     const equity = 10000;
@@ -640,7 +663,7 @@
       }
       const ctx = canvas.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const padRight = 60;
+      const padRight = 64;
       const maxP = Math.max(...candles.map((c) => c.high)) + 40;
       const minP = Math.min(...candles.map((c) => c.low)) - 40;
       const range = Math.max(maxP - minP, 1);
@@ -648,15 +671,19 @@
       const step = Math.max(40, w - padRight - 8) / candles.length;
       const bodyW = Math.max(2.5, step * 0.58);
 
-      ctx.strokeStyle = getComputedStyle(root).getPropertyValue("--border").trim();
+      const borderCol = getComputedStyle(root).getPropertyValue("--border").trim();
+      const mutedCol = getComputedStyle(root).getPropertyValue("--text-muted").trim();
+      const accentCol = getComputedStyle(root).getPropertyValue("--accent").trim();
+
+      ctx.strokeStyle = borderCol;
       ctx.lineWidth = 1;
-      ctx.fillStyle = getComputedStyle(root).getPropertyValue("--text-muted").trim();
+      ctx.fillStyle = mutedCol;
       ctx.font = '10.5px "JetBrains Mono", monospace';
       for (let i = 0; i <= 4; i++) {
         const val = maxP - (i / 4) * range;
         const y = yOf(val);
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w - padRight, y); ctx.stroke();
-        ctx.fillText(val.toFixed(0), w - padRight + 4, y + 3);
+        ctx.fillText(val.toFixed(0), w - padRight + 5, y + 3);
       }
 
       candles.forEach((c, idx) => {
@@ -670,6 +697,13 @@
       });
 
       const last = candles[candles.length - 1];
+      const liveY = yOf(last.close);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = accentCol;
+      ctx.beginPath(); ctx.moveTo(0, liveY); ctx.lineTo(w - padRight, liveY); ctx.stroke();
+      ctx.restore();
+
       document.getElementById("ohlcReadout").textContent = `O ${last.open.toFixed(1)}  H ${last.high.toFixed(1)}  L ${last.low.toFixed(1)}  C ${last.close.toFixed(1)}`;
     }
 
@@ -692,21 +726,37 @@
       document.getElementById("tradeCount").textContent = String(tradeCount);
     }
 
+    function syncRunButtons() {
+      startBtn.disabled = running;
+      stopBtn.disabled = !running;
+      startBtn.classList.toggle("is-active", running);
+    }
+
     function stopBot() {
-      if (!running) return;
-      running = false; clearInterval(timer); timer = null;
-      statusDot.classList.remove("live"); statusText.textContent = "Standby";
-      connBadge.textContent = "Stopped"; connBadge.className = "muted";
+      if (!running && !timer) return;
+      running = false;
+      clearInterval(timer);
+      timer = null;
+      syncRunButtons();
+      statusDot.classList.remove("live");
+      statusText.textContent = "Standby";
+      connBadge.textContent = "Stopped";
+      connBadge.className = "muted";
       addLog("SYS", "Bot stopped.");
     }
 
     function startBot() {
+      if (running) return;
       const broker = brokerSelect.value;
       const acct = document.getElementById("brokerLogin").value.trim() || "ACCT-01";
       const lot = Math.max(0.01, parseFloat(document.getElementById("lotSize").value) || 0.1);
       const mode = document.getElementById("strategySelect").value;
-      running = true; statusDot.classList.add("live"); statusText.textContent = `Live · ${broker}`;
-      connBadge.textContent = "Live"; connBadge.className = "buy";
+      running = true;
+      syncRunButtons();
+      statusDot.classList.add("live");
+      statusText.textContent = `Live · ${broker}`;
+      connBadge.textContent = "Live";
+      connBadge.className = "buy";
       addLog("CONN", `Running ${broker} (${acct}) · ${mode} · ${lot.toFixed(2)} BTC`, "buy");
 
       clearInterval(timer);
@@ -732,39 +782,52 @@
       }, 950);
     }
 
+    let authTimers = [];
     document.getElementById("loginCard").addEventListener("submit", (e) => {
       e.preventDefault();
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const email = emailInput.value.trim().toLowerCase();
       const pass = document.getElementById("passwordInput").value;
       const err = document.getElementById("loginError");
       if (email !== LICENSE_EMAIL.toLowerCase() || pass !== LICENSE_PASS) {
         err.textContent = "Invalid email or password.";
         return;
       }
+      if (rememberSeat.checked) {
+        localStorage.setItem("scalperea_email", emailInput.value.trim());
+      } else {
+        localStorage.removeItem("scalperea_email");
+      }
       err.textContent = "";
+      authTimers.forEach(clearTimeout);
+      authTimers = [];
+
       const overlay = document.getElementById("loadingOverlay");
       const bar = document.getElementById("loadingBar");
       const status = document.getElementById("loadingStatus");
       overlay.classList.remove("hidden");
       bar.style.width = "35%"; status.textContent = "Checking login...";
-      setTimeout(() => { bar.style.width = "80%"; status.textContent = "Loading brokers..."; }, 350);
-      setTimeout(() => {
+      authTimers.push(setTimeout(() => { bar.style.width = "80%"; status.textContent = "Loading brokers..."; }, 350));
+      authTimers.push(setTimeout(() => {
         overlay.classList.add("hidden"); bar.style.width = "0%";
         authView.classList.add("hidden"); dashView.classList.remove("hidden"); logoutBtn.classList.remove("hidden");
         statusText.textContent = "Standby";
+        syncRunButtons();
         updateMetrics(); drawCandles(); renderOrderBook();
         addLog("AUTH", "Logged in. Hit ▶ RUN BOT to start.");
-      }, 850);
+      }, 850));
     });
 
     logoutBtn.addEventListener("click", () => {
-      stopBot(); dashView.classList.add("hidden"); logoutBtn.classList.add("hidden"); authView.classList.remove("hidden");
+      authTimers.forEach(clearTimeout);
+      authTimers = [];
+      stopBot();
+      dashView.classList.add("hidden"); logoutBtn.classList.add("hidden"); authView.classList.remove("hidden");
       statusDot.classList.remove("live"); statusText.textContent = "Offline";
       document.getElementById("passwordInput").value = "";
     });
 
-    document.getElementById("startBtn").addEventListener("click", startBot);
-    document.getElementById("stopBtn").addEventListener("click", stopBot);
+    startBtn.addEventListener("click", startBot);
+    stopBtn.addEventListener("click", stopBot);
     brokerSelect.addEventListener("change", updateMetrics);
   </script>
 </body>
